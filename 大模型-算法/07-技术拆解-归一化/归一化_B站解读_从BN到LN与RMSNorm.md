@@ -4,9 +4,9 @@
 
 ## 一、AlexNet 的局部响应归一化
 
-![视频以 AlexNet 的局部响应归一化开场](assets/BV1JwtW6TE3c/video-064s.jpg)
+![以 AlexNet 的局部响应归一化开场](assets/BV1JwtW6TE3c/video-064s.jpg)
 
-*图 1 视频以 AlexNet 的局部响应归一化开场。*
+*图 1 以 AlexNet 的局部响应归一化开场。*
 
 LRN（Local Response Normalization）在同一个空间位置上，使用相邻通道的激活平方和缩放当前通道。它体现的是局部通道响应之间的竞争。后面的 BN、LN 等方法则通过选定统计轴，控制激活的中心和尺度。
 
@@ -24,9 +24,9 @@ $$
 
 $\epsilon$ 用于数值稳定，$\gamma_j,\beta_j$ 是可学习的缩放和平移参数。常见卷积 BN 会按通道统计，同时汇总 batch 和空间位置。 [Batch Normalization 原论文](../../来源.md#doc-48-02)
 
-![视频提示 BN 在训练和推理时使用不同的统计量](assets/BV1JwtW6TE3c/video-134s.jpg)
+![提示 BN 在训练和推理时使用不同的统计量](assets/BV1JwtW6TE3c/video-134s.jpg)
 
-*图 3 视频提示 BN 在训练和推理时使用不同的统计量。*
+*图 3 提示 BN 在训练和推理时使用不同的统计量。*
 
 训练时，一个样本的输出会受同批样本影响。常规推理使用训练期间累计的统计量，让单条样本也能独立推理。训练批次用于统计的元素很少时，均值和方差的估计更容易波动。
 
@@ -34,39 +34,39 @@ $\epsilon$ 用于数值稳定，$\gamma_j,\beta_j$ 是可学习的缩放和平�
 
 ## 三、LayerNorm 对每个 token 独立计算
 
-![视频展示 Layer Normalization 论文署名](assets/BV1JwtW6TE3c/video-168s.jpg)
+![展示 Layer Normalization 论文署名](assets/BV1JwtW6TE3c/video-168s.jpg)
 
 **补图。** 这一页从 BN 过渡到 LN。读接下来的矩阵示意时，可以固定一个样本并横向看它的特征，而不是沿列汇总同批样本。对自回归模型，常见做法是固定 batch 和 token 位置，只沿隐藏维计算。
 
-![视频把 LN 的归一化轴与 Transformer 的 Add & Norm 联系起来](assets/BV1JwtW6TE3c/video-200s.jpg)
+![把 LN 的归一化轴与 Transformer 的 Add & Norm 联系起来](assets/BV1JwtW6TE3c/video-200s.jpg)
 
-*图 4 视频把 LN 的归一化轴与 Transformer 的 Add & Norm 联系起来。*
+*图 4 把 LN 的归一化轴与 Transformer 的 Add & Norm 联系起来。*
 
 在 Transformer 常见的 $[B,T,D]$ 表示里，LN 固定样本和 token 位置，只沿隐藏维 $D$ 计算均值和方差。每个 token 使用自己的统计量，训练和推理使用相同计算。原版 Transformer 的 Add & Norm 把 LN 放在残差加法之后。归一化用哪个统计轴，与归一化放在残差前还是后，是两个独立的设计选择。 [Layer Normalization 原论文](../../来源.md#doc-48-03) · [Transformer 论文 §3.1](../../来源.md#doc-48-04)
 
 ## 四、InstanceNorm、GroupNorm 与 WeightNorm
 
-![视频用边缘、纹理与形状类比样本内的通道](assets/BV1JwtW6TE3c/video-267s.jpg)
+![用边缘、纹理与形状类比样本内的通道](assets/BV1JwtW6TE3c/video-267s.jpg)
 
-*图 5 视频用边缘、纹理与形状类比样本内的通道。*
+*图 5 用边缘、纹理与形状类比样本内的通道。*
 
 以卷积特征图 $[B,C,H,W]$ 为例，**InstanceNorm** 对单个样本的每个通道分别沿空间维统计。**GroupNorm** 把通道分组，在单个样本内沿组内通道及空间维统计。这两种方法都可以脱离 batch 统计工作。 [Instance Normalization 论文](../../来源.md#doc-48-05) · [Group Normalization 论文](../../来源.md#doc-48-06)
 
-![视频展示 Weight Normalization 论文标题](assets/BV1JwtW6TE3c/video-300s.jpg)
+![展示 Weight Normalization 论文标题](assets/BV1JwtW6TE3c/video-300s.jpg)
 
 **补图。** WeightNorm 讨论的是怎样写出权重向量。对一个输入做前向时，仍可把计算写成 $w^\top x+b$，但训练变量改成决定长度的 $g$ 和决定方向的 $v$。先辨认公式里被归一化的是哪个向量，再和 LN 对照。
 
-![视频把权重分解为幅值与方向](assets/BV1JwtW6TE3c/video-332s.jpg)
+![把权重分解为幅值与方向](assets/BV1JwtW6TE3c/video-332s.jpg)
 
-*图 6 视频把权重分解为幅值与方向。*
+*图 6 把权重分解为幅值与方向。*
 
 **WeightNorm** 调整的是权重参数化。它用 $w=g\,v/\lVert v\rVert_2$ 表示一组权重，其中 $v/\lVert v\rVert_2$ 表示方向，$|g|$ 控制长度。这一步直接作用于权重，模型仍可在其他位置使用激活归一化。 [Weight Normalization 论文](../../来源.md#doc-48-07)
 
 ## 五、RMSNorm 的均方根分母
 
-![视频并排展示 LayerNorm 与 RMSNorm 的公式](assets/BV1JwtW6TE3c/video-399s.jpg)
+![并排展示 LayerNorm 与 RMSNorm 的公式](assets/BV1JwtW6TE3c/video-399s.jpg)
 
-*图 7 视频并排展示 LayerNorm 与 RMSNorm 的公式。*
+*图 7 并排展示 LayerNorm 与 RMSNorm 的公式。*
 
 RMSNorm 也可以沿每个 token 的隐藏维计算。它使用原始分量的均方根作为分母，常见形式为
 
@@ -78,25 +78,25 @@ $$
 
 ## 六、DeepNorm 的残差系数
 
-![视频从 Post-LN 的残差结构引出深层网络的尺度问题](assets/BV1JwtW6TE3c/video-430s.jpg)
+![从 Post-LN 的残差结构引出深层网络的尺度问题](assets/BV1JwtW6TE3c/video-430s.jpg)
 
-*图 8 视频从 Post-LN 的残差结构引出深层网络的尺度问题。*
+*图 8 从 Post-LN 的残差结构引出深层网络的尺度问题。*
 
 DeepNorm 保留 LayerNorm，将残差更新写成 $\operatorname{LN}(\alpha x+F(x))$，并配合按深度缩放的初始化。$\alpha$ 与初始化系数由网络深度和架构决定。这一节讨论的是怎样控制大量残差层堆叠后的更新尺度。 [DeepNet 论文](../../来源.md#doc-48-09)
 
-![视频展示 DeepNet 论文中的网络深度对照](assets/BV1JwtW6TE3c/video-464s.jpg)
+![展示 DeepNet 论文中的网络深度对照](assets/BV1JwtW6TE3c/video-464s.jpg)
 
-*图 9 视频展示 DeepNet 论文中的网络深度对照。*
+*图 9 展示 DeepNet 论文中的网络深度对照。*
 
 ## 七、BatchNorm 优化机制的论文证据
 
-![视频展示对 BatchNorm 机制提出不同解释的论文](assets/BV1JwtW6TE3c/video-497s.jpg)
+![展示对 BatchNorm 机制提出不同解释的论文](assets/BV1JwtW6TE3c/video-497s.jpg)
 
-*图 10 视频展示对 BatchNorm 机制提出不同解释的论文。*
+*图 10 展示对 BatchNorm 机制提出不同解释的论文。*
 
-BN 原论文用 internal covariate shift（内部协变量偏移）解释设计动机。Santurkar 等人的实验发现，层输入分布的稳定程度和 BN 的优化收益联系有限，并观察到 BN 能使优化曲面更平滑、梯度行为更可预测。视频标题里的疑问指向**效果的解释**。BN 的实际效果以及它在某个任务上的收益，仍可通过训练结果衡量。 [BN 原论文](../../来源.md#doc-48-02) · [How Does Batch Normalization Help Optimization?](../../来源.md#doc-48-10)
+BN 原论文用 internal covariate shift（内部协变量偏移）解释设计动机。Santurkar 等人的实验发现，层输入分布的稳定程度和 BN 的优化收益联系有限，并观察到 BN 能使优化曲面更平滑、梯度行为更可预测。示意图标题里的疑问指向**效果的解释**。BN 的实际效果以及它在某个任务上的收益，仍可通过训练结果衡量。 [BN 原论文](../../来源.md#doc-48-02) · [How Does Batch Normalization Help Optimization?](../../来源.md#doc-48-10)
 
-![片尾并列多种归一化方法](assets/BV1JwtW6TE3c/video-521s.jpg)
+![并列多种归一化方法](assets/BV1JwtW6TE3c/video-521s.jpg)
 
 **补图。** 回看这张对照图时，可以逐项追踪三件事：归一化对象是权重还是激活，统计范围是否跨样本，以及有没有把残差的尺度一并改动。分类的意义在于预测换 batch、换模型深度时哪些行为可能改变。
 
@@ -141,25 +141,25 @@ $$
 
 **复盘。** 推理时换一批同伴样本，常规 BN 是否还会使用这一批的均值？RMSNorm 对整体正比例缩放与加常数的响应有什么差别？
 
-## 十一、原视频截图索引
+## 十一、配图索引
 
 | 图号 | 对应画面 |
 | --- | --- |
-| 1 | 视频以 AlexNet 的局部响应归一化开场 |
+| 1 | 以 AlexNet 的局部响应归一化开场 |
 | 2 | BN 示意图的行是样本，列是特征 |
-| 3 | 视频提示 BN 在训练和推理时使用不同的统计量 |
-| 4 | 视频把 LN 的归一化轴与 Transformer 的 Add & Norm 联系起来 |
-| 5 | 视频用边缘、纹理与形状类比样本内的通道 |
-| 6 | 视频把权重分解为幅值与方向 |
-| 7 | 视频并排展示 LayerNorm 与 RMSNorm 的公式 |
-| 8 | 视频从 Post-LN 的残差结构引出深层网络的尺度问题 |
-| 9 | 视频展示 DeepNet 论文中的网络深度对照 |
-| 10 | 视频展示对 BatchNorm 机制提出不同解释的论文 |
+| 3 | 提示 BN 在训练和推理时使用不同的统计量 |
+| 4 | 把 LN 的归一化轴与 Transformer 的 Add & Norm 联系起来 |
+| 5 | 用边缘、纹理与形状类比样本内的通道 |
+| 6 | 把权重分解为幅值与方向 |
+| 7 | 并排展示 LayerNorm 与 RMSNorm 的公式 |
+| 8 | 从 Post-LN 的残差结构引出深层网络的尺度问题 |
+| 9 | 展示 DeepNet 论文中的网络深度对照 |
+| 10 | 展示对 BatchNorm 机制提出不同解释的论文 |
 
 ### 补充画面索引
 
 | 画面 |
 | --- |
-| 视频展示 Layer Normalization 论文署名 |
-| 视频展示 Weight Normalization 论文标题 |
-| 片尾并列多种归一化方法 |
+| 展示 Layer Normalization 论文署名 |
+| 展示 Weight Normalization 论文标题 |
+| 并列多种归一化方法 |

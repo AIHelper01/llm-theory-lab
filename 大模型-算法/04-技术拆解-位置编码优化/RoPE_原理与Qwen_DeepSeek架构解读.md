@@ -1,6 +1,6 @@
 # 旋转位置编码（RoPE）深度解读：从原始论文到 Qwen3.8 与 DeepSeek-V4
 
-基础视频解读：[正弦位置编码：从序列编号到多频率坐标](正弦位置编码/正弦位置编码_从序列编号到多频率坐标.md) → [RoPE：从二维旋转到相对位置点积](RoPE基础/RoPE_从二维旋转到相对位置点积.md)。两篇分别附原视频截图、公式手算与复算代码。
+基础讲解：[正弦位置编码：从序列编号到多频率坐标](正弦位置编码/正弦位置编码_从序列编号到多频率坐标.md) → [RoPE：从二维旋转到相对位置点积](RoPE基础/RoPE_从二维旋转到相对位置点积.md)。两篇分别附配图、公式手算与复算代码。
 
 > 技术专题笔记 · 2026-11-03  
 > 格式：Markdown + 内嵌 HTML/SVG（适配 Typora，可离线显示，无外部图片依赖）
@@ -263,7 +263,7 @@ $$R(-i)R(j)k_j=\boxed{R(j-i)k_j}$$
 | 长上下文 | 可选 YaRN | YaRN | YaRN |
 
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0">
-<div style="flex:1;min-width:230px;padding:15px;background:#eff6ff;border-left:4px solid #3b82f6;border-radius:7px"><strong>Qwen 路线</strong><p>如何把 RoPE 从文本一维位置拓展到视觉与视频的多维坐标，同时合理限制旋转维度？</p></div>
+<div style="flex:1;min-width:230px;padding:15px;background:#eff6ff;border-left:4px solid #3b82f6;border-radius:7px"><strong>Qwen 路线</strong><p>如何把 RoPE 从文本一维位置拓展到视觉与示意图的多维坐标，同时合理限制旋转维度？</p></div>
 <div style="flex:1;min-width:230px;padding:15px;background:#ecfdf5;border-left:4px solid #10b981;border-radius:7px"><strong>DeepSeek 路线</strong><p>如何让 RoPE 与 KV 压缩、共享 KV 和高效注意力运算保持兼容？</p></div>
 </div>
 

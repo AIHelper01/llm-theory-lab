@@ -1,6 +1,6 @@
 # 强化学习：从 MDP、Q-learning 到 DQN、PPO 与 GRPO
 
-[返回强化学习目录](../README.md) · [抖音原视频](../../来源.md#doc-03-01)
+[返回强化学习目录](../README.md)
 
 ## 开场
 

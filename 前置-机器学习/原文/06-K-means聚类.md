@@ -35,7 +35,87 @@ Click **Next Step** below to watch 4 hubs dropped near the middle of the city gl
 
 ![KMeansStepperLab](../assets/k-means-clustering/lab-1.png)
 
-[Open the original interactive lab](../../来源.md#doc-16-03)
+<details>
+<summary>Experiment panel text and additional views</summary>
+
+**Initial view**
+
+```text
+INTERACTIVE LAB 1: STEP THROUGH LLOYD'S K-MEANS LOOP (ASSIGN → MOVE → REPEAT)
+WCSS Inertia: Unassigned
+1
+2
+3
+4
+Step 0: Drop Random Hubs · Numbered circles = K = 4 Delivery Hub Centroids
+← Previous Step
+Next Step →
+Step 1 of 4
+
+Zero labels exist! We drop 4 starting delivery hub pins near the middle of the city. Every customer address is still unassigned grey.
+```
+
+![Next Step 2/4](../assets/k-means-clustering/lab-1-state-01.png)
+
+**Next Step 2/4**
+
+```text
+INTERACTIVE LAB 1: STEP THROUGH LLOYD'S K-MEANS LOOP (ASSIGN → MOVE → REPEAT)
+WCSS Inertia: 27,752
+1
+2
+3
+4
+Round 1A: Assign Nearest Hub · Numbered circles = K = 4 Delivery Hub Centroids
+← Previous Step
+Next Step →
+Step 2 of 4
+
+Every customer address locks onto whichever hub is physically closest (Euclidean distance). WCSS Inertia = 27752.
+```
+
+![Next Step 3/4](../assets/k-means-clustering/lab-1-state-02.png)
+
+**Next Step 3/4**
+
+```text
+INTERACTIVE LAB 1: STEP THROUGH LLOYD'S K-MEANS LOOP (ASSIGN → MOVE → REPEAT)
+WCSS Inertia: 2,588
+1
+2
+3
+4
+Round 1B: Move Hubs to Mean · Numbered circles = K = 4 Delivery Hub Centroids
+← Previous Step
+Next Step →
+Step 3 of 4
+
+Each hub glides to the exact centre of gravity (average X, average Y) of its assigned customers, slashing WCSS Inertia down to 2588!
+```
+
+![Next Step 4/4](../assets/k-means-clustering/lab-1-state-03.png)
+
+**Next Step 4/4**
+
+```text
+INTERACTIVE LAB 1: STEP THROUGH LLOYD'S K-MEANS LOOP (ASSIGN → MOVE → REPEAT)
+WCSS Inertia: 2,588
+1
+2
+3
+4
+Round 2A: Assign Nearest Hub · Numbered circles = K = 4 Delivery Hub Centroids
+← Previous Step
+Restart Loop
+Step 4 of 4
+
+Converged! Zero customers switched hubs, so Lloyd's Algorithm halts cleanly at WCSS = 2588!
+```
+
+</details>
+
+
+[Open the original interactive lab](https://seeingml.com/learn/k-means-clustering/#lloyd-stepper)
 
 Notice something clean: every single Assign step and Move step is guaranteed to lower (or keep equal) total WCSS Inertia, so K-Means ALWAYS converges in just a handful of rounds!
 
@@ -51,7 +131,83 @@ Slide **K from 1 to 8** below to watch two diagnostics work together: the **Elbo
 
 ![ElbowMethodLab](../assets/k-means-clustering/lab-2.png)
 
-[Open the original interactive lab](../../来源.md#doc-16-04)
+<details>
+<summary>Experiment panel text and additional views</summary>
+
+**Initial view**
+
+```text
+INTERACTIVE LAB 2: CHOOSING K WITH THE ELBOW CURVE & SILHOUETTE SCORE
+K = 4 · Silhouette: 0.75
+City Clusters (K = 4)
+Elbow (K = 4)
+1
+2
+3
+4
+5
+6
+7
+8
+Elbow Curve: WCSS Inertia vs. K
+Number of Clusters (K = 1 to 8)
+K = 4 · WCSS = 2,588
+
+K = 4 (Exact Elbow & Peak Silhouette = 0.75!): adding a 4th hub slashes Inertia dramatically, while adding a 5th barely helps at all. Both the Elbow Curve and Silhouette Score agree cleanly!
+```
+
+![Slider 1 = 1](../assets/k-means-clustering/lab-2-state-01.png)
+
+**Slider 1 = 1**
+
+```text
+INTERACTIVE LAB 2: CHOOSING K WITH THE ELBOW CURVE & SILHOUETTE SCORE
+K = 1 · Silhouette: N/A
+City Clusters (K = 1)
+Elbow (K = 4)
+1
+2
+3
+4
+5
+6
+7
+8
+Elbow Curve: WCSS Inertia vs. K
+Number of Clusters (K = 1 to 8)
+K = 1 · WCSS = 52,123
+
+K = 1 (Too Few Clusters): notice how one hub gets stretched awkwardly across two distinct neighborhoods, leaving WCSS Inertia high (52,123).
+```
+
+![Slider 1 = 8](../assets/k-means-clustering/lab-2-state-02.png)
+
+**Slider 1 = 8**
+
+```text
+INTERACTIVE LAB 2: CHOOSING K WITH THE ELBOW CURVE & SILHOUETTE SCORE
+K = 8 · Silhouette: 0.31
+City Clusters (K = 8)
+Elbow (K = 4)
+1
+2
+3
+4
+5
+6
+7
+8
+Elbow Curve: WCSS Inertia vs. K
+Number of Clusters (K = 1 to 8)
+K = 8 · WCSS = 1,340
+
+K = 8 (Over-Splitting): Inertia ALWAYS shrinks as K grows (reaching 0 at K = 32), yet Silhouette drops to 0.31 because you are slicing natural neighbourhoods arbitrarily in half!
+```
+
+</details>
+
+
+[Open the original interactive lab](https://seeingml.com/learn/k-means-clustering/#elbow-silhouette)
 
 ---
 
@@ -63,7 +219,45 @@ If two randomly dropped hubs accidentally land inside the same top-left neighbor
 
 ![InitTrapLab](../assets/k-means-clustering/lab-3.png)
 
-[Open the original interactive lab](../../来源.md#doc-16-05)
+<details>
+<summary>Experiment panel text and additional views</summary>
+
+**Initial view**
+
+```text
+INTERACTIVE LAB 3: THE RANDOM START TRAP VS. K-MEANS++ SMART SPREAD
+Unlucky Random Start
+K-Means++ (Default)
+1
+2
+3
+4
+Converged Final Inertia (WCSS): 14,217 · Silhouette: 0.46
+
+Stuck in a bad local minimum (WCSS = 14,217)! Because Hubs 1 and 2 happened to drop inside the top-left neighborhood, they split ONE group needlessly in half while Hub 4 stays trapped straddling two distant right-side neighborhoods forever.
+```
+
+![K-Means++ (Default)](../assets/k-means-clustering/lab-3-state-01.png)
+
+**K-Means++ (Default)**
+
+```text
+INTERACTIVE LAB 3: THE RANDOM START TRAP VS. K-MEANS++ SMART SPREAD
+Unlucky Random Start
+K-Means++ (Default)
+1
+2
+3
+4
+Converged Final Inertia (WCSS): 2,588 · Silhouette: 0.75
+
+Global optimum unlocked (WCSS = 2,588, Silhouette = 0.75)! K-Means++ picks the first hub randomly, then chooses every subsequent starting hub with probability proportional to squared distance D(x)² from existing hubs, spreading them cleanly apart.
+```
+
+</details>
+
+
+[Open the original interactive lab](https://seeingml.com/learn/k-means-clustering/#kmeans-plusplus)
 
 ---
 
@@ -75,7 +269,53 @@ Click through the three geometries below to see where K-Means shines and where y
 
 ![WhenKMeansBreaksLab](../assets/k-means-clustering/lab-4.png)
 
-[Open the original interactive lab](../../来源.md#doc-16-06)
+<details>
+<summary>Experiment panel text and additional views</summary>
+
+**Initial view**
+
+```text
+INTERACTIVE LAB 4: WHEN K-MEANS BREAKS (AND WHAT TO PICK INSTEAD)
+1. Round Blobs
+2. Concentric Rings
+3. Stretched Ribbons
+Dashed line = K-Means straight Euclidean Voronoi cut (Colour = K-Means assigned cluster)
+
+K-Means Shines!: Equal-sized, roughly spherical (round) clusters are K-Means heaven. Straight perpendicular Voronoi fences divide the two neighborhoods cleanly and run fast even on millions of rows.
+```
+
+![2. Concentric Rings](../assets/k-means-clustering/lab-4-state-01.png)
+
+**2. Concentric Rings**
+
+```text
+INTERACTIVE LAB 4: WHEN K-MEANS BREAKS (AND WHAT TO PICK INSTEAD)
+1. Round Blobs
+2. Concentric Rings
+3. Stretched Ribbons
+Dashed line = K-Means straight Euclidean Voronoi cut (Colour = K-Means assigned cluster)
+
+K-Means Fails! Switch to DBSCAN: Because K-Means only draws straight perpendicular Voronoi boundaries between centroids, it chops concentric rings straight down the middle like a pizza! Density-based DBSCAN traces arbitrary curves and rings effortlessly.
+```
+
+![3. Stretched Ribbons](../assets/k-means-clustering/lab-4-state-02.png)
+
+**3. Stretched Ribbons**
+
+```text
+INTERACTIVE LAB 4: WHEN K-MEANS BREAKS (AND WHAT TO PICK INSTEAD)
+1. Round Blobs
+2. Concentric Rings
+3. Stretched Ribbons
+Dashed line = K-Means straight Euclidean Voronoi cut (Colour = K-Means assigned cluster)
+
+K-Means Fails! Switch to GMM: K-Means assumes every cluster is an equal-radius circle around its mean. Faced with two long stretched diagonal ribbons, it cuts straight across both instead of along them! Gaussian Mixture Models (GMM) learn stretched elliptical covariances cleanly.
+```
+
+</details>
+
+
+[Open the original interactive lab](https://seeingml.com/learn/k-means-clustering/#when-kmeans-breaks)
 
 Just like [KNN](../../来源.md#doc-16-07) and [SVMs](../../来源.md#doc-16-08), never forget to put `StandardScaler()` ahead of `KMeans()` whenever columns use different measurement units!
 

@@ -1,6 +1,5 @@
 # RoPE：从二维旋转到相对位置点积
 
-> **整理日期：** 2026-11-09  
 > **内容：** 从两根指针推导旋转矩阵、相对位移、多频率及长上下文边界；另附手算与复算代码。模型配置、频率扩展和实现注意事项中的补充内容不作为作者逐字表述。
 
 **目录位置：** `04-技术拆解-位置编码优化/RoPE基础/`。先读 [正弦位置编码基础](../正弦位置编码/正弦位置编码_从序列编号到多频率坐标.md)，后续可读已有 [RoPE 原理与架构专题](../RoPE_原理与Qwen_DeepSeek架构解读.md)，对照应用。
@@ -11,7 +10,7 @@ RoPE（Rotary Position Embedding）先根据各自位置旋转 Query 和 Key，�
 
 ![RoPE 的来源介绍](assets/video-000s.jpg)
 
-视频介绍苏剑林及其相关思路。正式 RoFormer 论文由 Jianlin Su、Yu Lu、Shengfeng Pan、Ahmed Murtadha、Bo Wen、Yunfeng Liu 共同署名，首次公开于 2021-04-20，见 [RoFormer 原论文](../../../来源.md#doc-37-02)。
+介绍苏剑林及其相关思路。正式 RoFormer 论文由 Jianlin Su、Yu Lu、Shengfeng Pan、Ahmed Murtadha、Bo Wen、Yunfeng Liu 共同署名，首次公开于 2021-04-20，见 [RoFormer 原论文](../../../来源.md#doc-37-02)。
 
 ![从绝对旋转到相对位移](assets/video-030s.jpg)
 
@@ -200,7 +199,7 @@ YaRN 等方法调整位置 / 频率的使用，并配合相应模型训练设置
 
 ![把位置放进 Q 与 K 的比较](assets/video-660s.jpg)
 
-![视频收尾](assets/video-690s.jpg)
+![示意图收尾](assets/video-690s.jpg)
 
 ## 十一、数值验证与原始资料
 

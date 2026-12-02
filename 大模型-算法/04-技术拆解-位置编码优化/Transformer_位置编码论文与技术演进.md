@@ -1,8 +1,7 @@
 # Transformer 位置编码：原始论文与技术演进
 
-基础视频解读：[正弦位置编码：从序列编号到多频率坐标](正弦位置编码/正弦位置编码_从序列编号到多频率坐标.md) → [RoPE：从二维旋转到相对位置点积](RoPE基础/RoPE_从二维旋转到相对位置点积.md)。两篇分别附原视频截图、公式手算与复算代码。
+基础讲解：[正弦位置编码：从序列编号到多频率坐标](正弦位置编码/正弦位置编码_从序列编号到多频率坐标.md) → [RoPE：从二维旋转到相对位置点积](RoPE基础/RoPE_从二维旋转到相对位置点积.md)。两篇分别附配图、公式手算与复算代码。
 
-> 整理日期：2026-11-03  
 > 阅读环境：Typora（标准 Markdown + 内嵌 HTML）
 
 <div style="background:#eef6ff;border-left:5px solid #3178c6;padding:14px 18px;border-radius:8px;line-height:1.8;margin:16px 0">

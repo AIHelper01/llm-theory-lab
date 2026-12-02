@@ -1,6 +1,5 @@
 # 残差连接：从 ResNet 到 Transformer
 
-> **整理日期：** 2026-11-09  
 > **主题：** 作者与论文、网络退化、残差学习、梯度推导，以及 FFN / MoE 外的残差结构。  
 > **阅读方式：** 标准 Markdown、LaTeX 公式与本地图片。
 
@@ -35,9 +34,9 @@ $$
 
 ### 2.2 退化问题先看训练误差
 
-![视频截图：增加网络深度后，训练误差反而升高](assets/residual/video-100s.png)
+![配图：增加网络深度后，训练误差反而升高](assets/residual/video-100s.png)
 
-*图 1：视频中的曲线是教学示意，标注参考 ResNet 论文 Figure 1；不要从这张重绘图读取精确实验数据。*
+*图 1：示例中的曲线是教学示意，标注参考 ResNet 论文 Figure 1；不要从这张重绘图读取精确实验数据。*
 
 需要区分三个现象：
 
@@ -68,7 +67,7 @@ $$
 
 “残差”指相对于输入的差值，不是训练完成后才计算的预测误差。损失函数仍然可以是交叉熵；网络也不需要为每个中间层额外提供 $H(x)-x$ 标签。
 
-![视频截图：计算分支学习相对于输入的调整](assets/residual/video-340s.png)
+![配图：计算分支学习相对于输入的调整](assets/residual/video-340s.png)
 
 *图 2：输入走 shortcut，计算分支产生 $F(x)$，两路相加。*
 
@@ -129,9 +128,9 @@ $$
 
 直接通路的局部 Jacobian 是 $I$。这给反向传播提供了一项不必经过分支内部权重乘积的贡献。
 
-![视频截图：上游梯度沿直接通路和分支通路传播](assets/residual/video-420s.png)
+![配图：上游梯度沿直接通路和分支通路传播](assets/residual/video-420s.png)
 
-*图 3：视频用标量导数讲解；这里写成向量 Jacobian，适用于隐藏状态。*
+*图 3：用标量导数讲解；这里写成向量 Jacobian，适用于隐藏状态。*
 
 若标量情形中 $\partial\mathcal L/\partial y=3$，且 $F'(x)=0.01$，则：
 
@@ -167,7 +166,7 @@ $$
 
 ### 4.3 为什么不能说“梯度永远不会消失”？
 
-![视频截图：残差块也可能放大梯度](assets/residual/video-500s.png)
+![配图：残差块也可能放大梯度](assets/residual/video-500s.png)
 
 *图 4：给出连续块放大梯度的反例。*
 
@@ -275,7 +274,7 @@ ResNet 的 pre-activation 与 Transformer 的 Pre-LN 都关心直接通路，但
 
 ## 八、回到 Transformer：残差连接放在哪里？
 
-![视频截图：Attention 与 FFN 外各有一条残差通路](assets/residual/video-580s.png)
+![配图：Attention 与 FFN 外各有一条残差通路](assets/residual/video-580s.png)
 
 *图 5：展示一种常见的 Pre-Norm 排列；原始 Transformer 的归一化位置不同，见下文。*
 
@@ -388,7 +387,6 @@ def decoder_layer(x, attention, ffn, norm1, norm2, mask):
 读完后可以用三个问题检验理解：为什么 $F(x)=0$ 对纯加法模块意味着恒等映射？为什么相加后的 ReLU 会影响这个结论？为什么 Pre-LN 的局部直接通路更清晰，却仍不能保证任意深度训练稳定？
 
 ## 十一、配图索引
-
 
 | 本文图号 | 图示内容 | 本文用途 |
 | --- | --- | --- |

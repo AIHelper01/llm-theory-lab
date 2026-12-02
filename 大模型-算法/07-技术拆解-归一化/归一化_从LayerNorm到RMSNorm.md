@@ -1,6 +1,5 @@
 # 归一化：从 LayerNorm 到 RMSNorm
 
-> **整理日期：** 2026-11-09  
 > **主题：** 作者与核心论文、BatchNorm / LayerNorm / RMSNorm、公式手算与梯度，以及 Transformer 中的归一化位置。  
 > **阅读方式：** 标准 Markdown、LaTeX 与本地图片。建议先读 [残差连接：从 ResNet 到 Transformer](../06-技术拆解-残差链接/残差连接_从ResNet到Transformer.md)。
 
@@ -44,7 +43,7 @@ $$
 - 若分支与输入正相关，增长可以更快；负相关时也可能相互抵消。
 - 若分支带缩放、特殊初始化或其他约束，增长规律会改变。
 
-所以，“有加号”不能推出尺度稳定，也不能推出方差每层必然倍增。视频用尺度增长引出 Norm，这是有用的动机；具体模型仍需结合初始化、相关性和残差系数分析。
+所以，“有加号”不能推出尺度稳定，也不能推出方差每层必然倍增。用尺度增长引出 Norm，这是有用的动机；具体模型仍需结合初始化、相关性和残差系数分析。
 
 这里讨论的是**数据分布上的方差**。下面 LayerNorm 计算的则是**同一 Token 内不同特征坐标的方差**。二者相关，但不是同一个统计量，不能不加说明地互换。
 
@@ -76,7 +75,7 @@ $$
 
 均值和方差只在这个向量内部计算。因此共有 $B\times T$ 组统计量，每组对应 $d$ 个数。一个 Token 的归一化不使用其他样本或其他位置的特征。
 
-![视频截图：每个 Token 独立归一化，内容仍然不同](assets/normalization/video-200s.png)
+![配图：每个 Token 独立归一化，内容仍然不同](assets/normalization/video-200s.png)
 
 *图 1：每一行独立处理，输出形状与输入相同；这不表示所有 Token 会变成相同向量。*
 
@@ -118,7 +117,7 @@ $$
 
 ### 4.1 完整手算：$[1,2,3,6]$
 
-![视频截图：LayerNorm 先去中心化，再调整波动尺度](assets/normalization/video-300s.png)
+![配图：LayerNorm 先去中心化，再调整波动尺度](assets/normalization/video-300s.png)
 
 *图 2：展示中心归零、按标准差缩放后的坐标；下面展开每一步计算。*
 
@@ -193,7 +192,7 @@ $$
 
 ### 5.2 用同一个向量手算
 
-![视频截图：RMSNorm 从原向量直接计算均方根](assets/normalization/video-380s.png)
+![配图：RMSNorm 从原向量直接计算均方根](assets/normalization/video-380s.png)
 
 *图 3：用 $[1,2,3,6]$ 直接求均方根，不先减去均值。*
 
@@ -288,7 +287,7 @@ $$
 y=x+F(\operatorname{Norm}(x)).
 $$
 
-![视频截图：Pre-Norm 位于计算分支入口](assets/normalization/video-550s.png)
+![配图：Pre-Norm 位于计算分支入口](assets/normalization/video-550s.png)
 
 *图 4：Norm 在分支入口；输入沿 shortcut 直接到达加法节点。*
 
@@ -310,7 +309,7 @@ $$
 
 ### 7.4 子层 Norm 与 final norm 不是同一个位置
 
-![视频截图：Pre-Norm 堆叠内部和堆叠之后的归一化](assets/normalization/video-620s.png)
+![配图：Pre-Norm 堆叠内部和堆叠之后的归一化](assets/normalization/video-620s.png)
 
 *图 5：区分每个子层分支入口的 Norm 与堆叠末尾的 final norm。*
 
@@ -332,7 +331,7 @@ $$
 
 ### 7.5 方法与位置，画成两个轴就清楚了
 
-![视频截图：LayerNorm/Post-Norm 与 RMSNorm/Pre-Norm 的两条变化线](assets/normalization/video-760s.png)
+![配图：LayerNorm/Post-Norm 与 RMSNorm/Pre-Norm 的两条变化线](assets/normalization/video-760s.png)
 
 *图 6：将计算方法与放置位置并列比较。右图是常见配置的示意，不代表全部现代模型。*
 
@@ -472,7 +471,7 @@ $$
 | 图 5 | 子层 Norm 与 final norm 的位置区别 |
 | 图 6 | 计算方法与放置位置两条变化线 |
 
-本文沿用视频“逐 Token → LN → RMSNorm → 放置位置”的讲解顺序，并补充 BN 背景、作者与原始论文、独立手算和梯度分析。视频画面只用于相应概念讲解；论文结论以链接的原始资料为准。
+本文沿用示意图“逐 Token → LN → RMSNorm → 放置位置”的讲解顺序，并补充 BN 背景、作者与原始论文、独立手算和梯度分析。示意图画面只用于相应概念讲解；论文结论以链接的原始资料为准。
 
 ## 十三、原始资料索引
 

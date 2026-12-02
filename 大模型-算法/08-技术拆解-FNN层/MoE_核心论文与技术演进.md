@@ -1,6 +1,5 @@
 # MoE 核心论文与技术演进
 
-> **整理日期：** 2026-11-03  
 > **主题：** 从 Sparsely-Gated MoE 到 Switch Transformer、Expert Choice、DeepSeekMoE 与 OLMoE  
 > **阅读方式：** 本文使用标准 Markdown + 内嵌 HTML，适合 Typora 阅读与导出 PDF。
 
@@ -9,7 +8,7 @@
   MoE 如何在增加<strong>总参数容量</strong>的同时，控制每个 Token 的<strong>激活计算量</strong>？答案不仅是稀疏激活，还包括专家粒度、路由选择、负载均衡与训练稳定性。
 </div>
 
-基础视频解读可先读 [FFN：从非线性特征到 SwiGLU 与参数记忆](FFN/FFN_从非线性特征到SwiGLU与参数记忆.md)，再读 [MoE：从稠密 FFN 到稀疏路由与负载均衡](MoE/MoE_从稠密FFN到稀疏路由与负载均衡.md)。两篇分别保留原视频截图、手算及复算代码。
+基础讲解可先读 [FFN：从非线性特征到 SwiGLU 与参数记忆](FFN/FFN_从非线性特征到SwiGLU与参数记忆.md)，再读 [MoE：从稠密 FFN 到稀疏路由与负载均衡](MoE/MoE_从稠密FFN到稀疏路由与负载均衡.md)。两篇分别保留配图、手算及复算代码。
 
 ## 一、论文总览
 

@@ -4,13 +4,37 @@
 
 ![章节封面](assets/k-means-clustering/cover.png)
 
+## 算法详解
+
+**K 均值聚类把没有标签的数据分成 $K$ 组，让每组样本尽量靠近自己的质心。** 输入是数值特征与给定的簇数，输出是质心位置和每条样本的簇编号。编号只标识分组，业务含义要结合每组数据解释。
+
+**拟合与分配新样本。** 先初始化 $K$ 个质心，再反复执行两个步骤。给定质心，把每个样本分到欧氏距离最近的簇；给定分组，把每个质心更新为该组样本的均值。两步都使簇内平方距离和不增。分组或质心变化足够小后停止。新样本可以分给最近的已拟合质心。
+
+**手算一次。** 一维样本为 $0,2,8,10$，设 $K=2$，初始质心为 $0,8$。第一次分配得到 $\{0,2\}$ 和 $\{8,10\}$，质心更新为 $1,9$，簇内平方和从 $8$ 降到 $4$。下一次分配仍得到原来的两组，质心也就保持不变。
+
+**什么时候用。** 当欧氏距离能表达相似度，且数据大致形成紧凑的团块时，K 均值简单且易于解释。混合量纲时先处理尺度，选择 $K$ 时结合业务需求、肘部法和轮廓系数。不同初始质心可能给出不同结果，可用 K-means++ 配合多次初始化。若是弯曲、嵌套或含大量噪声的簇，应比较其他聚类方法。
+
 ## 1. 按最近中心分组，再移动中心
 
 把 32 个顾客地址画在地图上，想设置 4 个配送站。数据没有正确分组标签，这是无监督学习示例。Lloyd 算法先把每个顾客分给最近站点，再把各站移到所服务顾客坐标的均值。点击下一步，观察分组、站点位置与簇内平方和。目标是欧氏距离的平方和，不直接等于实际路网里程。
 
 ![按最近中心分组，再移动中心的演示](assets/k-means-clustering/lab-1.png)
 
-[打开交互实验 1](../来源.md#doc-09-03)
+按顺序观察初始化、样本归属与质心更新。
+
+**实验状态 1：下一步 2/4**
+
+![实验 1 状态 1](assets/k-means-clustering/lab-1-state-01.png)
+
+**实验状态 2：下一步 3/4**
+
+![实验 1 状态 2](assets/k-means-clustering/lab-1-state-02.png)
+
+**实验状态 3：下一步 4/4**
+
+![实验 1 状态 3](assets/k-means-clustering/lab-1-state-03.png)
+
+[打开交互实验 1](https://seeingml.com/learn/k-means-clustering/#lloyd-stepper)
 
 ## 2. 怎样确定簇数
 
@@ -18,7 +42,17 @@ K 越大，理想最小簇内平方和不会增加。如果每人一个站，平
 
 ![怎样确定簇数的演示](assets/k-means-clustering/lab-2.png)
 
-[打开交互实验 2](../来源.md#doc-09-04)
+同时观察肘部曲线与轮廓分数，再比较不同 K。
+
+**实验状态 1：滑块 1 设为 1**
+
+![实验 2 状态 1](assets/k-means-clustering/lab-2-state-01.png)
+
+**实验状态 2：滑块 1 设为 8**
+
+![实验 2 状态 2](assets/k-means-clustering/lab-2-state-02.png)
+
+[打开交互实验 2](https://seeingml.com/learn/k-means-clustering/#elbow-silhouette)
 
 ## 3. 初始化陷阱与 K-means++
 
@@ -26,7 +60,13 @@ K 越大，理想最小簇内平方和不会增加。如果每人一个站，平
 
 ![初始化陷阱与 K-means++的演示](assets/k-means-clustering/lab-3.png)
 
-[打开交互实验 3](../来源.md#doc-09-05)
+对照随机初始中心与 K-means++ 的结果。
+
+**实验状态 1：K-Means++ （默认）**
+
+![实验 3 状态 1](assets/k-means-clustering/lab-3-state-01.png)
+
+[打开交互实验 3](https://seeingml.com/learn/k-means-clustering/#kmeans-plusplus)
 
 ## 4. 什么时候换一种聚类
 
@@ -34,7 +74,17 @@ K 越大，理想最小簇内平方和不会增加。如果每人一个站，平
 
 ![什么时候换一种聚类的演示](assets/k-means-clustering/lab-4.png)
 
-[打开交互实验 4](../来源.md#doc-09-06)
+切换团块、同心环和椭圆数据，对照聚类结果。
+
+**实验状态 1：2. 同心环**
+
+![实验 4 状态 1](assets/k-means-clustering/lab-4-state-01.png)
+
+**实验状态 2：3. 拉长的带状簇**
+
+![实验 4 状态 2](assets/k-means-clustering/lab-4-state-02.png)
+
+[打开交互实验 4](https://seeingml.com/learn/k-means-clustering/#when-kmeans-breaks)
 
 ## 公式与推导
 
