@@ -2,7 +2,6 @@
 
 > **整理日期：** 2026-11-09  
 > **内容定位：** 深度学习基础，连接神经元、反向传播、Transformer FFN 与门控网络。  
-> **主要参考：** 阿栗学长《AI 原理拆解》第 8、9 集；正文采用实际视频截图，并结合原论文核对。完整来源和截图时间表见文末。  
 > **符号约定：** 除特别说明，向量按行向量书写，$\odot$ 表示逐元素相乘；$\sigma$ 表示 logistic sigmoid，$\Phi$ 表示标准正态累积分布函数。
 
 激活函数是在神经网络计算中对中间数值施加的变换。理解它不能只背“引入非线性”，还需要看清：**哪些计算在没有它时会合并，非线性怎样形成不同的局部规则，导数怎样影响学习，以及现代 FFN 为什么又加入两路投影与乘法。**
@@ -48,7 +47,7 @@ $$
 
 ![A-01：两个乘法层可以合并](assets/a-050s.png)
 
-*视频 A，约 00:50：输入连续经过两次权重乘法。先看计算关系，再看网络画了多少层。*
+*视频 A，约 输入连续经过两次权重乘法。先看计算关系，再看网络画了多少层。*
 
 没有偏置时：
 
@@ -114,7 +113,7 @@ $$
 
 ![A-02：调整斜率与截距仍无法变成曲线](assets/a-125s.png)
 
-*视频 A，约 02:05：训练可以改变直线的位置和斜率，但无法把整个仿射函数变成二次曲线。*
+*视频 A，约 训练可以改变直线的位置和斜率，但无法把整个仿射函数变成二次曲线。*
 
 设目标为 $y=x^2$，取样本 $(0,0),(1,1),(2,4)$。若仿射模型 $ax+b$ 同时满足前两点，则 $b=0,a=1$；到第三点只能得到 2，而非 4。继续添加纯仿射层不改变这个矛盾。
 
@@ -153,7 +152,7 @@ $$
 
 ![A-03：ReLU 在零点产生转折](assets/a-175s.png)
 
-*视频 A，约 02:55：观察横轴是预激活 $z$。转折发生在 $z=0$，并不总是原始输入 $x=0$。*
+*视频 A，约 观察横轴是预激活 $z$。转折发生在 $z=0$，并不总是原始输入 $x=0$。*
 
 对 $h(x)=\operatorname{ReLU}(wx+b)$，转折位置由 $wx+b=0$ 决定。一维且 $w\ne0$ 时是 $x=-b/w$；高维则是一条超平面。
 
@@ -163,7 +162,7 @@ $$
 
 ![A-04：第一个单元先越过阈值](assets/a-225s.png)
 
-*视频 A，约 03:45：两个单元分别接收不同偏置的输入，因而在不同位置开始输出。*
+*视频 A，约 两个单元分别接收不同偏置的输入，因而在不同位置开始输出。*
 
 令：
 
@@ -184,7 +183,7 @@ $$
 
 ![A-05：不同活跃状态形成不同斜率](assets/a-250s.png)
 
-*视频 A，约 04:10：两个 ReLU 输出经后层权重组合。这里不是只选择一条路线，而是把各单元的当前响应相加。*
+*视频 A，约 两个 ReLU 输出经后层权重组合。这里不是只选择一条路线，而是把各单元的当前响应相加。*
 
 | 输入区间 | 第一个单元 | 第二个单元 | 总输出的斜率 |
 | --- | --- | --- | --- |
@@ -198,7 +197,7 @@ $$
 
 ![A-06：更多转折组合成折线](assets/a-275s.png)
 
-*视频 A，约 04:35：曲线逼近来自多个单元的组合。ReLU 网络得到的是折线，目标曲线可以被越来越细的分段近似。*
+*视频 A，约 曲线逼近来自多个单元的组合。ReLU 网络得到的是折线，目标曲线可以被越来越细的分段近似。*
 
 在 $x\in[0,4]$ 上构造：
 
@@ -226,7 +225,7 @@ $$
 
 ![A-07：激活规则固定，参数学习组合方式](assets/a-325s.png)
 
-*视频 A，约 05:25：区分固定的激活规则和可训练的 $w,b$。不要把所有能力都归给一个 max 函数。*
+*视频 A，约 区分固定的激活规则和可训练的 $w,b$。不要把所有能力都归给一个 max 函数。*
 
 通用的一维浅层网络可写成：
 
@@ -244,7 +243,7 @@ $w_j,b_j$ 决定各单元响应的方向与阈值，$a_j$ 决定它如何参与�
 
 ![A-08：像素经过参数组合产生中间响应](assets/a-350s.png)
 
-*视频 A，约 05:50：图中像素通过不同参数组合成多个 $z$。这里是机制示意，不能把某个单元直接等同于永久固定的语义概念。*
+*视频 A，约 图中像素通过不同参数组合成多个 $z$。这里是机制示意，不能把某个单元直接等同于永久固定的语义概念。*
 
 假设三个单元给出：
 
@@ -259,13 +258,13 @@ $$
 
 ![A-09：不同图形触发不同响应组合](assets/a-375s.png)
 
-*视频 A，约 06:15：换一个输入后，预激活变为不同数值，因而激活模式也改变。*
+*视频 A，约 换一个输入后，预激活变为不同数值，因而激活模式也改变。*
 
 若另一输入给出 $[1.1,-0.7,2.3]$，输出就是 $[1.1,0,2.3]$。网络现在使用了不同的局部仿射规则；它不是对所有输入始终执行相同的有效矩阵。
 
 ![A-10：归零的是中间响应](assets/a-400s.png)
 
-*视频 A，约 06:40：图中明确区分原图、参数组合后的数值和激活结果。*
+*视频 A，约 图中明确区分原图、参数组合后的数值和激活结果。*
 
 “负数代表不重要”也不是普遍真理：负值可能携带有用信息。ReLU 是一种结构选择，允许负响应的激活则做出不同取舍。
 
@@ -285,7 +284,7 @@ $$
 
 ![B-01：梯度还取决于权重与连接结构](assets/b-100s.png)
 
-*视频 B，约 01:40：把激活局部导数、权重和连接结构放在一起看。局部性质不能直接代替完整网络的分析。*
+*视频 B，约 把激活局部导数、权重和连接结构放在一起看。局部性质不能直接代替完整网络的分析。*
 
 行向量写法中，若 $Z=XW+b$、$H=\phi(Z)$，则：
 
@@ -317,7 +316,7 @@ $$
 
 ![B-02：Sigmoid 曲线与输出范围](assets/b-025s.png)
 
-*视频 B，约 00:25：中间较陡，两端逐渐变平；数值越正越接近 1，越负越接近 0。输出范围和局部斜率是两个不同属性。*
+*视频 B，约 中间较陡，两端逐渐变平；数值越正越接近 1，越负越接近 0。输出范围和局部斜率是两个不同属性。*
 
 - $x$ 很正或很负时，曲线进入饱和区，导数接近 0。
 - 最大导数只有 $1/4$，发生在 $x=0$。
@@ -333,7 +332,7 @@ $$
 
 ![B-03：局部导数进入链式法则](assets/b-075s.png)
 
-*视频 B，约 01:15：以 $x=4$ 为例，局部导数约为 $0.0177$。上游梯度通过这个位置时，要乘上该局部导数。*
+*视频 B，约 以 $x=4$ 为例，局部导数约为 $0.0177$。上游梯度通过这个位置时，要乘上该局部导数。*
 
 ## 八、Tanh：以零为中心，但饱和仍在
 
@@ -346,15 +345,15 @@ $$
 
 ![B-04：Tanh 在零点附近更陡](assets/b-125s.png)
 
-*视频 B，约 02:05：图中比较的是导数曲线，中间峰值更高，不等于全部输入范围都保持大梯度。*
+*视频 B，约 图中比较的是导数曲线，中间峰值更高，不等于全部输入范围都保持大梯度。*
 
 例如 $\tanh(3)\approx0.9951$，导数约 $0.0099$。因此不能把“Tanh 零中心”直接等同于“深层梯度永不消失”。
 
 ![B-05：Tanh 两端仍然饱和](assets/b-150s.png)
 
-*视频 B，约 02:30：输出接近上界后，继续改变输入，输出只变化很少。范围换成 $(-1,1)$ 并没有消除这个现象。*
+*视频 B，约 输出接近上界后，继续改变输入，输出只变化很少。范围换成 $(-1,1)$ 并没有消除这个现象。*
 
-关于深层训练、饱和与初始化的经典研究，见 Glorot、Bengio 的 [Understanding the difficulty of training deep feedforward neural networks](https://proceedings.mlr.press/v9/glorot10a.html)（AISTATS 2010）。
+关于深层训练、饱和与初始化的经典研究，见 Glorot、Bengio 的 [Understanding the difficulty of training deep feedforward neural networks](../../来源.md#doc-21-01)（AISTATS 2010）。
 
 ## 九、ReLU 的收益与边界：稀疏、不可导点与死亡单元
 
@@ -370,7 +369,7 @@ $$
 
 ![B-06：ReLU 正区间的局部导数为一](assets/b-175s.png)
 
-*视频 B，约 02:55：这里的“正侧不变平”指 ReLU 这个局部算子。前后权重与其他层仍会改变梯度。*
+*视频 B，约 这里的“正侧不变平”指 ReLU 这个局部算子。前后权重与其他层仍会改变梯度。*
 
 ### 9.2 一次输出零，不等于神经元死亡
 
@@ -378,7 +377,7 @@ $$
 
 ![B-07：多种输入持续落在负区间](assets/b-200s.png)
 
-*视频 B，约 03:20：重点是“持续负区间”和“多种输入”，不是看到某一次输出为零就宣告单元死亡。*
+*视频 B，约 重点是“持续负区间”和“多种输入”，不是看到某一次输出为零就宣告单元死亡。*
 
 若上游梯度为 2，$x=3$，但 $z=-0.7$，则本次：
 
@@ -398,8 +397,6 @@ $$
 
 它们的正半轴通常都是 $x$。PReLU 论文还研究了适配整流网络的初始化，这与改激活是两个配套问题，不能把所有实验收益归因于一个负斜率。
 
-来源：[He 等，PReLU / 初始化论文](https://arxiv.org/abs/1502.01852)；[Clevert、Unterthiner、Hochreiter，ELU](https://arxiv.org/abs/1511.07289)。
-
 ### 9.4 激活稀疏，不等于矩阵计算已经稀疏
 
 ReLU 产生真零值可以形成稀疏表示，但普通 Dense GEMM 通常仍执行完整矩阵乘法。只有相应稀疏布局、内核和工作负载能利用这些零，才可能转化为计算节省。它也不同于 MoE 路由只执行少数专家。
@@ -416,7 +413,7 @@ $$
 
 ![B-08：SiLU 正区间逐渐接近恒等映射](assets/b-250s.png)
 
-*视频 B，约 04:10：当 $x=4$ 时，$\sigma(4)\approx0.9820$，所以 $4\sigma(4)\approx3.9281$。大正数处输出接近输入。*
+*视频 B，约 当 $x=4$ 时，$\sigma(4)\approx0.9820$，所以 $4\sigma(4)\approx3.9281$。大正数处输出接近输入。*
 
 求导：
 
@@ -430,7 +427,7 @@ $$
 
 ![B-09：同一个负数经过 ReLU 与 SiLU](assets/b-275s.png)
 
-*视频 B，约 04:35：负区输出不再全部为零。注意画面输入只显示一位小数、输出显示四位，不能将其直接当成精确输入输出对：若精确取 $x=-0.2$，SiLU 应约为 $-0.0900$；画面中的 $-0.0694$ 则与更细的输入 $x\approx-0.15$ 相符，可能涉及动画和显示精度。本文手算采用明确的精确输入。*
+*视频 B，约 负区输出不再全部为零。注意画面输入只显示一位小数、输出显示四位，不能将其直接当成精确输入输出对：若精确取 $x=-0.2$，SiLU 应约为 $-0.0900$；画面中的 $-0.0694$ 则与更细的输入 $x\approx-0.15$ 相符，可能涉及动画和显示精度。本文手算采用明确的精确输入。*
 
 ### 10.2 Swish 与 SiLU 是什么关系？
 
@@ -441,8 +438,6 @@ $$
 取 $\beta=1$ 就得到通常实现的 SiLU。$\beta$ 可以作为固定或可学习配置，但并非所有叫 Swish 的实现都会训练它。
 
 历史应谨慎表述：Hendrycks、Gimpel 的 GELU 工作及其版本记录中包含 SiLU 的讨论；Elfwing、Uchibe、Doya 在 2017 年研究了 SiLU 用于强化学习；Ramachandran、Zoph、Le 的 2017 年工作则通过激活搜索系统研究并推广 Swish。不能简单写成“Google 在 2017 年首次发明了 $x\sigma(x)$”。
-
-来源：[GELU 论文 Appendix B 与版本记录](https://arxiv.org/html/1606.08415v5)、[SiLU 强化学习论文](https://arxiv.org/abs/1702.03118)、[Searching for Activation Functions](https://arxiv.org/abs/1710.05941)。有关早期命名的回顾应视为作者的历史叙述，不以此推断个人贡献比例。
 
 ### 10.3 GELU：高斯累积分布函数给输入加权
 
@@ -455,7 +450,7 @@ $$
 
 ![B-10：GELU 将调节系数换成高斯 CDF](assets/b-300s.png)
 
-*视频 B，约 05:00：图中的 $\Phi(x)$ 是调节系数。GELU 与 SiLU 都可以写成“输入乘一个随输入变化的权重”，但两个权重函数不同。*
+*视频 B，约 图中的 $\Phi(x)$ 是调节系数。GELU 与 SiLU 都可以写成“输入乘一个随输入变化的权重”，但两个权重函数不同。*
 
 $$
 \operatorname{GELU}'(x)=\Phi(x)+x\varphi(x),\qquad
@@ -466,7 +461,7 @@ GELU 同样平滑、允许负输出，并且并非全域单调。公式中出现
 
 ![B-11：GELU 使用的是累计面积](assets/b-325s.png)
 
-*视频 B，约 05:25：标准正态密度曲线左侧累计面积构成 $\Phi(x)$。在零点左侧面积为 $0.5$，所以 $\Phi(0)=0.5$，但 $\operatorname{GELU}(0)=0\times0.5=0$。*
+*视频 B，约 标准正态密度曲线左侧累计面积构成 $\Phi(x)$。在零点左侧面积为 $0.5$，所以 $\Phi(0)=0.5$，但 $\operatorname{GELU}(0)=0\times0.5=0$。*
 
 论文给出一种概率直觉：若以 $\Phi(x)$ 的概率保留 $x$，否则置零，这个随机结果的期望是 $x\Phi(x)$。实际常用的 GELU 直接计算确定性函数；它不是训练时自动做一次随机 Dropout。
 
@@ -480,8 +475,6 @@ $$
 $$
 
 论文还讨论了 $x\sigma(1.702x)$ 这类近似。它们与精确 $x\Phi(x)$ 很接近，但不是数学恒等式。复现模型时要核对配置与内核；不能只看到 `gelu` 字样就忽略近似方式。
-
-来源：[Hendrycks、Gimpel，GELU 原文](https://arxiv.org/html/1606.08415v5)、[PyTorch GELU 定义与 approximate 参数](https://docs.pytorch.org/docs/stable/generated/torch.nn.GELU.html)。
 
 ### 10.5 相同输入，直接比较输出与导数
 
@@ -520,13 +513,13 @@ $$
 
 ![B-12：前层把一组输入组合成一组中间特征](assets/b-365s.png)
 
-*视频 B，约 06:05：图中的 $[2,1]$ 被投影为四个中间响应。这里先看完整向量的投影，避免把 FFN 误解为对原始输入各坐标分别独立算到底。*
+*视频 B，约 图中的 $[2,1]$ 被投影为四个中间响应。这里先看完整向量的投影，避免把 FFN 误解为对原始输入各坐标分别独立算到底。*
 
 ### 11.2 视频中的输出投影：四个响应重新组合
 
 ![B-13：后层重新组合中间响应](assets/b-375s.png)
 
-*视频 B，约 06:15：图中激活后的 $[5,0,2,2]$ 进入输出矩阵。第一个输出坐标是一次新的加权求和。*
+*视频 B，约 图中激活后的 $[5,0,2,2]$ 进入输出矩阵。第一个输出坐标是一次新的加权求和。*
 
 例如第一列权重为 $[0.2,0.5,0.1,0.1]^T$，则：
 
@@ -554,9 +547,9 @@ $u$ 可称为内容分支，$a$ 经过 Sigmoid 后产生调节系数。$\odot$ �
 
 ![B-14：GLU 的内容与门控两路投影](assets/b-425s.png)
 
-*视频 B，约 07:05：图中 $W_c$ 对应本文 $W_u$；$W_g$ 产生门控预激活。两路来自同一输入，但参数矩阵不同。*
+*视频 B，约 图中 $W_c$ 对应本文 $W_u$；$W_g$ 产生门控预激活。两路来自同一输入，但参数矩阵不同。*
 
-GLU 的早期代表论文是 Dauphin、Fan、Auli、Grangier 的 [Language Modeling with Gated Convolutional Networks](https://arxiv.org/abs/1612.08083)，首次公开于 2016 年，正式发表于 ICML 2017。原始研究语境是卷积语言模型，不应直接写成“GLU 最初就是 Transformer FFN”。
+GLU 的早期代表论文是 Dauphin、Fan、Auli、Grangier 的 [Language Modeling with Gated Convolutional Networks](../../来源.md#doc-21-08)，首次公开于 2016 年，正式发表于 ICML 2017。原始研究语境是卷积语言模型，不应直接写成“GLU 最初就是 Transformer FFN”。
 
 ### 12.2 SwiGLU：在门控分支使用 Swish / SiLU
 
@@ -578,7 +571,7 @@ $$
 
 ![B-15：SiLU 自门控与 SwiGLU 的两路投影](assets/b-450s.png)
 
-*视频 B，约 07:30：左侧 SiLU 对同一个数做 $z\sigma(z)$；右侧 SwiGLU 用一组投影后的特征去调节另一组投影后的特征。*
+*视频 B，约 左侧 SiLU 对同一个数做 $z\sigma(z)$；右侧 SwiGLU 用一组投影后的特征去调节另一组投影后的特征。*
 
 普通 SiLU FFN 可写成 $\operatorname{SiLU}(xW_1)W_2$；SwiGLU FFN 则是 $(\operatorname{SiLU}(xW_g)\odot xW_u)W_d$。两者不能仅凭激活函数名称互换。
 
@@ -586,13 +579,13 @@ $$
 
 ![B-16：门控是否只能压小？](assets/b-475s.png)
 
-*视频 B，约 07:55：先区分原始 GLU 的 Sigmoid 门和 SwiGLU 的 SiLU 门。它们的值域不同。*
+*视频 B，约 先区分原始 GLU 的 Sigmoid 门和 SwiGLU 的 SiLU 门。它们的值域不同。*
 
 原始 GLU 中 $\sigma(a)\in(0,1)$。SwiGLU 中的 $g=a\sigma(a)$ 则可能为负，也可能大于 1。
 
 ![B-17：压低、放大与翻转](assets/b-510s.png)
 
-*视频 B，约 08:30：对内容坐标 2，示意系数 0.5、2、-0.2 分别得到 1、4、-0.4。这些是乘法作用的示意数，并不是在列出对应的门控预激活。*
+*视频 B，约 对内容坐标 2，示意系数 0.5、2、-0.2 分别得到 1、4、-0.4。这些是乘法作用的示意数，并不是在列出对应的门控预激活。*
 
 因此，门控可以压低幅值、放大幅值，也可以翻转符号。它不是归一化后的概率分布，不要求所有坐标加起来为 1。SiLU 门的负值下界约为 $-0.2785$，也不是任意大的负系数；“可以为负”不等于“负值无界”。
 
@@ -608,7 +601,7 @@ $$
 
 最后通常再乘输出投影 $W_d$。即使 Bilinear 没有显式标量激活，两路相乘也已经产生非线性；这与第二节“纯仿射复合可合并”的前提并不矛盾。
 
-公式与对比来源：[Shazeer，GLU Variants Improve Transformer，Section 2](https://arxiv.org/html/2002.05202v1)。
+公式与对比来源：[Shazeer，GLU Variants Improve Transformer，Section 2](../../来源.md#doc-21-09)。
 
 ## 十三、SwiGLU 完整手算：投影、门控、相乘、输出
 
@@ -685,7 +678,7 @@ $$
 
 ![B-18：两组参数在同一损失下共同训练](assets/b-525s.png)
 
-*视频 B，约 08:45：内容分支与门控分支都接收训练信号。门控没有单独的人工标签，最终损失通过乘法节点传回两路。*
+*视频 B，约 内容分支与门控分支都接收训练信号。门控没有单独的人工标签，最终损失通过乘法节点传回两路。*
 
 若某一路输出很小，另一条路的局部梯度也可能受影响；乘法交互提供表达能力，不自动保证所有参数梯度健康。
 
@@ -753,19 +746,19 @@ GELU 的首次 arXiv 版本标题是 *Bridging Nonlinearities and Stochastic Reg
 
 ### 15.2 GELU 论文怎么读？
 
-读 [Section 2](https://arxiv.org/html/1606.08415v5) 时先区分概率动机与确定性函数，再核对精确式和近似式。读实验时看网络、数据集、优化器是否一致，而非只凭曲线更平滑推断一定更好。
+读 [Section 2](../../来源.md#doc-21-04) 时先区分概率动机与确定性函数，再核对精确式和近似式。读实验时看网络、数据集、优化器是否一致，而非只凭曲线更平滑推断一定更好。
 
 GELU 工作覆盖了多种任务，但并未给出“所有模型中 GELU 都优于 ReLU”的普遍定理。平滑性、负区响应和训练设置需要共同考虑。
 
 ### 15.3 Swish 论文怎么读？
 
-[Searching for Activation Functions](https://arxiv.org/html/1710.05941v2) 的重要内容不仅是最后一个公式，还包括搜索空间、候选操作以及跨模型验证。Section 4 讨论 $\beta$ 和函数性质，Section 5 给出实验。
+[Searching for Activation Functions](../../来源.md#doc-21-10) 的重要内容不仅是最后一个公式，还包括搜索空间、候选操作以及跨模型验证。Section 4 讨论 $\beta$ 和函数性质，Section 5 给出实验。
 
 该论文报告在特定 ImageNet 模型上替换激活后有收益，但这不支持“把任意已训练网络中的 ReLU 直接换成 SiLU，就会自动提高精度”。训练过程与模型分布都会改变。
 
 ### 15.4 GLU Variants 论文的关键是控制预算
 
-作者 Noam Shazeer 在 [Section 2–3](https://arxiv.org/html/2002.05202v1) 中比较了多种 FFN 结构，并缩小门控层宽度，控制主要参数与计算预算。其 T5 风格实验采用 $d=768$，普通 FFN 宽度 3072，门控变体宽度 2048。
+作者 Noam Shazeer 在 [Section 2–3](../../来源.md#doc-21-09) 中比较了多种 FFN 结构，并缩小门控层宽度，控制主要参数与计算预算。其 T5 风格实验采用 $d=768$，普通 FFN 宽度 3072，门控变体宽度 2048。
 
 论文 Table 1 中，完成 524,288 个训练步后的 held-out **log-perplexity** 如下，越低越好：
 
@@ -780,7 +773,7 @@ GELU 工作覆盖了多种任务，但并未给出“所有模型中 GELU 都优
 
 ![B-19：实验结果也有边界](assets/b-550s.png)
 
-*视频 B，约 09:10：视频也明确指出“SwiGLU 不等于每项第一”。评价一项结构需要看受控实验，而非只看技术名称的先后。*
+*视频 B，约 视频也明确指出“SwiGLU 不等于每项第一”。评价一项结构需要看受控实验，而非只看技术名称的先后。*
 
 “大模型集体换掉 ReLU”适合做视频标题，论文解读中应改为具体模型、具体模块与具体配置。本文不把技术路线写成所有模型同步升级的单线历史。
 
@@ -839,7 +832,6 @@ $$
 ```python
 import math
 
-
 def sigmoid(x):
     # 分段避免对大负数直接计算 exp(-x) 而溢出
     if x >= 0:
@@ -847,18 +839,14 @@ def sigmoid(x):
     e = math.exp(x)
     return e / (1.0 + e)
 
-
 def relu(x):
     return max(0.0, x)
-
 
 def silu(x):
     return x * sigmoid(x)
 
-
 def gelu_exact(x):
     return 0.5 * x * (1.0 + math.erf(x / math.sqrt(2.0)))
-
 
 def gelu_tanh(x):
     z = math.sqrt(2.0 / math.pi) * (x + 0.044715 * x**3)
@@ -875,7 +863,6 @@ def gelu_tanh(x):
 # W2: [hidden, d_model]
 def ordinary_ffn(x, W1, W2, activation):
     return activation(x @ W1) @ W2
-
 
 # Wu、Wg: [d_model, gated_hidden]
 # Wd: [gated_hidden, d_model]
@@ -903,7 +890,7 @@ $$
 \frac{2}{(1+\alpha^2)n_{\mathrm{in}}}.
 $$
 
-这来自对传播二阶矩的近似分析，不能忽略假设后宣布每层方差都严格不变。带残差、归一化、门控和深度缩放的网络，通常需要配套的整体初始化方案。来源：[He 等，Section 2.2](https://arxiv.org/abs/1502.01852)。
+这来自对传播二阶矩的近似分析，不能忽略假设后宣布每层方差都严格不变。带残差、归一化、门控和深度缩放的网络，通常需要配套的整体初始化方案。来源：[He 等，Section 2.2](../../来源.md#doc-21-02)。
 
 ### 17.4 复现与排错时的检查顺序
 
@@ -933,7 +920,7 @@ $$
 
 ![B-20：从饱和、硬截断到平滑与门控](assets/b-575s.png)
 
-*视频 B，约 09:35：作为路线回顾。这里应理解为对不同设计取舍的整理，不是“后来的函数在一切任务中都胜过前者”的排行榜。*
+*视频 B，约 作为路线回顾。这里应理解为对不同设计取舍的整理，不是“后来的函数在一切任务中都胜过前者”的排行榜。*
 
 ### 18.2 经常混淆的几句话
 
@@ -961,96 +948,81 @@ $$
 
 参考结果：第 3 题为 $6.5$，相对目标 $6.25$ 高 $0.25$；第 5 题为 $[1,0.6]$，点积则为标量 $1.6$；第 6 题为 $8d/3$，实际还需处理取整。其他题可对照前文推导。
 
-## 十九、视频来源、截图索引与原始资料
-
-### 19.1 两条视频的身份与用途
-
-两条视频均为 **阿栗学长** 的《AI 原理拆解》系列。作者不同于本仓库残差、归一化文档所参考的“神经元出逃计划”，不要混淆署名。
-
-| 标记 | 视频 | 页面显示发布时间 | 本文用途 |
-| --- | --- | --- | --- |
-| A | 第 8 集，标题开头《没有它，神经网络堆 1000 层也只等于 1 层》；时长约 07:20 | 2026-10-02 08:18 | 仿射合并、ReLU 转折、折线逼近、图像响应 |
-| B | 第 9 集，标题开头《大模型为什么集体换掉 ReLU？》；时长约 09:59 | 2026-10-03 08:32 | 饱和与导数、SiLU / GELU、SwiGLU 结构与实验边界 |
-
-视频 A：[用户提供的作者页入口](https://www.douyin.com/user/MS4wLjABAAAAUv81cxXz9kyT3Cwtq3euTsjxBv3QGK3oyf-DyYWszAPTq8TOPzmdzGk45fREttCD?from_tab_name=main&modal_id=7691759735363734810) · [直接视频入口](https://www.douyin.com/video/7691759735363734810)。
-
-视频 B：[用户提供的作者页入口](https://www.douyin.com/user/MS4wLjABAAAAUv81cxXz9kyT3Cwtq3euTsjxBv3QGK3oyf-DyYWszAPTq8TOPzmdzGk45fREttCD?from_tab_name=main&modal_id=7692189952385223945) · [直接视频入口](https://www.douyin.com/video/7692189952385223945)。原消息第二个链接末尾带有中文逗号，访问时按视频 ID 去除了该标点。
+## 十九、配图索引
 
 ### 19.2 30 张实际画面的对应关系
 
-| 图号 | 时间点（约） | 内容 | 文件 |
-| --- | --- | --- | --- |
-| A-01 | 00:50 | 连续权重乘法 | [a-050s.png](assets/a-050s.png) |
-| A-02 | 02:05 | 训练仍只能移动直线 | [a-125s.png](assets/a-125s.png) |
-| A-03 | 02:55 | ReLU 零点转折 | [a-175s.png](assets/a-175s.png) |
-| A-04 | 03:45 | 第一个单元越过阈值 | [a-225s.png](assets/a-225s.png) |
-| A-05 | 04:10 | 多单元响应组合 | [a-250s.png](assets/a-250s.png) |
-| A-06 | 04:35 | 更多转折与折线逼近 | [a-275s.png](assets/a-275s.png) |
-| A-07 | 05:25 | 激活规则与可训练参数 | [a-325s.png](assets/a-325s.png) |
-| A-08 | 05:50 | 像素组合为预激活 | [a-350s.png](assets/a-350s.png) |
-| A-09 | 06:15 | 输入改变、响应组合改变 | [a-375s.png](assets/a-375s.png) |
-| A-10 | 06:40 | 归零的是中间响应 | [a-400s.png](assets/a-400s.png) |
-| B-01 | 01:40 | 权重、局部导数与结构 | [b-100s.png](assets/b-100s.png) |
-| B-02 | 00:25 | Sigmoid 曲线 | [b-025s.png](assets/b-025s.png) |
-| B-03 | 01:15 | Sigmoid 导数与链式法则 | [b-075s.png](assets/b-075s.png) |
-| B-04 | 02:05 | Tanh 中间更陡 | [b-125s.png](assets/b-125s.png) |
-| B-05 | 02:30 | Tanh 两端饱和 | [b-150s.png](assets/b-150s.png) |
-| B-06 | 02:55 | ReLU 正区导数 | [b-175s.png](assets/b-175s.png) |
-| B-07 | 03:20 | 持续负区间 | [b-200s.png](assets/b-200s.png) |
-| B-08 | 04:10 | SiLU 正区响应 | [b-250s.png](assets/b-250s.png) |
-| B-09 | 04:35 | ReLU / SiLU 负区；显示精度说明见图注 | [b-275s.png](assets/b-275s.png) |
-| B-10 | 05:00 | GELU 加权结构 | [b-300s.png](assets/b-300s.png) |
-| B-11 | 05:25 | 高斯 CDF 累计面积 | [b-325s.png](assets/b-325s.png) |
-| B-12 | 06:05 | 前层投影 | [b-365s.png](assets/b-365s.png) |
-| B-13 | 06:15 | 输出投影 | [b-375s.png](assets/b-375s.png) |
-| B-14 | 07:05 | GLU 双投影 | [b-425s.png](assets/b-425s.png) |
-| B-15 | 07:30 | SiLU 与 SwiGLU 的区别 | [b-450s.png](assets/b-450s.png) |
-| B-16 | 07:55 | 门控值域问题 | [b-475s.png](assets/b-475s.png) |
-| B-17 | 08:30 | 压低、放大、翻转 | [b-510s.png](assets/b-510s.png) |
-| B-18 | 08:45 | 两路共同训练 | [b-525s.png](assets/b-525s.png) |
-| B-19 | 09:10 | 实验结论的边界 | [b-550s.png](assets/b-550s.png) |
-| B-20 | 09:35 | 技术路线回顾 | [b-575s.png](assets/b-575s.png) |
-
-图片直接截取指定视频的实际画面，保留画面中的文字、字幕和可能出现的标识；未把它们标成论文原图。视频画面及其原始素材的权利归相关作者或权利人所有。播放器定位与动画状态可能带来帧级偏差，时间点用于返回原视频定位。
+| 图号 | 内容 | 文件 |
+| --- | --- | --- |
+| A-01 | 连续权重乘法 | [a-050s.png](assets/a-050s.png) |
+| A-02 | 训练仍只能移动直线 | [a-125s.png](assets/a-125s.png) |
+| A-03 | ReLU 零点转折 | [a-175s.png](assets/a-175s.png) |
+| A-04 | 第一个单元越过阈值 | [a-225s.png](assets/a-225s.png) |
+| A-05 | 多单元响应组合 | [a-250s.png](assets/a-250s.png) |
+| A-06 | 更多转折与折线逼近 | [a-275s.png](assets/a-275s.png) |
+| A-07 | 激活规则与可训练参数 | [a-325s.png](assets/a-325s.png) |
+| A-08 | 像素组合为预激活 | [a-350s.png](assets/a-350s.png) |
+| A-09 | 输入改变、响应组合改变 | [a-375s.png](assets/a-375s.png) |
+| A-10 | 归零的是中间响应 | [a-400s.png](assets/a-400s.png) |
+| B-01 | 权重、局部导数与结构 | [b-100s.png](assets/b-100s.png) |
+| B-02 | Sigmoid 曲线 | [b-025s.png](assets/b-025s.png) |
+| B-03 | Sigmoid 导数与链式法则 | [b-075s.png](assets/b-075s.png) |
+| B-04 | Tanh 中间更陡 | [b-125s.png](assets/b-125s.png) |
+| B-05 | Tanh 两端饱和 | [b-150s.png](assets/b-150s.png) |
+| B-06 | ReLU 正区导数 | [b-175s.png](assets/b-175s.png) |
+| B-07 | 持续负区间 | [b-200s.png](assets/b-200s.png) |
+| B-08 | SiLU 正区响应 | [b-250s.png](assets/b-250s.png) |
+| B-09 | ReLU / SiLU 负区；显示精度说明见图注 | [b-275s.png](assets/b-275s.png) |
+| B-10 | GELU 加权结构 | [b-300s.png](assets/b-300s.png) |
+| B-11 | 高斯 CDF 累计面积 | [b-325s.png](assets/b-325s.png) |
+| B-12 | 前层投影 | [b-365s.png](assets/b-365s.png) |
+| B-13 | 输出投影 | [b-375s.png](assets/b-375s.png) |
+| B-14 | GLU 双投影 | [b-425s.png](assets/b-425s.png) |
+| B-15 | SiLU 与 SwiGLU 的区别 | [b-450s.png](assets/b-450s.png) |
+| B-16 | 门控值域问题 | [b-475s.png](assets/b-475s.png) |
+| B-17 | 压低、放大、翻转 | [b-510s.png](assets/b-510s.png) |
+| B-18 | 两路共同训练 | [b-525s.png](assets/b-525s.png) |
+| B-19 | 实验结论的边界 | [b-550s.png](assets/b-550s.png) |
+| B-20 | 技术路线回顾 | [b-575s.png](assets/b-575s.png) |
 
 截图中的机制示意、实验结论、浮点数字分别核对：教学隐喻不代替证明；单个实验不代替普遍结论；B-09 的显示精度与精确手算结果的区别已在图注说明。本文额外的矩阵、XOR、折线与梯度例子均为教学构造。
 
 ### 19.3 原始论文与实现资料
 
-1. Nair、Hinton. **Rectified Linear Units Improve Restricted Boltzmann Machines.** ICML 2010. [原文](https://icml.cc/Conferences/2010/papers/432.pdf)。
-2. Glorot、Bengio. **Understanding the difficulty of training deep feedforward neural networks.** AISTATS 2010. [PMLR](https://proceedings.mlr.press/v9/glorot10a.html)。
-3. Glorot、Bordes、Bengio. **Deep Sparse Rectifier Neural Networks.** AISTATS 2011. [PMLR](https://proceedings.mlr.press/v15/glorot11a.html)。
-4. He、Zhang、Ren、Sun. **Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.** ICCV 2015. [arXiv](https://arxiv.org/abs/1502.01852)。
-5. Clevert、Unterthiner、Hochreiter. **Fast and Accurate Deep Network Learning by Exponential Linear Units (ELUs).** ICLR 2016. [arXiv](https://arxiv.org/abs/1511.07289)。
-6. Hendrycks、Gimpel. **Gaussian Error Linear Units (GELUs).** 首次公开于 2016 年. [版本记录](https://arxiv.org/abs/1606.08415) · [首次版本正文](https://arxiv.org/html/1606.08415v1)。
-7. Dauphin、Fan、Auli、Grangier. **Language Modeling with Gated Convolutional Networks.** ICML 2017. [arXiv](https://arxiv.org/abs/1612.08083)。
-8. Elfwing、Uchibe、Doya. **Sigmoid-Weighted Linear Units for Neural Network Function Approximation in Reinforcement Learning.** 2017. [arXiv](https://arxiv.org/abs/1702.03118)。
-9. Ramachandran、Zoph、Le. **Searching for Activation Functions.** 2017. [arXiv](https://arxiv.org/abs/1710.05941)。
-10. Shazeer. **GLU Variants Improve Transformer.** 2020. [arXiv](https://arxiv.org/abs/2002.05202)。
-11. PyTorch 官方接口：[GELU](https://docs.pytorch.org/docs/stable/generated/torch.nn.GELU.html) · [SiLU](https://docs.pytorch.org/docs/stable/generated/torch.nn.SiLU.html)。复现时以目标模型锁定的库版本与配置为准。
+1. Nair、Hinton. **Rectified Linear Units Improve Restricted Boltzmann Machines.** ICML 2010. [原文](../../来源.md#doc-21-15)。
+2. Glorot、Bengio. **Understanding the difficulty of training deep feedforward neural networks.** AISTATS 2010. [PMLR](../../来源.md#doc-21-01)。
+3. Glorot、Bordes、Bengio. **Deep Sparse Rectifier Neural Networks.** AISTATS 2011. [PMLR](../../来源.md#doc-21-16)。
+4. He、Zhang、Ren、Sun. **Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.** ICCV 2015. [arXiv](../../来源.md#doc-21-02)。
+5. Clevert、Unterthiner、Hochreiter. **Fast and Accurate Deep Network Learning by Exponential Linear Units (ELUs).** ICLR 2016. [arXiv](../../来源.md#doc-21-03)。
+6. Hendrycks、Gimpel. **Gaussian Error Linear Units (GELUs).** 首次公开于 2016 年. [版本记录](../../来源.md#doc-21-17) · [首次版本正文](../../来源.md#doc-21-18)。
+7. Dauphin、Fan、Auli、Grangier. **Language Modeling with Gated Convolutional Networks.** ICML 2017. [arXiv](../../来源.md#doc-21-08)。
+8. Elfwing、Uchibe、Doya. **Sigmoid-Weighted Linear Units for Neural Network Function Approximation in Reinforcement Learning.** 2017. [arXiv](../../来源.md#doc-21-05)。
+9. Ramachandran、Zoph、Le. **Searching for Activation Functions.** 2017. [arXiv](../../来源.md#doc-21-06)。
+10. Shazeer. **GLU Variants Improve Transformer.** 2020. [arXiv](../../来源.md#doc-21-19)。
+11. PyTorch 官方接口：[GELU](../../来源.md#doc-21-07) · [SiLU](../../来源.md#doc-21-20)。复现时以目标模型锁定的库版本与配置为准。
 
 ## 补充画面索引
 
-### 视频 A · 01:15 · 多个输入汇入一个神经元
+### 多个输入汇入一个神经元
 
-![01:15，多个输入汇入一个神经元](assets/原视频补图/acta-0075s.jpg)
+![多个输入汇入一个神经元](assets/原视频补图/acta-0075s.jpg)
 
 每条输入先乘各自的权重，再与偏置相加。输入由一个增到三个，只增加了参与求和的项。是否出现分段响应，还要看求和后接的激活函数。
 
-### 视频 A · 02:55 · ReLU 在零点切换分支
+### ReLU 在零点切换分支
 
-![02:55，ReLU 在零点切换分支](assets/原视频补图/acta-0175s.jpg)
+![ReLU 在零点切换分支](assets/原视频补图/acta-0175s.jpg)
 
 横轴是加权和 $z$。左侧输出一直是零，右侧直接保留 $z$。例如输入 $-2$ 和 $2$ 分别得到 0 和 2，这个转折无法用同一条直线表示。
 
-### 视频 B · 01:15 · Sigmoid 饱和时梯度乘很小的局部因子
+### Sigmoid 饱和时梯度乘很小的局部因子
 
-![01:15，Sigmoid 饱和时梯度乘很小的局部因子](assets/原视频补图/actb-0075s.jpg)
+![Sigmoid 饱和时梯度乘很小的局部因子](assets/原视频补图/actb-0075s.jpg)
 
 图上 $x=4$ 时斜率约为 0.0177。若上游梯度为 2，经过这一步约剩 0.0354。曲线的输出接近 1 和导数接近 0 可以同时发生。
 
-### 视频 B · 02:55 · ReLU 正侧局部导数为 1
+### ReLU 正侧局部导数为 1
 
-![02:55，ReLU 正侧局部导数为 1](assets/原视频补图/actb-0175s.jpg)
+![ReLU 正侧局部导数为 1](assets/原视频补图/actb-0175s.jpg)
 
 正区间的两点输出差等于输入差。反传到这一个算子时梯度乘 1。整层还有权重矩阵，连续层的梯度大小仍取决于完整链路。

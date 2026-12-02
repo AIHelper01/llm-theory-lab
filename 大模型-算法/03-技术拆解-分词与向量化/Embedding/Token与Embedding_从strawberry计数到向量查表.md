@@ -1,8 +1,6 @@
 # Token 与 Embedding：从 strawberry 计数到向量查表
 
 > **整理日期：** 2026-11-09  
-> **视频来源：** 神经元出逃计划，《大模型为什么数不清 strawberry 里的 r？从分词到 Embedding 一次性讲清楚》，2026-10-30 发布，约 9 分钟。  
-> **原视频：** [抖音视频](https://www.douyin.com/video/7702464487491702059)  
 > **内容：** 27 张视频截图，串联字符、BPE、Token ID、Embedding、向量训练和字母计数；另补充查表、梯度及容量手算。截图中的模型版本、编号及检索数值作为作者演示记录，不作为本文独立复现结果。
 
 **目录位置：** 归入 `03-技术拆解-分词与向量化/Embedding/`。若想逐轮复算 BPE，先读 [BPE 分词：从相邻合并到 Embedding](../BPE分词/BPE分词_从相邻合并到Embedding.md)；本篇重点解释编号怎样变成可训练向量，以及这与字符任务的关系。
@@ -17,7 +15,7 @@
 
 ## 一、strawberry 中有几个 r？
 
-![视频 00:00：字母计数问题](assets/video-000s.jpg)
+![字母计数问题](assets/video-000s.jpg)
 
 `strawberry` 的字符依次为：
 
@@ -28,7 +26,7 @@
 
 因此小写 `r` 有 3 个，位于第 3、8、9 个字符。
 
-![视频 00:20：完整词可能映射到一个编号](assets/video-020s.jpg)
+![完整词可能映射到一个编号](assets/video-020s.jpg)
 
 视频展示某个分词器将完整词映射到一个 ID。若一个词以整体 Token 进入模型，模型接收到的序列位置不再逐一对应其中每个字母。需要将 Token 与拼写信息联系起来，再进行字符级操作；这与直接在字符数组上执行循环不同。
 
@@ -36,7 +34,7 @@
 
 ## 二、先区分字符、字节、Token、ID 和向量
 
-![视频 00:40：从文字走到向量](assets/video-040s.jpg)
+![从文字走到向量](assets/video-040s.jpg)
 
 | 对象 | 它是什么 | 不应混淆成什么 |
 | --- | --- | --- |
@@ -47,7 +45,7 @@
 | Embedding | 由 ID 选取的可训练向量 | 不是 Token 的原始拼写字符串 |
 | 隐藏状态 | 模型结合位置及上下文计算得到的表示 | 不等于固定的输入查表行 |
 
-![视频 01:00：分词与编号](assets/video-060s.jpg)
+![分词与编号](assets/video-060s.jpg)
 
 “只认向量，不认字”适合作为入口的比喻。更准确的说法是：神经网络接收数值表示，而如何利用其中的字符或语义信息，取决于表示与后续训练。
 
@@ -55,11 +53,11 @@
 
 ## 三、为什么不全部按字符或字节切？
 
-![视频 01:20：按字节切的另一端](assets/video-080s.jpg)
+![按字节切的另一端](assets/video-080s.jpg)
 
 细粒度切分覆盖灵活，但同一文本可能形成更长序列。UTF-8 中很多常见汉字占三个字节，部分扩展区汉字占四个；英文 ASCII 字母通常一个字节。不能把所有语言都按同一个字节 / 字符比例计算。
 
-![视频 01:40：序列变长带来计算代价](assets/video-100s.jpg)
+![序列变长带来计算代价](assets/video-100s.jpg)
 
 标准全注意力的 QK 分数和 AV 聚合含有随序列长度 $T$ 二次增长的工作。固定隐藏维度时，如果 Token 序列长度恰好变为原来的 3 倍，这一部分理论运算量约变为 9 倍；FFN 等逐位置工作约随长度线性增长。
 
@@ -67,43 +65,43 @@
 
 ## 四、BPE：按统计反复合并相邻片段
 
-![视频 02:00：训练语料中的片段](assets/video-120s.jpg)
+![训练语料中的片段](assets/video-120s.jpg)
 
-![视频 02:20：极简词频示例](assets/video-140s.jpg)
+![极简词频示例](assets/video-140s.jpg)
 
-![视频 02:40：在当前结果上继续合并](assets/video-160s.jpg)
+![在当前结果上继续合并](assets/video-160s.jpg)
 
 视频用 `strawberry`、`her` 等词的出现频次演示：从小单位出发，统计当前相邻对，合并高频对，再统计。学习的是一套有顺序的规则，不是逐词判断“哪个字符串语义完整”。
 
 已有专题给出了完整三轮手算与代码，详见 [BPE 的统计与合并](../BPE分词/BPE分词_从相邻合并到Embedding.md)。使用时通常冻结规则，按已学到的合并优先级编码，不会每来一句话就重新统计整个词表。
 
-![视频 03:00：真实合并规则规模](assets/video-180s.jpg)
+![真实合并规则规模](assets/video-180s.jpg)
 
 ### 4.1 预分词还决定哪些边界不能跨
 
 在完整工程流程中，规范化、预分词、特殊 Token、BPE 和解码器各有职责。字母与数字是否分段、数字是否逐位拆分、空格是否附着在 Token 前面，都取决于配置。
 
-不能把某个分词器的“数字逐位切分”推广成所有模型的规则。更换空格、大小写、语言或上下文，也可能改变 Token 边界。可参照 [Hugging Face Tokenizers 的组件说明](https://huggingface.co/docs/tokenizers/main/en/components)。
+不能把某个分词器的“数字逐位切分”推广成所有模型的规则。更换空格、大小写、语言或上下文，也可能改变 Token 边界。可参照 [Hugging Face Tokenizers 的组件说明](../../../来源.md#doc-34-02)。
 
-![视频 03:20：基础字节可以组合表示新输入](assets/video-200s.jpg)
+![基础字节可以组合表示新输入](assets/video-200s.jpg)
 
 如果保留全部基础字节并使用相应字节级实现，就能把没有整体 Token 的新组合退回更小片段。字符级 BPE 若初始字符表缺少某字符，则不自动具有同样覆盖性。
 
 ## 五、同一个词为什么有时一块、有时多块？
 
-![视频 03:40：不同上下文中的切分](assets/video-220s.jpg)
+![不同上下文中的切分](assets/video-220s.jpg)
 
-![视频 04:00：字母与数字的边界示例](assets/video-240s.jpg)
+![字母与数字的边界示例](assets/video-240s.jpg)
 
 输入前面的空格、词周围的标点、预分词规则及词表都会影响编码。例如 `strawberry`、` strawberry`、`straw berry` 并不是相同字节序列。最后一种甚至改变了原始输入，不能只把它看作“同一个字符串的无损展示”。
 
-![视频 04:20：词表规模增大](assets/video-260s.jpg)
+![词表规模增大](assets/video-260s.jpg)
 
 常见片段更大，有时可以缩短序列；词表增大，也会增加输入 Embedding 和可能的输出映射成本。大词表本身不能保证更强的理解能力或更可靠的字符操作。
 
 ## 六、编号相邻，不表示语义相近
 
-![视频 04:40：两个相邻 Token ID](assets/video-280s.jpg)
+![两个相邻 Token ID](assets/video-280s.jpg)
 
 Token ID 70135 与 70136 的差是 1，不代表对应词语的含义相近。视频编号属于它展示的词表，不是所有分词器的通用编号。
 
@@ -113,7 +111,7 @@ Token ID 70135 与 70136 的差是 1，不代表对应词语的含义相近。�
 
 ## 七、Embedding：一张 V 行、d 列的可训练表
 
-![视频 05:00：Embedding 表的行列](assets/video-300s.jpg)
+![Embedding 表的行列](assets/video-300s.jpg)
 
 设词表可索引行数为 $V$，向量宽度为 $d$：
 
@@ -158,7 +156,7 @@ $$
 
 ## 八、“同一行”与“不同语境”并不矛盾
 
-![视频 05:20：同一编号选取固定行](assets/video-320s.jpg)
+![同一编号选取固定行](assets/video-320s.jpg)
 
 固定检查点在标准输入查表时，相同 ID 对应相同基础向量。但不同位置可以有不同的位置信息，后续通过注意力及其他模块与上下文交互，得到不同隐藏状态。
 
@@ -168,7 +166,7 @@ $$
 
 ## 九、表里的数字是谁学出来的？
 
-![视频 05:40：向量的训练来源](assets/video-340s.jpg)
+![向量的训练来源](assets/video-340s.jpg)
 
 在常见语言模型训练中，损失沿计算图反传到输入 Embedding。若使用自回归交叉熵：
 
@@ -203,9 +201,9 @@ $$
 
 ## 十、相似度、近邻和向量加减能说明什么？
 
-![视频 06:00：训练后向量的展示](assets/video-360s.jpg)
+![训练后向量的展示](assets/video-360s.jpg)
 
-![视频 06:20：以“猫”为中心的近邻](assets/video-380s.jpg)
+![以“猫”为中心的近邻](assets/video-380s.jpg)
 
 余弦相似度是：
 
@@ -215,7 +213,7 @@ $$
 
 在非零向量下，它衡量方向相近程度，不是相同含义的概率。使用哪一层、是否归一化、候选词表、语言和 Token 边界都会影响近邻结果。
 
-![视频 06:40：向量加减的类比演示](assets/video-400s.jpg)
+![向量加减的类比演示](assets/video-400s.jpg)
 
 视频展示“巴黎 − 法国 + 日本”一类查询。词向量空间有时呈现可用于类比的结构，但这不是对所有词和所有检查点都成立的语义代数。对比时还要说明是否排除了查询词、使用什么距离和哪一份权重。
 
@@ -223,9 +221,9 @@ $$
 
 ## 十一、整体 Token 会把内部字母“抹掉”吗？
 
-![视频 07:00：向量中仍可能包含拼写信息](assets/video-420s.jpg)
+![向量中仍可能包含拼写信息](assets/video-420s.jpg)
 
-![视频 07:20：三个 r 被包含在整体 Token 中](assets/video-440s.jpg)
+![三个 r 被包含在整体 Token 中](assets/video-440s.jpg)
 
 需要区分三个层面：
 
@@ -237,7 +235,7 @@ $$
 
 ## 十二、拆开字母和使用代码，各改善哪一部分？
 
-![视频 07:40：展开为独立字母](assets/video-460s.jpg)
+![展开为独立字母](assets/video-460s.jpg)
 
 把字符串写成 `s t r a w b e r r y`，可能让字符操作更直观，但同时改变了输入文本；是否形成逐字母 Token 仍需实际检查分词结果，模型也可能在计数环节出错。
 
@@ -253,11 +251,11 @@ print(len(positions), positions)  # 3 [3, 8, 9]
 
 ## 十三、把模型入口重新串起来
 
-![视频 08:00：完整问题的 Token 序列](assets/video-480s.jpg)
+![完整问题的 Token 序列](assets/video-480s.jpg)
 
-![视频 08:20：从入口到深层网络](assets/video-500s.jpg)
+![从入口到深层网络](assets/video-500s.jpg)
 
-![视频 08:40：输出层对词表各行计算分数](assets/video-520s.jpg)
+![输出层对词表各行计算分数](assets/video-520s.jpg)
 
 一个关于 strawberry 的提问，既包含任务说明，也包含目标字符串。整个输入按实际 Tokenizer 编码，ID 经 Embedding 查表进入网络，后续层结合上下文产生表示，再由输出映射预测回答 Token。
 
@@ -281,37 +279,37 @@ python3 embedding_math.py
 
 | 时间 | 原始资料与作者 | 对应内容 |
 | --- | --- | --- |
-| 2013-01-16 | Tomas Mikolov、Kai Chen、Greg Corrado、Jeffrey Dean，*Efficient Estimation of Word Representations in Vector Space*，[论文](https://arxiv.org/abs/1301.3781) | 分布式词表示的代表研究；不作为 Embedding 的唯一发明来源 |
-| 2016 | Rico Sennrich、Barry Haddow、Alexandra Birch，*Neural Machine Translation of Rare Words with Subword Units*，[ACL 论文](https://aclanthology.org/P16-1162/) | BPE 子词表示 |
-| 2016-07-15 | Piotr Bojanowski、Edouard Grave、Armand Joulin、Tomas Mikolov，*Enriching Word Vectors with Subword Information*，[论文](https://arxiv.org/abs/1607.04606) | 显式引入字符 n-gram 信息的另一种表示方式，不能直接等同于标准 LLM 输入查表 |
-| 2017-06-12 | Ashish Vaswani 等八位共同作者，*Attention Is All You Need*，[完整作者及论文](https://arxiv.org/abs/1706.03762) | 输入表示、上下文计算与输出预测的基础 |
+| 2013-01-16 | Tomas Mikolov、Kai Chen、Greg Corrado、Jeffrey Dean，*Efficient Estimation of Word Representations in Vector Space*，[论文](../../../来源.md#doc-34-03) | 分布式词表示的代表研究；不作为 Embedding 的唯一发明来源 |
+| 2016 | Rico Sennrich、Barry Haddow、Alexandra Birch，*Neural Machine Translation of Rare Words with Subword Units*，[ACL 论文](../../../来源.md#doc-34-04) | BPE 子词表示 |
+| 2016-07-15 | Piotr Bojanowski、Edouard Grave、Armand Joulin、Tomas Mikolov，*Enriching Word Vectors with Subword Information*，[论文](../../../来源.md#doc-34-05) | 显式引入字符 n-gram 信息的另一种表示方式，不能直接等同于标准 LLM 输入查表 |
+| 2017-06-12 | Ashish Vaswani 等八位共同作者，*Attention Is All You Need*，[完整作者及论文](../../../来源.md#doc-34-06) | 输入表示、上下文计算与输出预测的基础 |
 
-| 时间点 | 视频内容 |
-| --- | --- |
-| 00:00—01:00，每 20 秒一帧 | strawberry、分词与模型入口 |
-| 01:20—03:20，每 20 秒一帧 | 字节粒度、计算成本、BPE 与基础覆盖 |
-| 03:40—04:40，每 20 秒一帧 | 切分边界、词表与编号 |
-| 05:00—06:40，每 20 秒一帧 | Embedding 表、训练、近邻与类比 |
-| 07:00—08:40，每 20 秒一帧 | 字符信息、字母展开与入口总结 |
+| 视频内容 |
+| --- |
+| strawberry、分词与模型入口 |
+| 字节粒度、计算成本、BPE 与基础覆盖 |
+| 切分边界、词表与编号 |
+| Embedding 表、训练、近邻与类比 |
+| 字符信息、字母展开与入口总结 |
 
 27 张图片来自指定视频，版权归原作者或相应权利人所有。视频中的具体模型数值仅作为演示记录；独立手算、训练梯度说明及适用边界由本文补充。
 
 ## 补充画面索引
 
-### 01:10 · run、running、ran 放到同一条文本上
+### run、running、ran 放到同一条文本上
 
-![01:10，run、running、ran 放到同一条文本上](assets/原视频补图/emb-0070s.jpg)
+![run、running、ran 放到同一条文本上](assets/原视频补图/emb-0070s.jpg)
 
 相近词义的拼写可以不同。分词阶段先按词表和字节模式切分，后续表示才参与模型对语法和语义的建模。图上的字母格说明输入素材，不足以推断实际 Token 边界。
 
-### 03:50 · 对比独写和带前置空格的 strawberry
+### 对比独写和带前置空格的 strawberry
 
-![03:50，对比独写和带前置空格的 strawberry](assets/原视频补图/emb-0230s.jpg)
+![对比独写和带前置空格的 strawberry](assets/原视频补图/emb-0230s.jpg)
 
 图中的分词器把独写形式切成三个片段，带空格形式用一个 ID 表示。空格是实际输入的一部分。复现时应把空格和模型的分词器版本一起记录。
 
-### 06:50 · 在有限候选中查看向量算术结果
+### 在有限候选中查看向量算术结果
 
-![06:50，在有限候选中查看向量算术结果](assets/原视频补图/emb-0410s.jpg)
+![在有限候选中查看向量算术结果](assets/原视频补图/emb-0410s.jpg)
 
 图中对「巴黎 − 法国 + 日本」的结果做候选排序，东京居前。排名受候选集合、向量选取和相似度算法影响。把候选列表换掉再比较，可检验这次近邻结果有多稳定。

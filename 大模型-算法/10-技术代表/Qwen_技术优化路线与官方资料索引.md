@@ -36,7 +36,7 @@ Qwen 的主要优化，可以对应到以下位置：
 
 这些变化分布在不同版本和分支中，**并不是每个 Qwen 模型都同时具备全部技术**。Qwen3、Qwen3-Next 和 Flash-Next 的官方资料尤其适合用于对照。
 
-资料依据：[Qwen3 技术报告](https://arxiv.org/abs/2505.09388)、[Qwen3-Next 官方模型卡](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct)、[Flash-Next 官方仓库](https://github.com/QwenLM/Qwen3.8-Flash-Next)。
+资料依据：[Qwen3 技术报告](../../来源.md#doc-57-01)、[Qwen3-Next 官方模型卡](../../来源.md#doc-57-02)、[Flash-Next 官方仓库](../../来源.md#doc-57-03)。
 
 ## 二、按时间看：几个关键转折
 
@@ -53,7 +53,7 @@ Qwen 的主要优化，可以对应到以下位置：
 
 这张表是阅读顺序。实际研发有多条并行分支，不能简单理解成“所有模型依次替换上一代”。例如，Qwen2.5 的开源通用模型主要是 Dense，而官方 API 产品中包含 MoE；Qwen3 同时发布 Dense 和 MoE。
 
-资料依据：[Qwen2.5 技术报告](https://arxiv.org/abs/2412.15115)、[Qwen3 发布博客](https://qwenlm.github.io/blog/qwen3/)、[Flash-Next 官方仓库](https://github.com/QwenLM/Qwen3.8-Flash-Next)。
+资料依据：[Qwen2.5 技术报告](../../来源.md#doc-57-04)、[Qwen3 发布博客](../../来源.md#doc-57-05)、[Flash-Next 官方仓库](../../来源.md#doc-57-03)。
 
 ## 三、第一条路线：改进 Attention，但先保留熟悉的计算框架
 
@@ -73,7 +73,7 @@ GQA 保留较多 Query 头，让一组 Query 头共享 K、V，主要减少 KV C
 
 在其他条件相同时，这种配置的 KV 存储量约为具有 32 个 KV 头的 MHA 的四分之一。**减少的是 K、V 的头数，不是把全部 Attention 计算都减少到四分之一。**
 
-资料依据：[Qwen3 技术报告，第 2 节 Architecture](https://arxiv.org/html/2505.09388v1)。
+资料依据：[Qwen3 技术报告，第 2 节 Architecture](../../来源.md#doc-57-06)。
 
 ### 2. QK-Norm：控制 Q、K 的数值尺度
 
@@ -89,7 +89,7 @@ $$
 
 它和 GQA 的目标不同：GQA 主要关注效率，QK-Norm 主要关注稳定性。
 
-资料依据：[Qwen3 技术报告，第 2 节 Architecture](https://arxiv.org/html/2505.09388v1)。
+资料依据：[Qwen3 技术报告，第 2 节 Architecture](../../来源.md#doc-57-06)。
 
 ### 3. Gated Attention：融合之后，再控制哪些特征通过
 
@@ -111,8 +111,8 @@ $$
 
 原始资料：
 
-- [Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free](https://arxiv.org/abs/2505.06708)
-- [作者官方实现](https://github.com/qiuzh20/gated_attention)
+- [Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free](../../来源.md#doc-57-07)
+- [作者官方实现](../../来源.md#doc-57-08)
 
 ## 四、第二条路线：改进 FFN，从“加工特征”到“选择专家加工”
 
@@ -134,7 +134,7 @@ $$
 
 **它仍然是在每个 Token 内部进行非线性特征变换，符合我们此前对 FFN 的理解。**Qwen2.5、Qwen3 的技术报告明确列出了 SwiGLU。
 
-资料依据：[Qwen2.5 技术报告](https://arxiv.org/html/2412.15115v2)、[Qwen3 技术报告](https://arxiv.org/html/2505.09388v1)。
+资料依据：[Qwen2.5 技术报告](../../来源.md#doc-57-09)、[Qwen3 技术报告](../../来源.md#doc-57-06)。
 
 ### 2. Dense FFN → MoE
 
@@ -163,10 +163,10 @@ Qwen 的专家设计并不是一直不变：
 
 原始资料：
 
-- [Qwen1.5-MoE 官方博客](https://qwenlm.github.io/blog/qwen-moe/)
-- [Qwen2 技术报告](https://arxiv.org/abs/2407.10671)
-- [Qwen3 技术报告](https://arxiv.org/abs/2505.09388)
-- [Qwen3-Next 官方模型卡](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct)
+- [Qwen1.5-MoE 官方博客](../../来源.md#doc-57-10)
+- [Qwen2 技术报告](../../来源.md#doc-57-11)
+- [Qwen3 技术报告](../../来源.md#doc-57-01)
+- [Qwen3-Next 官方模型卡](../../来源.md#doc-57-02)
 
 ## 五、第三条路线：长上下文，从“保存历史”转向“压缩＋检索”
 
@@ -178,8 +178,8 @@ Qwen 的专家设计并不是一直不变：
 
 官方资料同时讨论了长上下文训练与推理框架，并引入稀疏注意力方法来降低超长输入处理成本。官方报告的 3～7 倍加速针对其百万 Token 输入实验设置，不能直接套用到其他模型、硬件和请求长度。
 
-- [官方技术博客](https://qwenlm.github.io/blog/qwen2.5-1m/)
-- [Qwen2.5-1M 技术报告](https://arxiv.org/abs/2501.15383)
+- [官方技术博客](../../来源.md#doc-57-12)
+- [Qwen2.5-1M 技术报告](../../来源.md#doc-57-13)
 
 ### 2. Qwen3-Next：Gated DeltaNet＋Gated Attention
 
@@ -202,9 +202,9 @@ Qwen3-Next-80B-A3B 将该单元重复 12 次，共 48 层。可以直观理解�
 
 原始资料：
 
-- [Qwen3-Next 官方技术博客](https://qwen.ai/blog?id=qwen3-next)
-- [官方模型卡与结构参数](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct)
-- [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464)
+- [Qwen3-Next 官方技术博客](../../来源.md#doc-57-14)
+- [官方模型卡与结构参数](../../来源.md#doc-57-02)
+- [Gated Delta Networks: Improving Mamba2 with Delta Rule](../../来源.md#doc-57-15)
 
 最后一篇是相关基础方法论文，**不是 Qwen3-Next 的整模型技术报告**。
 
@@ -218,7 +218,7 @@ Qwen3.8-Flash-Next 在混合架构中引入 Qwen Sparse Attention，简称 QSA�
 
 **完整历史访问 → 历史状态压缩与全局访问交替 → 历史状态压缩与稀疏检索交替。**
 
-资料依据：[阿里云官方技术博客](https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towardsultimate-cost-efficiency_603501)。
+资料依据：[阿里云官方技术博客](../../来源.md#doc-57-16)。
 
 ## 六、第四条路线：连残差、Embedding 和训练优化器也开始改
 
@@ -235,10 +235,10 @@ Flash-Next 值得单独研究，因为它超出了“Attention＋MoE”的常见
 
 优先收藏：
 
-- [Qwen3.8-Flash-Next 官方博客](https://qwen.ai/blog?id=qwen3.8-flash-next)
-- [官方技术报告 PDF：On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf)
-- [官方模型卡](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [阿里云官方技术博客版本](https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towardsultimate-cost-efficiency_603501)
+- [Qwen3.8-Flash-Next 官方博客](../../来源.md#doc-57-17)
+- [官方技术报告 PDF：On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](../../来源.md#doc-57-18)
+- [官方模型卡](../../来源.md#doc-57-19)
+- [阿里云官方技术博客版本](../../来源.md#doc-57-16)
 
 目前已核实报告入口存在；这里对它的概括依据官方博客和模型卡，尚未逐页解读 PDF。
 
@@ -261,12 +261,12 @@ Qwen2.5 的重点包含数据扩展和多阶段后训练；QwQ 着重探索推�
 
 相关官方资料：
 
-- [Qwen2.5 技术报告](https://arxiv.org/abs/2412.15115)
-- [QwQ-32B 官方博客](https://qwenlm.github.io/blog/qwq-32b/)
-- [Qwen3 发布博客](https://qwenlm.github.io/blog/qwen3/)
-- [Qwen3 技术报告](https://arxiv.org/abs/2505.09388)
-- [Qwen3-Coder-Next 技术报告](https://arxiv.org/abs/2603.00729)
-- [Qwen3.7 官方博客](https://qwen.ai/blog?id=qwen3.7&locale=en)
+- [Qwen2.5 技术报告](../../来源.md#doc-57-04)
+- [QwQ-32B 官方博客](../../来源.md#doc-57-20)
+- [Qwen3 发布博客](../../来源.md#doc-57-05)
+- [Qwen3 技术报告](../../来源.md#doc-57-01)
+- [Qwen3-Coder-Next 技术报告](../../来源.md#doc-57-21)
+- [Qwen3.7 官方博客](../../来源.md#doc-57-22)
 
 ## 八、多模态作为并行分支研究
 
@@ -274,11 +274,11 @@ Qwen2.5 的重点包含数据扩展和多阶段后训练；QwQ 着重探索推�
 
 | 分支 | 官方资料中值得研究的重点 | 论文或官方博客 |
 |---|---|---|
-| Qwen2.5-VL | 动态分辨率、视觉编码器的 Window Attention、视频时间信息 | [技术报告](https://arxiv.org/abs/2502.13923) |
-| Qwen3-VL | 文本、图片、视频交错的长上下文理解 | [技术报告](https://arxiv.org/abs/2511.21631) |
-| Qwen2.5-Omni | Thinker–Talker 与多模态输入输出 | [技术报告](https://arxiv.org/abs/2503.20215) |
-| Qwen3-Omni | Thinker–Talker MoE、流式语音生成及低延迟设计 | [技术报告](https://arxiv.org/abs/2509.17765) |
-| Qwen3.5 | 原生多模态与 Agent 方向 | [官方博客](https://qwen.ai/blog?id=qwen3.5) |
+| Qwen2.5-VL | 动态分辨率、视觉编码器的 Window Attention、视频时间信息 | [技术报告](../../来源.md#doc-57-23) |
+| Qwen3-VL | 文本、图片、视频交错的长上下文理解 | [技术报告](../../来源.md#doc-57-24) |
+| Qwen2.5-Omni | Thinker–Talker 与多模态输入输出 | [技术报告](../../来源.md#doc-57-25) |
+| Qwen3-Omni | Thinker–Talker MoE、流式语音生成及低延迟设计 | [技术报告](../../来源.md#doc-57-26) |
+| Qwen3.5 | 原生多模态与 Agent 方向 | [官方博客](../../来源.md#doc-57-27) |
 
 其中 VL 和 Omni 需要分开：**看懂图像、视频，与实时理解并生成语音，涉及不同的模块和训练目标。**
 
@@ -296,12 +296,12 @@ Qwen2.5 的重点包含数据扩展和多阶段后训练；QwQ 着重探索推�
 
 ## 附：早期基础报告与补充官方入口
 
-- [Qwen Technical Report（2023）](https://arxiv.org/abs/2309.16609)
-- [Qwen2 Technical Report（2024）](https://arxiv.org/abs/2407.10671)
-- [Qwen2.5 官方发布博客](https://qwenlm.github.io/blog/qwen2.5/)
-- [Qwen2.5-Coder Technical Report](https://arxiv.org/abs/2409.12186)
-- [Qwen2.5-Omni 官方博客](https://qwenlm.github.io/blog/qwen2.5-omni/)
-- [Qwen3.8 官方仓库](https://github.com/QwenLM/Qwen3.8)
-- [Qwen 官方文档](https://qwen.readthedocs.io/en/stable/)
+- [Qwen Technical Report（2023）](../../来源.md#doc-57-28)
+- [Qwen2 Technical Report（2024）](../../来源.md#doc-57-11)
+- [Qwen2.5 官方发布博客](../../来源.md#doc-57-29)
+- [Qwen2.5-Coder Technical Report](../../来源.md#doc-57-30)
+- [Qwen2.5-Omni 官方博客](../../来源.md#doc-57-31)
+- [Qwen3.8 官方仓库](../../来源.md#doc-57-32)
+- [Qwen 官方文档](../../来源.md#doc-57-33)
 
 > 资料使用说明：本文件保存的是技术路线梳理和原始资料索引，不包含论文全文。文中的示意公式与概念解释用于教学；具体实现以相应版本的报告、模型配置和代码为准。

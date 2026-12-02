@@ -11,7 +11,7 @@
 - **【教学简化】**：自拟向量、权重、示意路径，只解释机制，不代表真实模型权重。
 - **【推导】**：由公开配置进行的算术估计，必须同时看计算口径。
 
-本文覆盖 V4-Flash、V4-Pro，以及 V4.1-Flash；补充已经核实的 V4-Flash-0731 和 V4.1-Flash-1017。没有把尚未在本文核实的 V4.1-Pro 规格填进表里。用户提供的 [ModelScope 官方合集](https://modelscope.cn/collections/deepseek-ai/DeepSeek-V4) 可作为下载入口；架构以逐个模型的官方配置和论文为准。
+本文覆盖 V4-Flash、V4-Pro，以及 V4.1-Flash；补充已经核实的 V4-Flash-0731 和 V4.1-Flash-1017。没有把尚未在本文核实的 V4.1-Pro 规格填进表里。用户提供的 [ModelScope 官方合集](../../来源.md#doc-54-01) 可作为下载入口；架构以逐个模型的官方配置和论文为准。
 
 ## 0. 一分钟看懂两代模型
 
@@ -56,8 +56,6 @@ $$y=W_2\operatorname{ReLU}(W_1u)=W_2[1.4,0]^T=[1.4,0]^T.$$
 | V4-Flash-0731 | 官方称正式更新 | 不在此另造数字 | 官方模型卡称附带投机模块，与 DSpark 版本同结构 |
 | V4.1-Flash | 552B 主干，另有 196B Engram | Prefill 8B；Decode 16B | CED、CSA2、跨层共享、原生视觉 |
 | V4.1-Flash-1017 | 官方称 V4.1-Flash 小版本更新 | 不在此另造数字 | 推理、编码、Agent、视觉等能力及效率改进 |
-
-来源：[S3][S4][S5][S6]。**552B 不能直接理解为包含 Engram 在内的全部存储参数。** 主干与 Engram 相加约 748B；这仍不是一个包含视觉、草稿模块、量化元数据等所有项目的精确文件体积清单。
 
 “激活 16B”描述计算访问范围，不表示只需要保存 16B 权重。某个 Token 没选中的专家，另一个 Token 可能马上要选。
 
@@ -240,8 +238,6 @@ $$10,000\times20+128\times20=202,560.$$
 | Reindex | 复用前面来源层 | 本层重选 | 本层计算 |
 | Reuse | 复用前面来源层 | 复用已有选择 | 本层计算 |
 
-来源：[S2，§2.3]。**Full 是 CSA2 完整路径，不表示对全部历史进行稠密主注意力；Reuse 也不表示跳过整层。**
-
 【教学简化】六张记忆卡：$c_1,\ldots,c_6$。A 层建卡并选 $\{2,4\}$；B 层共享卡但重选 $\{1,4\}$；C 层共享卡并沿用 $\{1,4\}$。B 与 C 不必重新建整套卡，C 还省去一次找卡。
 
 即使 B、C 都读 $\{1,4\}$，它们的 Query 不同，最后权重和输出仍可不同。
@@ -389,8 +385,6 @@ $$2\times3\times8\times16,000,000\times256=196,608,000,000\approx196.6B.$$
 | 辅助预测／草稿层配置 | 1 | 3 |
 | Engram | 不套用 V4.1 配置 | 零基层 1、14 |
 
-来源：[S7][S8]。两者均有 YaRN 相关位置扩展配置。`max_position_embeddings` 是配置上限，不表示任意部署都能在该长度下满足并发和延迟目标；辅助层也不要重复算进主干层数。
-
 ## 18. Muon、训练与推理：不要把不同层面的优化混在一起
 
 【官方机制】V4 使用 Muon 优化器；V4.1 延续并调整训练方案，矩阵参数、归一化参数和大记忆表不都使用同一种更新方式。[S1，§2.4][S2，§2.5]
@@ -457,16 +451,16 @@ $$M_{\mathrm{total}}\approx M_{\mathrm{weights}}+M_{\mathrm{KV}}+M_{\mathrm{work
 
 以下均为官方作者资料或实现方原始文档。正文编号可直接对应链接；配置链接指向 `main`，后续可能变化，复现实验应记录具体 commit。
 
-1. **[S1] [DeepSeek-V4 技术报告](https://arxiv.org/html/2606.19348v1)**：先看 §2 架构，再看 §4.2.1 两种模型配置。题名：*DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence*。
-2. **[S2] [DeepSeek-V4.1 技术报告](https://arxiv.org/html/2609.19969v1)**：先看 Figure 3，再看 §2.2 CED、§2.3 CSA2、§2.4 各扩展与 §3.2 缓存恢复。题名：*DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression*。
-3. **[S3] [V4.1-Flash 官方模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)**：核对主干、Engram、激活口径及多模态入口。
-4. **[S4] [V4-Flash 官方模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash)**：核对 Flash／Pro 与 Base／后训练版本差异。
-5. **[S5] [V4-Flash-0731 官方模型卡](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731/)**：不要把初版与后续投机模块版本混为一谈。
-6. **[S6] [V4.1-Flash-1017 官方模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)**：本次核实的后续小版本；不据基准变化擅自推断主干重构。
-7. **[S7] [V4-Flash config.json](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/main/config.json)**：逐项查层数、头数、压缩率、专家及辅助层。
-8. **[S8] [V4.1-Flash config.json](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/config.json)**：重点查 `text_config`、缓存／索引来源层、Engram、DSpark 与 `vision_config`。
-9. **[S9] [Transformers 官方 V4 实现说明](https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/deepseek_v4.md)**：把论文术语对应到模块名、Hash 路由和缓存实现。
-10. **[S10] [V4.1 官方参考实现 model.py](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/inference/model.py)**：注意 `ModelArgs` 默认值是小模型示例，不能当作发布模型的实际规模。
-11. **[S11] [DeepSeek 官方更新记录](https://api-docs.deepseek.com/updates/)**：查询当前服务版本和路由；早期发布公告的后续安排可能已经修订。
+1. **[S1] [DeepSeek-V4 技术报告](../../来源.md#doc-54-02)**：先看 §2 架构，再看 §4.2.1 两种模型配置。题名：*DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence*。
+2. **[S2] [DeepSeek-V4.1 技术报告](../../来源.md#doc-54-03)**：先看 Figure 3，再看 §2.2 CED、§2.3 CSA2、§2.4 各扩展与 §3.2 缓存恢复。题名：*DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression*。
+3. **[S3] [V4.1-Flash 官方模型卡](../../来源.md#doc-54-04)**：核对主干、Engram、激活口径及多模态入口。
+4. **[S4] [V4-Flash 官方模型卡](../../来源.md#doc-54-05)**：核对 Flash／Pro 与 Base／后训练版本差异。
+5. **[S5] [V4-Flash-0731 官方模型卡](../../来源.md#doc-54-06)**：不要把初版与后续投机模块版本混为一谈。
+6. **[S6] [V4.1-Flash-1017 官方模型卡](../../来源.md#doc-54-07)**：本次核实的后续小版本；不据基准变化擅自推断主干重构。
+7. **[S7] [V4-Flash config.json](../../来源.md#doc-54-08)**：逐项查层数、头数、压缩率、专家及辅助层。
+8. **[S8] [V4.1-Flash config.json](../../来源.md#doc-54-09)**：重点查 `text_config`、缓存／索引来源层、Engram、DSpark 与 `vision_config`。
+9. **[S9] [Transformers 官方 V4 实现说明](../../来源.md#doc-54-10)**：把论文术语对应到模块名、Hash 路由和缓存实现。
+10. **[S10] [V4.1 官方参考实现 model.py](../../来源.md#doc-54-11)**：注意 `ModelArgs` 默认值是小模型示例，不能当作发布模型的实际规模。
+11. **[S11] [DeepSeek 官方更新记录](../../来源.md#doc-54-12)**：查询当前服务版本和路由；早期发布公告的后续安排可能已经修订。
 
 建议学习路线：**标准 Attention／FFN → SWA → CSA／HCA → MoE／mHC → CED → CSA2 共享 → 分层索引 → Engram → DSpark → 实际缓存与部署。** 每一步都先回答“省计算、存储还是传输”，再看它付出了什么代价。

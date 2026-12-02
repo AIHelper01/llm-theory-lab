@@ -1,7 +1,7 @@
 # Qwen3.8-Flash-Next 架构深度解读：从 Transformer 到 GDN、QSA、GR 与 N-gram
 
 > 版本：2026-11-03 · 面向希望真正读懂模型结构图、参数配置与推理部署的读者。  
-> 主资料：[Qwen 官方模型卡](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Qwen 官方博客](https://qwen.ai/blog?id=qwen3.8-flash-next) · [官方技术报告](https://arxiv.org/abs/2608.30320) · [官方 GitHub](https://github.com/QwenLM/Qwen3.8-Flash-Next)
+> 主资料：[Qwen 官方模型卡](../../来源.md#doc-56-01) · [Qwen 官方博客](../../来源.md#doc-56-02) · [官方技术报告](../../来源.md#doc-56-03) · [官方 GitHub](../../来源.md#doc-56-04)
 
 ## 阅读说明
 
@@ -33,7 +33,7 @@ $$
 - **FFN / MoE**：在每个 Token 已融合上下文的特征向量内部，进行非线性变换，负责**同一 Token 内跨特征加工**。不会在 FFN 内重新直接计算不同 Token 的注意力。
 - **Residual**：保留旧表示并允许新计算结果叠加，让深层训练更稳定。
 
-参考：[Attention Is All You Need](https://arxiv.org/abs/1706.03762)。
+参考：[Attention Is All You Need](../../来源.md#doc-56-05)。
 
 ### 一个可算的例子：注意力与 FFN 干的事不同
 
@@ -66,8 +66,6 @@ $$
 GDN 用固定大小状态递推，长期历史被**压缩**，每步不必回看全部旧 token；但压缩有信息损失。QSA 为少量重要历史位置提供更精确的**显式回查**，但需要索引与选中 KV 的访存。3:1 混合，试图折中长期记忆成本和精确查找能力。官方博客把它概括为 GDN 负责记住、QSA 负责找回。注意：**GDN 不等于没有注意力，QSA 也不等于无损完整注意力。**
 
 ## 3. GDN：Gated DeltaNet 的递推记忆
-
-来源：[Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464) 与 [NVIDIA 官方研究页](https://research.nvidia.com/publication/2025-04_gated-delta-networks-improving-mamba2-delta-rule)。
 
 ### 3.1 从标准 Attention 过渡到线性状态
 
@@ -106,7 +104,7 @@ GDN 的核心历史状态大小不随序列长度线性增加（在固定配置�
 
 ## 4. QSA：Qwen Sparse Attention 如何定位重要历史？
 
-**【官方博客和技术报告】**QSA 引入按 micro-block（微块）评估重要性的轻量索引器，在稀疏选择后进行注意力计算；它不是逐 Token 全量扫描后的简单 Top-K。主参考：[官方博客 Attention 章节](https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towardsultimate-cost-efficiency_603501) 和 [官方论文](https://arxiv.org/abs/2608.30320)。
+**【官方博客和技术报告】**QSA 引入按 micro-block（微块）评估重要性的轻量索引器，在稀疏选择后进行注意力计算；它不是逐 Token 全量扫描后的简单 Top-K。主参考：[官方博客 Attention 章节](../../来源.md#doc-56-08) 和 [官方论文](../../来源.md#doc-56-03)。
 
 <div style="padding:14px;border:1px solid #b3c7da;border-radius:10px;background:#f7fbff;color:#183047">
 <b>QSA 的概念性检索流程（非精确 Kernel 流程图）</b><br>
@@ -150,7 +148,7 @@ $$
 \begin{bmatrix}x_1\\x_2\end{bmatrix}
 $$
 
-例如向量 `[1,0]` 在 `θ=90°` 时旋转为 `[0,1]`。真实 RoPE 为不同维度对采用不同频率，利用相对位置差影响 QK 内积。参考：[RoFormer](https://arxiv.org/abs/2104.09864)。
+例如向量 `[1,0]` 在 `θ=90°` 时旋转为 `[0,1]`。真实 RoPE 为不同维度对采用不同频率，利用相对位置差影响 QK 内积。参考：[RoFormer](../../来源.md#doc-56-09)。
 
 ### 4.4 复杂度的正确理解
 
@@ -219,7 +217,7 @@ $$
 5. **GR Read → MoE**：当前 Token 内特征重组。
 6. **MoE → GR Write**：再把 MoE 输出写入多路残差，传给下一层。
 
-每个 GDN 和 QSA 层都采用这种 GR+Mixer+MoE 思路。**图上横向箭头有部分从右向左，是为了排版，不代表时间倒流或逆向因果注意力。** 官方指出 GR 结合 Hyper-Connections 的宽残差思想与动态门控，并去掉不必要的分支间额外混合。参考：[Hyper-Connections](https://arxiv.org/abs/2409.19606)、[Qwen 技术报告](https://arxiv.org/abs/2608.30320)。
+每个 GDN 和 QSA 层都采用这种 GR+Mixer+MoE 思路。**图上横向箭头有部分从右向左，是为了排版，不代表时间倒流或逆向因果注意力。** 官方指出 GR 结合 Hyper-Connections 的宽残差思想与动态门控，并去掉不必要的分支间额外混合。参考：[Hyper-Connections](../../来源.md#doc-56-10)、[Qwen 技术报告](../../来源.md#doc-56-03)。
 
 ## 7. Vocabulary Embedding 和 N-gram Embedding
 
@@ -245,8 +243,6 @@ $$
 
 **【官方配置】**N-gram embedding 位于 layer 2 only。它在网络早期提供局部组合信息，让后续 46 层左右继续加工，而不是每一层都重复存一份 51B 表。图里的旁路从 Input Tokens 指向 N-gram，再接入早期 GDN 层，**不能误解成第二套完整 Transformer**。
 
-来源：[Qwen 官方博客 Embedding 章节](https://qwen.ai/blog?id=qwen3.8-flash-next)；对照：[DeepSeek Engram: Conditional Memory via Scalable Lookup](https://arxiv.org/abs/2601.07372)。两者思想相关，但**不能认为 Qwen 的 N-gram 模块与 Engram 在哈希、融合与参数细节上完全相同**。
-
 ## 8. Prediction Head、LM Output 和 MTP
 
 ### 8.1 Prediction Head 如何给下一个 Token 打分？
@@ -263,7 +259,7 @@ $$
 
 **【官方配置】**额外约 4B 参数，1 层 MTP，采用 multi-step training。普通 next-token 目标预测 `x_{t+1}`；MTP 额外学习后续位置的预测信号，给模型更丰富的训练监督，也可能在支持的推理框架中用于自推测解码（speculative decoding）。
 
-**【教学简化】**上下文“今天上海的天气”，主头预测下一 token“很”，MTP 辅助分支可以尝试预估后面“好”等 token；推理时需要验证候选是否被主模型接受，**并不是无条件跳过每个 token 的计算和校验**。图上 MTP 和 Prediction Head 是不同的输出路径。可对照：[DeepSeek-V3 Technical Report 的 MTP 设计](https://arxiv.org/abs/2412.19437)，但不能把 DeepSeek 的细节全盘当成 Qwen 实现。
+**【教学简化】**上下文“今天上海的天气”，主头预测下一 token“很”，MTP 辅助分支可以尝试预估后面“好”等 token；推理时需要验证候选是否被主模型接受，**并不是无条件跳过每个 token 的计算和校验**。图上 MTP 和 Prediction Head 是不同的输出路径。可对照：[DeepSeek-V3 Technical Report 的 MTP 设计](../../来源.md#doc-56-12)，但不能把 DeepSeek 的细节全盘当成 Qwen 实现。
 
 ## 9. 视觉编码器：图没有画完的部分
 
@@ -271,7 +267,7 @@ $$
 
 ## 10. 262,144 与 1,000,000 上下文代表什么？
 
-**【官方配置】**原生支持 `262,144` tokens（256 Ki tokens），可扩展到最多 `1,000,000` tokens。官方博客指出扩展可采用 YaRN。**原生训练/支持长度与经扩展可运行长度不是同一个保证**；部署时还受推理引擎、RoPE scaling、内存、并发、索引预算及视觉输入影响。参考：[Qwen 博客](https://qwen.ai/blog?id=qwen3.8-flash-next)。
+**【官方配置】**原生支持 `262,144` tokens（256 Ki tokens），可扩展到最多 `1,000,000` tokens。官方博客指出扩展可采用 YaRN。**原生训练/支持长度与经扩展可运行长度不是同一个保证**；部署时还受推理引擎、RoPE scaling、内存、并发、索引预算及视觉输入影响。参考：[Qwen 博客](../../来源.md#doc-56-02)。
 
 对于你目前的 **8×L20 48GB、vLLM、FP8 KV、256K 目标**，务必分开看：
 
@@ -330,16 +326,16 @@ $$
 
 | 年份 | 技术 / 论文（原始来源） | 连接到本模型的作用 |
 |---|---|---|
-| 2017 | [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | Self-Attention、FFN、残差的基准架构 |
-| 2021 | [RoFormer: Rotary Position Embedding](https://arxiv.org/abs/2104.09864) | QSA 中 64 维 RoPE 的原理 |
-| 2024 | [Hyper-Connections](https://arxiv.org/abs/2409.19606) | 多分支残差的思想来源 |
-| 2024/2025 | [Gated Delta Networks](https://arxiv.org/abs/2412.06464) | 用带门控的 Delta Rule 压缩序列历史 |
-| 2024/2025 | [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437) | 理解 MoE 与 MTP 的对照架构 |
-| 2026 | [Conditional Memory / Engram](https://arxiv.org/abs/2601.07372) | N-gram 查表与条件记忆的相关路线 |
-| 2026 | [On the Design of Qwen3.8-Next Architecture](https://arxiv.org/abs/2608.30320) | **最直接的一手架构论文**：QSA、GR、N-gram、优化器及实验 |
-| 2026 | [Qwen3.8-Flash-Next 官方博客](https://qwen.ai/blog?id=qwen3.8-flash-next) | 设计动机和性能实验的官方解读 |
-| 2026 | [Qwen3.8-Flash-Next 模型卡](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | 参数表、上下文、使用说明 |
-| 2026 | [Qwen GitHub 及技术报告 PDF](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf) | 官方 PDF 原文与可追溯仓库 |
+| 2017 | [Attention Is All You Need](../../来源.md#doc-56-05) | Self-Attention、FFN、残差的基准架构 |
+| 2021 | [RoFormer: Rotary Position Embedding](../../来源.md#doc-56-09) | QSA 中 64 维 RoPE 的原理 |
+| 2024 | [Hyper-Connections](../../来源.md#doc-56-10) | 多分支残差的思想来源 |
+| 2024/2025 | [Gated Delta Networks](../../来源.md#doc-56-06) | 用带门控的 Delta Rule 压缩序列历史 |
+| 2024/2025 | [DeepSeek-V3 Technical Report](../../来源.md#doc-56-12) | 理解 MoE 与 MTP 的对照架构 |
+| 2026 | [Conditional Memory / Engram](../../来源.md#doc-56-11) | N-gram 查表与条件记忆的相关路线 |
+| 2026 | [On the Design of Qwen3.8-Next Architecture](../../来源.md#doc-56-03) | **最直接的一手架构论文**：QSA、GR、N-gram、优化器及实验 |
+| 2026 | [Qwen3.8-Flash-Next 官方博客](../../来源.md#doc-56-02) | 设计动机和性能实验的官方解读 |
+| 2026 | [Qwen3.8-Flash-Next 模型卡](../../来源.md#doc-56-01) | 参数表、上下文、使用说明 |
+| 2026 | [Qwen GitHub 及技术报告 PDF](../../来源.md#doc-56-13) | 官方 PDF 原文与可追溯仓库 |
 
 ### 建议的学习顺序
 

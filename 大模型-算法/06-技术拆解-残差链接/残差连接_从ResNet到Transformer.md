@@ -2,7 +2,7 @@
 
 > **整理日期：** 2026-11-09  
 > **主题：** 作者与论文、网络退化、残差学习、梯度推导，以及 FFN / MoE 外的残差结构。  
-> **阅读方式：** 标准 Markdown、LaTeX 公式与本地图片；视频截图的来源、时间点见文末。
+> **阅读方式：** 标准 Markdown、LaTeX 公式与本地图片。
 
 残差连接最核心的操作是：**保留输入，让计算分支产生一个增量，再把两者相加。**
 
@@ -23,7 +23,7 @@ $$
 
 第一篇通常简称 **ResNet 论文**；第二篇常与 **ResNet v2 / Pre-activation ResNet** 联系起来。两篇论文由四人共同署名，介绍贡献时应保留完整作者信息，而非只写第一作者。
 
-原始来源：[ResNet arXiv](https://arxiv.org/abs/1512.03385)、[CVPR 正式论文页](https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html)、[Identity Mappings arXiv](https://arxiv.org/abs/1603.05027)。文中的机构指论文发表时的署名，不代表作者当前任职。
+原始来源：[ResNet arXiv](../../来源.md#doc-47-01)、[CVPR 正式论文页](../../来源.md#doc-47-02)、[Identity Mappings arXiv](../../来源.md#doc-47-03)。文中的机构指论文发表时的署名，不代表作者当前任职。
 
 ## 二、为什么网络更深，却可能学得更差？
 
@@ -37,7 +37,7 @@ $$
 
 ![视频截图：增加网络深度后，训练误差反而升高](assets/residual/video-100s.png)
 
-*图 1：视频约 01:40，作者为“神经元出逃计划”。视频中的曲线是教学示意，标注参考 ResNet 论文 Figure 1；不要从这张重绘图读取精确实验数据。*
+*图 1：视频中的曲线是教学示意，标注参考 ResNet 论文 Figure 1；不要从这张重绘图读取精确实验数据。*
 
 需要区分三个现象：
 
@@ -48,8 +48,6 @@ $$
 | 梯度消失 / 爆炸 | 反向传播中的梯度过小或过大 | 信号传播与数值稳定性存在问题 |
 
 这些现象可能相互关联，但不能互相替代。ResNet 论文强调：在采用合适初始化和归一化后，普通网络仍会出现随深度增加而训练变差的现象，因此只说“残差连接解决梯度消失”没有覆盖论文的完整动机。
-
-来源：[原论文 Introduction、Figure 1 与 Section 4](https://arxiv.org/html/1512.03385v1)。
 
 ## 三、核心思路：从学习完整输出，到学习相对输入的调整
 
@@ -72,7 +70,7 @@ $$
 
 ![视频截图：计算分支学习相对于输入的调整](assets/residual/video-340s.png)
 
-*图 2：视频约 05:40，输入走 shortcut，计算分支产生 $F(x)$，两路相加。*
+*图 2：输入走 shortcut，计算分支产生 $F(x)$，两路相加。*
 
 ### 3.2 一个手算例子
 
@@ -133,7 +131,7 @@ $$
 
 ![视频截图：上游梯度沿直接通路和分支通路传播](assets/residual/video-420s.png)
 
-*图 3：视频约 07:00。视频用标量导数讲解；这里写成向量 Jacobian，适用于隐藏状态。*
+*图 3：视频用标量导数讲解；这里写成向量 Jacobian，适用于隐藏状态。*
 
 若标量情形中 $\partial\mathcal L/\partial y=3$，且 $F'(x)=0.01$，则：
 
@@ -171,7 +169,7 @@ $$
 
 ![视频截图：残差块也可能放大梯度](assets/residual/video-500s.png)
 
-*图 4：视频约 08:20，给出连续块放大梯度的反例。*
+*图 4：给出连续块放大梯度的反例。*
 
 两个标量反例足以说明边界：
 
@@ -189,7 +187,7 @@ $$
 
 这里没有来自 shortcut 的额外恒等项；改善输入梯度的路径，不等于每个分支参数的梯度都自动健康。
 
-理论来源：[Identity Mappings Section 2–3](https://arxiv.org/html/1603.05027v3)。以上数值算例为本文教学构造。
+理论来源：[Identity Mappings Section 2–3](../../来源.md#doc-47-05)。以上数值算例为本文教学构造。
 
 **延伸解读。** 用标量残差块 $F(x)=-0.9x$。前向仍有一条把 $x$ 直接送到加号的路径，输出却只有 $0.1x$。反向两条路径分别贡献 $1$ 和 $-0.9$，合起来只有 $0.1$。看结构图时要把两条梯度在加号处合起来，单看直连的一条会高估实际传下去的信号。
 
@@ -236,8 +234,6 @@ $$
 
 这些是历史视觉任务实验，不可直接推断当前 LLM 的收益。阅读实验时始终核对：训练集还是验证集、Top-1 还是 Top-5、单模型还是集成、单裁剪还是多裁剪。
 
-来源：[论文完整正文及表格](https://arxiv.org/html/1512.03385v1)。
-
 ## 六、维度对不上时，shortcut 怎么加？
 
 对逐元素加法，两个操作数应表达相同形状的特征。卷积网络切换 stage 时，通道数或空间大小可能改变。
@@ -277,13 +273,11 @@ $$
 
 ResNet 的 pre-activation 与 Transformer 的 Pre-LN 都关心直接通路，但前者涉及 CNN 的 BN / ReLU，后者涉及 Transformer 的 LayerNorm；不能把两套结构视为逐项相同。
 
-来源：[Identity Mappings 完整正文](https://arxiv.org/html/1603.05027v3)。
-
 ## 八、回到 Transformer：残差连接放在哪里？
 
 ![视频截图：Attention 与 FFN 外各有一条残差通路](assets/residual/video-580s.png)
 
-*图 5：视频约 09:40，展示一种常见的 Pre-Norm 排列；原始 Transformer 的归一化位置不同，见下文。*
+*图 5：展示一种常见的 Pre-Norm 排列；原始 Transformer 的归一化位置不同，见下文。*
 
 ### 8.1 原始 Transformer：Post-LN
 
@@ -300,8 +294,6 @@ y=\operatorname{LN}\left(u+
 $$
 
 这里只写 Attention 的隐藏状态接口，省略 Q/K/V 投影、mask 等内部细节。Encoder 层有自注意力与 FFN 两个子层，原始 Decoder 还多一个交叉注意力子层，不能把所有 Transformer 都概括为每层恰好两次残差相加。
-
-来源：[Attention Is All You Need，Section 3.1、3.3、5.4](https://arxiv.org/html/1706.03762v7)。
 
 ### 8.2 Pre-LN：把归一化移到分支入口
 
@@ -323,7 +315,7 @@ $$
 
 这体现了归一化位置对梯度路径的影响。Pre-LN 模型通常还需要查看堆叠末尾的 final norm，不能由局部 shortcut 推出损失到所有层之间完全没有归一化。
 
-Xiong 等人的 *On Layer Normalization in the Transformer Architecture*（ICML 2020）分析了这一问题，给出初始化阶段的梯度分析与训练实验。其结论支持 Pre-LN 在相应设置中的稳定性优势，不能扩展为“任何 Pre-LN 模型都不需要 warm-up”。作者完整名单与论文见 [PMLR 正式页面](https://proceedings.mlr.press/v119/xiong20b.html)。
+Xiong 等人的 *On Layer Normalization in the Transformer Architecture*（ICML 2020）分析了这一问题，给出初始化阶段的梯度分析与训练实验。其结论支持 Pre-LN 在相应设置中的稳定性优势，不能扩展为“任何 Pre-LN 模型都不需要 warm-up”。作者完整名单与论文见 [PMLR 正式页面](../../来源.md#doc-47-07)。
 
 ### 8.3 FFN 为什么扩维后还能够相加？
 
@@ -395,49 +387,42 @@ def decoder_layer(x, attention, ffn, norm1, norm2, mask):
 
 读完后可以用三个问题检验理解：为什么 $F(x)=0$ 对纯加法模块意味着恒等映射？为什么相加后的 ReLU 会影响这个结论？为什么 Pre-LN 的局部直接通路更清晰，却仍不能保证任意深度训练稳定？
 
-## 十一、视频图示来源与对应关系
+## 十一、配图索引
 
-**视频作者：** 神经元出逃计划。  
-**视频标题开头：**《残差连接到底强在哪？为什么多一个加号就能训练152层网络？》  
-**页面显示发布时间：** 2026-09-17 19:44。  
-**用户提供的链接：** [作者页中的指定视频](https://www.douyin.com/user/MS4wLjABAAAA_ygszDRK-qMWn_87MWCX19jqvAnt_ODAkUR6UHRB-1Q?modal_id=7686468624499969321)。  
-**直接视频入口：** [抖音视频 7686468624499969321](https://www.douyin.com/video/7686468624499969321)。
 
-| 本文图号 | 截取时间点（约） | 图示内容 | 本文用途 |
-| --- | --- | --- | --- |
-| 图 1 | 01:40 | 网络加深、训练误差升高 | 区分退化与过拟合 |
-| 图 2 | 05:40 | $x+F(x)$ 与目标残差 | 说明输入通路和增量分支 |
-| 图 3 | 07:00 | 梯度沿两路传播 | 连接标量直觉与 Jacobian 公式 |
-| 图 4 | 08:20 | 连续块放大梯度 | 说明残差连接的能力边界 |
-| 图 5 | 09:40 | Attention、FFN 与残差连接 | 引入 Pre-LN / Post-LN 对比 |
-
-图片为指定视频的实际画面截取，保留画面内作者标识和字幕，不是论文原图。权利归视频作者及相关原始素材权利人所有；本文用于来源明确的学习讲解。视频的教学示意与原论文的实验图、精确数字需要分别核对。时间点按播放器定位，可能存在关键帧级偏差。
+| 本文图号 | 图示内容 | 本文用途 |
+| --- | --- | --- |
+| 图 1 | 网络加深、训练误差升高 | 区分退化与过拟合 |
+| 图 2 | $x+F(x)$ 与目标残差 | 说明输入通路和增量分支 |
+| 图 3 | 梯度沿两路传播 | 连接标量直觉与 Jacobian 公式 |
+| 图 4 | 连续块放大梯度 | 说明残差连接的能力边界 |
+| 图 5 | Attention、FFN 与残差连接 | 引入 Pre-LN / Post-LN 对比 |
 
 ## 十二、原始资料与延伸阅读
 
-1. He, Zhang, Ren, Sun. **Deep Residual Learning for Image Recognition.** CVPR 2016. [arXiv](https://arxiv.org/abs/1512.03385) · [CVPR](https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html)。重点：Figure 1–2、Figure 5、Table 2–3。
-2. He, Zhang, Ren, Sun. **Identity Mappings in Deep Residual Networks.** ECCV 2016. [arXiv](https://arxiv.org/abs/1603.05027)。重点：Section 2–4、Figure 4。
-3. Vaswani 等. **Attention Is All You Need.** NeurIPS 2017. [arXiv](https://arxiv.org/abs/1706.03762)。重点：Section 3.1、3.3、5.4。
-4. Xiong 等. **On Layer Normalization in the Transformer Architecture.** ICML 2020. [PMLR](https://proceedings.mlr.press/v119/xiong20b.html)。重点：归一化位置、初始化梯度与 warm-up 的关系。
+1. He, Zhang, Ren, Sun. **Deep Residual Learning for Image Recognition.** CVPR 2016. [arXiv](../../来源.md#doc-47-01) · [CVPR](../../来源.md#doc-47-02)。重点：Figure 1–2、Figure 5、Table 2–3。
+2. He, Zhang, Ren, Sun. **Identity Mappings in Deep Residual Networks.** ECCV 2016. [arXiv](../../来源.md#doc-47-03)。重点：Section 2–4、Figure 4。
+3. Vaswani 等. **Attention Is All You Need.** NeurIPS 2017. [arXiv](../../来源.md#doc-47-10)。重点：Section 3.1、3.3、5.4。
+4. Xiong 等. **On Layer Normalization in the Transformer Architecture.** ICML 2020. [PMLR](../../来源.md#doc-47-07)。重点：归一化位置、初始化梯度与 warm-up 的关系。
 
 文中的向量、参数量与梯度手算例子均为教学构造；历史实验数据单独注明论文位置和评估口径。
 
 ## 补充画面索引
 
-### 01:15 · 初始化与归一化先缓解部分训练困难
+### 初始化与归一化先缓解部分训练困难
 
-![01:15，初始化与归一化先缓解部分训练困难](assets/原视频补图/res-0075s.jpg)
+![初始化与归一化先缓解部分训练困难](assets/原视频补图/res-0075s.jpg)
 
 图中先列出已有手段，再引出深层普通网络的退化问题。初始化改变起点，归一化调节数值尺度。残差结构另加一条数据和梯度的路径。
 
-### 04:35 · 输入与目标都为 2 时，分支应给出零更新
+### 输入与目标都为 2 时，分支应给出零更新
 
-![04:35，输入与目标都为 2 时，分支应给出零更新](assets/原视频补图/res-0275s.jpg)
+![输入与目标都为 2 时，分支应给出零更新](assets/原视频补图/res-0275s.jpg)
 
 沿下方直路已经有 2 到达加号。若希望输出还是 2，计算分支的目标输出就是 0。这里用标量展示学习残差的参数化，后续有激活或归一化时还要继续跟踪。
 
-### 07:35 · 上游梯度为 3 时分别沿两条路径回传
+### 上游梯度为 3 时分别沿两条路径回传
 
-![07:35，上游梯度为 3 时分别沿两条路径回传](assets/原视频补图/res-0455s.jpg)
+![上游梯度为 3 时分别沿两条路径回传](assets/原视频补图/res-0455s.jpg)
 
 直接路径把 3 原样传到加法前的输入节点。计算分支也收到 3，但还要乘自身的局部导数。两项在共同输入处相加，分支参数依旧从自己的计算路径得到梯度。

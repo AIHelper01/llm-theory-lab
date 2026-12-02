@@ -2,7 +2,7 @@
 
 > **整理日期：** 2026-11-09  
 > **主题：** 作者与核心论文、BatchNorm / LayerNorm / RMSNorm、公式手算与梯度，以及 Transformer 中的归一化位置。  
-> **阅读方式：** 标准 Markdown、LaTeX 与本地图片；指定视频的画面来源、时间点见文末。建议先读 [残差连接：从 ResNet 到 Transformer](../06-技术拆解-残差链接/残差连接_从ResNet到Transformer.md)。
+> **阅读方式：** 标准 Markdown、LaTeX 与本地图片。建议先读 [残差连接：从 ResNet 到 Transformer](../06-技术拆解-残差链接/残差连接_从ResNet到Transformer.md)。
 
 残差连接给信号提供直接通路，归一化则按选定的统计维度调整输入尺度。理解归一化，要分别回答两个问题：
 
@@ -24,7 +24,7 @@
 
 作者背景以论文发表时署名为准：BN 作者署名 Google；LN 作者主要来自多伦多大学，Hinton 同时署名 Google；RMSNorm 作者署名涉及爱丁堡大学、苏黎世大学。这里不推断作者当前任职，也不把某一位作者的贡献替代共同署名。
 
-原始入口：[BN](https://arxiv.org/abs/1502.03167) · [LN](https://arxiv.org/abs/1607.06450) · [RMSNorm](https://arxiv.org/abs/1910.07467) · [Transformer 中的 LN](https://arxiv.org/abs/2002.04745)。
+原始入口：[BN](../../来源.md#doc-49-01) · [LN](../../来源.md#doc-49-02) · [RMSNorm](../../来源.md#doc-49-03) · [Transformer 中的 LN](../../来源.md#doc-49-04)。
 
 ## 二、有残差连接，为什么还要关心尺度？
 
@@ -78,7 +78,7 @@ $$
 
 ![视频截图：每个 Token 独立归一化，内容仍然不同](assets/normalization/video-200s.png)
 
-*图 1：视频约 03:20，作者“神经元出逃计划”。每一行独立处理，输出形状与输入相同；这不表示所有 Token 会变成相同向量。*
+*图 1：每一行独立处理，输出形状与输入相同；这不表示所有 Token 会变成相同向量。*
 
 ### 3.2 BatchNorm 与 LayerNorm 的轴不同
 
@@ -120,7 +120,7 @@ $$
 
 ![视频截图：LayerNorm 先去中心化，再调整波动尺度](assets/normalization/video-300s.png)
 
-*图 2：视频约 05:00，展示中心归零、按标准差缩放后的坐标；下面展开每一步计算。*
+*图 2：展示中心归零、按标准差缩放后的坐标；下面展开每一步计算。*
 
 为便于展示，本例先忽略 $\epsilon$：
 
@@ -168,7 +168,7 @@ $$
 
 这一点也提醒我们：Norm 不会把任何向量都变成正态分布，不会把任意两个特征去相关，也不是把所有值压到 $[0,1]$。
 
-公式来源：[Layer Normalization，Section 3](https://arxiv.org/html/1607.06450v1)；实现轴与方差约定可对照 [PyTorch LayerNorm](https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html)。手算为本文教学示例。
+[Layer Normalization，Section 3](../../来源.md#doc-49-05)；实现轴与方差约定可对照 [PyTorch LayerNorm](../../来源.md#doc-49-06)。手算为本文教学示例。
 
 ## 五、RMSNorm：不减均值，也能调节整体尺度
 
@@ -195,7 +195,7 @@ $$
 
 ![视频截图：RMSNorm 从原向量直接计算均方根](assets/normalization/video-380s.png)
 
-*图 3：视频约 06:20，用 $[1,2,3,6]$ 直接求均方根，不先减去均值。*
+*图 3：用 $[1,2,3,6]$ 直接求均方根，不先减去均值。*
 
 继续使用 $x=[1,2,3,6]$，取 $\gamma=\mathbf1$，忽略 $\epsilon$：
 
@@ -232,8 +232,6 @@ $$
 
 所以 RMSNorm 并非“与 LN 完全一样，只是代码更短”。它保留了不同的信息，也施加了不同的不变性。
 
-来源：[RMSNorm，Section 4–5](https://arxiv.org/html/1910.07467v1)。
-
 **延伸解读。** 取 $[1,3]$ 和整体加 10 后的 $[11,13]$。忽略仿射参数和 $\epsilon$，LayerNorm 先减各自均值，两者都得到 $[-1,1]$。RMSNorm 得到的向量方向则不同，后者两个分量更接近。实验只改统一偏移，就能看清减均值这一步保留和消去了什么。
 
 ## 六、论文精读：每篇究竟提出了什么？
@@ -242,17 +240,17 @@ $$
 
 **作者：** Sergey Ioffe、Christian Szegedy。**正式发表：** ICML 2015。
 
-建议读 [原论文](https://proceedings.mlr.press/v37/ioffe15.html) 的 Algorithm 1：训练时用 mini-batch 的均值、方差归一化，再通过可学习缩放与偏移恢复表达自由度。推理时通常使用估计的总体统计量，避免预测依赖当前测试 batch。
+建议读 [原论文](../../来源.md#doc-49-08) 的 Algorithm 1：训练时用 mini-batch 的均值、方差归一化，再通过可学习缩放与偏移恢复表达自由度。推理时通常使用估计的总体统计量，避免预测依赖当前测试 batch。
 
 标题中的 Internal Covariate Shift 是原论文的解释框架。后续 Santurkar、Tsipras、Ilyas、Madry 的 *How Does Batch Normalization Help Optimization?*（NeurIPS 2018）对这一解释提出质疑，并从优化平滑性给出分析。不能把“稳定输入分布”写成已经穷尽 BN 有效原因的定论。
 
-参见 [后续研究原文](https://proceedings.neurips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html)。它的分析也不能不加条件地移植为所有 LN / RMSNorm 模型的完整理论。
+参见 [后续研究原文](../../来源.md#doc-49-09)。它的分析也不能不加条件地移植为所有 LN / RMSNorm 模型的完整理论。
 
 ### 6.2 LayerNorm：把统计量从样本之间移到样本内部
 
 **作者：** Jimmy Lei Ba、Jamie Ryan Kiros、Geoffrey E. Hinton。
 
-读 [Section 3](https://arxiv.org/html/1607.06450v1) 时，重点标出统计量的下标；读 Section 5 时区分不同变换下的不变性；读 Section 6 时看实验涵盖的任务和模型。
+读 [Section 3](../../来源.md#doc-49-05) 时，重点标出统计量的下标；读 Section 5 时区分不同变换下的不变性；读 Section 6 时看实验涵盖的任务和模型。
 
 论文的重要价值是解除对 mini-batch 统计量的依赖，并研究包括 RNN 在内的模型。Transformer 尚未在 2016 年提出，因此不能把 LN 的发明动机直接写成“专门为大语言模型设计”。
 
@@ -262,13 +260,13 @@ LN 自身在训练、推理时按当前输入计算相同类型的统计量；�
 
 **作者：** Biao Zhang、Rico Sennrich。**正式发表：** NeurIPS 2019。
 
-建议读 [Section 4](https://arxiv.org/html/1910.07467v1) 的定义与不变性分析，再看 Section 5 的 partial RMSNorm：用部分坐标估计 RMS，属于额外的计算近似，不能把所有 RMSNorm 都理解为抽样计算。
+建议读 [Section 4](../../来源.md#doc-49-07) 的定义与不变性分析，再看 Section 5 的 partial RMSNorm：用部分坐标估计 RMS，属于额外的计算近似，不能把所有 RMSNorm 都理解为抽样计算。
 
 实验部分需要同时比较按训练步数与按墙钟时间的曲线：每步收敛更快，不一定意味着达到同一目标所需的真实时间更短。论文报告在所测试的不同模型中相对 LN 减少约 7%–64% 运行时间；这是特定任务、实现和硬件下的历史实验区间，不能写成现代 LLM 的通用加速倍数。
 
 ### 6.4 Transformer 中的 LN：方法相同，放置位置也影响训练
 
-Xiong 等人的 [ICML 2020 论文](https://proceedings.mlr.press/v119/xiong20b.html) 分析了初始化时归一化位置与参数梯度的关系，并用实验研究 warm-up。
+Xiong 等人的 [ICML 2020 论文](../../来源.md#doc-49-10) 分析了初始化时归一化位置与参数梯度的关系，并用实验研究 warm-up。
 
 应分别读理论假设和训练设置：论文为 Pre-LN 在相应条件下的训练稳定性提供支持，但并不证明任意模型只要改成 Pre-LN 就不需要 warm-up，也不代表 Pre-LN 在所有任务上的最终效果都更好。
 
@@ -284,8 +282,6 @@ $$
 
 原始 Transformer 使用 LayerNorm，常称 Post-LN。这里 Norm 同时处理输入与分支的相加结果，输出尺度由该归一化操作和仿射参数共同决定。
 
-来源：[Attention Is All You Need，Section 3.1](https://arxiv.org/html/1706.03762v7)。
-
 ### 7.2 Pre-Norm：先归一化分支输入，再把更新加回去
 
 $$
@@ -294,7 +290,7 @@ $$
 
 ![视频截图：Pre-Norm 位于计算分支入口](assets/normalization/video-550s.png)
 
-*图 4：视频约 09:10，Norm 在分支入口；输入沿 shortcut 直接到达加法节点。*
+*图 4：Norm 在分支入口；输入沿 shortcut 直接到达加法节点。*
 
 这个结构使计算分支读取归一化后的表示，但**残差流 $x$ 本身并没有在每次相加之后被归一化**。因此，Pre-Norm 中残差流的范数仍可能随深度增长。不能写成“用了 Pre-Norm，所以每一层隐藏状态都被固定成单位方差”。
 
@@ -316,7 +312,7 @@ $$
 
 ![视频截图：Pre-Norm 堆叠内部和堆叠之后的归一化](assets/normalization/video-620s.png)
 
-*图 5：视频约 10:20，区分每个子层分支入口的 Norm 与堆叠末尾的 final norm。*
+*图 5：区分每个子层分支入口的 Norm 与堆叠末尾的 final norm。*
 
 常见 Pre-Norm Decoder 的示意为：
 
@@ -338,7 +334,7 @@ $$
 
 ![视频截图：LayerNorm/Post-Norm 与 RMSNorm/Pre-Norm 的两条变化线](assets/normalization/video-760s.png)
 
-*图 6：视频约 12:40，将计算方法与放置位置并列比较。右图是常见配置的示意，不代表全部现代模型。*
+*图 6：将计算方法与放置位置并列比较。右图是常见配置的示意，不代表全部现代模型。*
 
 | 计算方法 | 分支之前 | 相加之后 |
 | --- | --- | --- |
@@ -400,7 +396,6 @@ def layer_norm_reference(x, gamma, beta, eps=1e-5):
     y = normalized * gamma.float() + beta.float()
     return y.to(x.dtype)
 
-
 def rms_norm_reference(x, gamma, eps=1e-5):
     z = x.float()
     mean_square = z.square().mean(dim=-1, keepdim=True)
@@ -423,7 +418,7 @@ def rms_norm_reference(x, gamma, eps=1e-5):
 
 对隐藏维度 $d$，带缩放和偏移的 LN 参数量为 $2d$；仅有缩放的 RMSNorm 为 $d$。例如 $d=4096$ 时分别为 8192 和 4096。相对大型投影矩阵，这部分参数差异很小，效率差异还涉及归约、访存与内核实现。
 
-接口可对照 [PyTorch LayerNorm](https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html)、[PyTorch RMSNorm](https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html)。上面代码显式传入 eps，不依赖不同接口的默认值恰好相同。
+接口可对照 [PyTorch LayerNorm](../../来源.md#doc-49-06)、[PyTorch RMSNorm](../../来源.md#doc-49-12)。上面代码显式传入 eps，不依赖不同接口的默认值恰好相同。
 
 ## 十、与 FFN / MoE 怎么衔接？
 
@@ -464,54 +459,48 @@ $$
 
 可以用三个问题检查理解：LN 处理 $[1,2,3,6]$ 时为什么除以 $\sqrt{3.5}$，RMSNorm 为什么除以 $\sqrt{12.5}$？Pre-Norm 中哪一条路径没有经过子层 Norm？为什么最后仍可能需要 final norm？
 
-## 十二、视频来源与图示对应
+## 十二、配图索引
 
-**视频作者：** 神经元出逃计划。  
 **标题开头：**《有了残差连接，为什么大模型还需要归一化？》  
-**页面显示发布时间：** 2026-09-20 16:34。  
-**用户提供链接：** [作者页中的指定视频](https://www.douyin.com/user/MS4wLjABAAAA_ygszDRK-qMWn_87MWCX19jqvAnt_ODAkUR6UHRB-1Q?modal_id=7687532953877876009)。  
-**直接入口：** [抖音视频 7687532953877876009](https://www.douyin.com/video/7687532953877876009)。
 
-| 本文图号 | 定位时间点（约） | 内容与用途 |
-| --- | --- | --- |
-| 图 1 | 03:20 | 逐 Token 归一化，说明统计范围与输出差异 |
-| 图 2 | 05:00 | LayerNorm 去中心化与尺度调整 |
-| 图 3 | 06:20 | 从原向量计算 RMS |
-| 图 4 | 09:10 | Pre-Norm 分支入口与残差旁路 |
-| 图 5 | 10:20 | 子层 Norm 与 final norm 的位置区别 |
-| 图 6 | 12:40 | 计算方法与放置位置两条变化线 |
+| 本文图号 | 内容与用途 |
+| --- | --- |
+| 图 1 | 逐 Token 归一化，说明统计范围与输出差异 |
+| 图 2 | LayerNorm 去中心化与尺度调整 |
+| 图 3 | 从原向量计算 RMS |
+| 图 4 | Pre-Norm 分支入口与残差旁路 |
+| 图 5 | 子层 Norm 与 final norm 的位置区别 |
+| 图 6 | 计算方法与放置位置两条变化线 |
 
 本文沿用视频“逐 Token → LN → RMSNorm → 放置位置”的讲解顺序，并补充 BN 背景、作者与原始论文、独立手算和梯度分析。视频画面只用于相应概念讲解；论文结论以链接的原始资料为准。
 
-图片为指定视频的实际画面，保留作者标识与字幕，未将视频重绘图称为论文原图。权利归视频作者及相关素材权利人所有。时间点按播放器定位，可能存在关键帧级偏差。
-
 ## 十三、原始资料索引
 
-1. Ioffe、Szegedy. **Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift.** ICML 2015. [PMLR](https://proceedings.mlr.press/v37/ioffe15.html) · [arXiv](https://arxiv.org/abs/1502.03167)。重点：Algorithm 1、训练与推理的统计量。
-2. Ba、Kiros、Hinton. **Layer Normalization.** 2016. [arXiv](https://arxiv.org/abs/1607.06450)。重点：Section 3、5、6。
-3. Zhang、Sennrich. **Root Mean Square Layer Normalization.** NeurIPS 2019. [arXiv](https://arxiv.org/abs/1910.07467)。重点：Section 4–6、按步数与按时间的对比。
-4. Xiong 等. **On Layer Normalization in the Transformer Architecture.** ICML 2020. [PMLR](https://proceedings.mlr.press/v119/xiong20b.html) · [arXiv](https://arxiv.org/abs/2002.04745)。重点：初始化分析、Pre-LN / Post-LN 与 warm-up。
-5. Santurkar、Tsipras、Ilyas、Madry. **How Does Batch Normalization Help Optimization?** NeurIPS 2018. [论文页](https://proceedings.neurips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html)。重点：区分 BN 方法的有效性与其机制解释。
-6. Vaswani 等. **Attention Is All You Need.** NeurIPS 2017. [arXiv](https://arxiv.org/abs/1706.03762)。重点：原始 Transformer 的 Add & Norm。
+1. Ioffe、Szegedy. **Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift.** ICML 2015. [PMLR](../../来源.md#doc-49-08) · [arXiv](../../来源.md#doc-49-01)。重点：Algorithm 1、训练与推理的统计量。
+2. Ba、Kiros、Hinton. **Layer Normalization.** 2016. [arXiv](../../来源.md#doc-49-02)。重点：Section 3、5、6。
+3. Zhang、Sennrich. **Root Mean Square Layer Normalization.** NeurIPS 2019. [arXiv](../../来源.md#doc-49-03)。重点：Section 4–6、按步数与按时间的对比。
+4. Xiong 等. **On Layer Normalization in the Transformer Architecture.** ICML 2020. [PMLR](../../来源.md#doc-49-10) · [arXiv](../../来源.md#doc-49-04)。重点：初始化分析、Pre-LN / Post-LN 与 warm-up。
+5. Santurkar、Tsipras、Ilyas、Madry. **How Does Batch Normalization Help Optimization?** NeurIPS 2018. [论文页](../../来源.md#doc-49-09)。重点：区分 BN 方法的有效性与其机制解释。
+6. Vaswani 等. **Attention Is All You Need.** NeurIPS 2017. [arXiv](../../来源.md#doc-49-15)。重点：原始 Transformer 的 Add & Norm。
 
 本文手算和局部 Jacobian 推导用于教学；历史速度数据注明来源范围，不用于预测当前模型的训练或推理性能。
 
 ## 补充画面索引
 
-### 01:40 · 同样长度的向量也可能变换中心与尺度
+### 同样长度的向量也可能变换中心与尺度
 
-![01:40，同样长度的向量也可能变换中心与尺度](assets/原视频补图/norm-0100s.jpg)
+![同样长度的向量也可能变换中心与尺度](assets/原视频补图/norm-0100s.jpg)
 
 各层输出的形状可以始终是四维，四根柱子的数值仍能整体偏移或放大。Norm 在形状不变的情况下改变送入后续计算的数值。
 
-### 04:25 · 四个分量减去同一个均值
+### 四个分量减去同一个均值
 
-![04:25，四个分量减去同一个均值](assets/原视频补图/norm-0265s.jpg)
+![四个分量减去同一个均值](assets/原视频补图/norm-0265s.jpg)
 
 $[1,2,3,6]$ 的均值为 3，去中心化后为 $[-2,-1,0,3]$，平均值正好为零。这还只是 LayerNorm 的第一步，后面才按方差缩放并应用可学习仿射参数。
 
-### 07:10 · 区分统一 RMS 缩放和逐维权重
+### 区分统一 RMS 缩放和逐维权重
 
-![07:10，区分统一 RMS 缩放和逐维权重](assets/原视频补图/norm-0430s.jpg)
+![区分统一 RMS 缩放和逐维权重](assets/原视频补图/norm-0430s.jpg)
 
 除以同一个 RMS 只改变向量长度。再乘逐维系数时，不同坐标的比例可能改变。例如将两维分别乘 2 和 0.5 后，纵横比例变为原来的四分之一。

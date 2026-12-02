@@ -26,18 +26,18 @@
 
 | 首次公开 | 技术 / 研究 | 原始论文 / 官方资料 | 核心问题 |
 |---|---|---|---|
-| 2017 | MHA | [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | 多头建模 Token 关系 |
-| 2019 | MQA | [Fast Transformer Decoding: One Write-Head Is All You Need](https://arxiv.org/abs/1911.02150) | 一组共享 KV，减少解码缓存 |
-| 2022 | FlashAttention | [Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135) | 减少 GPU HBM/SRAM 数据搬运 |
-| 2023 | GQA | [Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245) | MHA 与 MQA 之间的折中 |
-| 2023 | FlashAttention-2 | [Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691) | 提升硬件利用率与并行效率 |
-| 2024 | MLA | [DeepSeek-V2](https://arxiv.org/abs/2405.04434) | 潜在维度压缩 KV |
-| 2024–2025 | Gated DeltaNet | [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464) | 以有限状态高效记忆历史 |
-| 2025 | Hybrid Attention | [Qwen3-Next 官方博客](https://qwen.ai/blog?id=qwen3-next) | 混合 GDN 与传统 Attention |
-| 2025 | DeepSeek Sparse Attention | [DeepSeek-V3.2 文档](https://huggingface.co/docs/transformers/model_doc/deepseek_v32) | 索引式稀疏选择 |
-| 2026 | CSA / HCA | [DeepSeek-V4 技术报告](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/DeepSeek_V4.pdf) | 压缩注意力和长上下文检索 |
-| 2026 | GDN + QSA | [Qwen3.8-Flash-Next 技术报告](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf) · [arXiv 2608.30320](https://arxiv.org/abs/2608.30320) | 高效记忆与 Micro-block 检索 |
-| 2026 | CED + CSA2 | [DeepSeek-V4.1-Flash 技术报告](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf) | 跨层共享与极限 KV 压缩 |
+| 2017 | MHA | [Attention Is All You Need](../../../来源.md#doc-45-01) | 多头建模 Token 关系 |
+| 2019 | MQA | [Fast Transformer Decoding: One Write-Head Is All You Need](../../../来源.md#doc-45-02) | 一组共享 KV，减少解码缓存 |
+| 2022 | FlashAttention | [Fast and Memory-Efficient Exact Attention with IO-Awareness](../../../来源.md#doc-45-03) | 减少 GPU HBM/SRAM 数据搬运 |
+| 2023 | GQA | [Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](../../../来源.md#doc-45-04) | MHA 与 MQA 之间的折中 |
+| 2023 | FlashAttention-2 | [Faster Attention with Better Parallelism and Work Partitioning](../../../来源.md#doc-45-05) | 提升硬件利用率与并行效率 |
+| 2024 | MLA | [DeepSeek-V2](../../../来源.md#doc-45-06) | 潜在维度压缩 KV |
+| 2024–2025 | Gated DeltaNet | [Gated Delta Networks: Improving Mamba2 with Delta Rule](../../../来源.md#doc-45-07) | 以有限状态高效记忆历史 |
+| 2025 | Hybrid Attention | [Qwen3-Next 官方博客](../../../来源.md#doc-45-08) | 混合 GDN 与传统 Attention |
+| 2025 | DeepSeek Sparse Attention | [DeepSeek-V3.2 文档](../../../来源.md#doc-45-09) | 索引式稀疏选择 |
+| 2026 | CSA / HCA | [DeepSeek-V4 技术报告](../../../来源.md#doc-45-10) | 压缩注意力和长上下文检索 |
+| 2026 | GDN + QSA | [Qwen3.8-Flash-Next 技术报告](../../../来源.md#doc-45-11) · [arXiv 2608.30320](../../../来源.md#doc-45-12) | 高效记忆与 Micro-block 检索 |
+| 2026 | CED + CSA2 | [DeepSeek-V4.1-Flash 技术报告](../../../来源.md#doc-45-13) | 跨层共享与极限 KV 压缩 |
 
 > **阅读提醒：** 上表按研究首次公开的时间组织，不代表后一篇论文必然在前一篇基础上直接升级。
 
@@ -108,7 +108,7 @@ FlashAttention 的核心不是删除注意力关系，而是利用分块计算�
 </div>
 </div>
 
-**FlashAttention ≠ Sparse Attention：** 前者主要优化如何高效算，后者改变需要算哪些 Token/Block。FlashAttention-2 则进一步优化并行与 Warp 分工。原文：[FlashAttention](https://arxiv.org/abs/2205.14135)、[FlashAttention-2](https://arxiv.org/abs/2307.08691)。
+**FlashAttention ≠ Sparse Attention：** 前者主要优化如何高效算，后者改变需要算哪些 Token/Block。FlashAttention-2 则进一步优化并行与 Warp 分工。原文：[FlashAttention](../../../来源.md#doc-45-03)、[FlashAttention-2](../../../来源.md#doc-45-05)。
 
 ## 五、2024：DeepSeek MLA——压缩 KV 表示
 
@@ -124,7 +124,7 @@ $$k_t\approx W^{UK}c_t^{KV},\quad v_t\approx W^{UV}c_t^{KV}$$
 
 <div style="background:#ecfdf5;border-left:5px solid #059669;border-radius:7px;padding:14px 18px;margin:14px 0"><b>记忆点：</b>GQA 减少 KV 的<strong>组数</strong>；MLA 压缩 KV 的<strong>表示维度</strong>。两者不是同一种技术。</div>
 
-原始论文：[DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434)。
+原始论文：[DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](../../../来源.md#doc-45-06)。
 
 ## 六、Linear Attention 与 Gated DeltaNet
 
@@ -144,11 +144,11 @@ $$S_t=\alpha_t S_{t-1}+\beta_t(v_t-S_{t-1}k_t)k_t^T$$
 
 $\alpha_t$ 控制历史保留，$\beta_t$ 控制更新强度，$(v_t-S_{t-1}k_t)$ 是新信息和当前状态预测的差值。真实模型有归一化、特征变换和并行 Kernel 细节。
 
-**核心理解：** 不只是不断增加历史状态，还能根据当前内容对状态进行修正。原文：[Gated Delta Networks](https://arxiv.org/abs/2412.06464)。
+**核心理解：** 不只是不断增加历史状态，还能根据当前内容对状态进行修正。原文：[Gated Delta Networks](../../../来源.md#doc-45-07)。
 
 ## 七、Qwen3.8-Flash-Next：GDN + QSA
 
-**官方资料：** [Qwen GitHub/技术报告](https://github.com/QwenLM/Qwen3.8-Flash-Next) · [ModelScope](https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next) · [阿里云技术博客](https://www.alibabacloud.com/blog/qwen-3-8-flash-next-a-new-architecture-towards-ultimate-cost-efficiency_603501) · [arXiv 2608.30320](https://arxiv.org/abs/2608.30320)
+**官方资料：** [Qwen GitHub/技术报告](../../../来源.md#doc-45-14) · [ModelScope](../../../来源.md#doc-45-15) · [阿里云技术博客](../../../来源.md#doc-45-16) · [arXiv 2608.30320](../../../来源.md#doc-45-12)
 
 Qwen3.8-Flash-Next 的注意力层分布：
 
@@ -208,18 +208,18 @@ $$\frac{2048}{262144}\times100\%=0.78125\%$$
 
 ## 八、DeepSeek：MLA → DSA → CSA / HCA → CSA2
 
-DeepSeek-V3.2 通过 DeepSeek Sparse Attention（DSA）引入可学习的索引选择，在 MLA 基础上减少长上下文的 Attention 计算。[官方文档](https://huggingface.co/docs/transformers/model_doc/deepseek_v32)
+DeepSeek-V3.2 通过 DeepSeek Sparse Attention（DSA）引入可学习的索引选择，在 MLA 基础上减少长上下文的 Attention 计算。[官方文档](../../../来源.md#doc-45-09)
 
 DeepSeek-V4 则利用：
 
 - **CSA（Compressed Sparse Attention）**：压缩历史并选择重要的条目。
 - **HCA（Heavily Compressed Attention）**：更高压缩比，覆盖更长历史。
 
-这些技术还必须处理压缩块的时间位置与因果 Mask，不能让一个当前 Token 读取到未来历史块中的信息。[DeepSeek-V4 原始技术报告](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/DeepSeek_V4.pdf)。
+这些技术还必须处理压缩块的时间位置与因果 Mask，不能让一个当前 Token 读取到未来历史块中的信息。[DeepSeek-V4 原始技术报告](../../../来源.md#doc-45-10)。
 
 ## 九、DeepSeek-V4.1-Flash：CED + CSA2
 
-**官方资料：** [技术报告](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf) · [官方模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) · [发布博客](https://deepseek.com/en/news/deepseek-v4-1-flash/)
+**官方资料：** [技术报告](../../../来源.md#doc-45-13) · [官方模型卡](../../../来源.md#doc-45-17) · [发布博客](../../../来源.md#doc-45-18)
 
 ### 9.1 Causal Encoder–Decoder（CED）
 
@@ -291,14 +291,14 @@ Hierarchical Sparse Indexer 将后续层的搜索范围限制在前层构造的�
 
 建议按以下顺序精读八篇文献：
 
-1. [Attention Is All You Need](https://arxiv.org/abs/1706.03762)：Q/K/V、MHA、计算复杂度。
-2. [Fast Transformer Decoding](https://arxiv.org/abs/1911.02150)：MQA 与 Decode 带宽。
-3. [GQA](https://arxiv.org/abs/2305.13245)：分组共享 KV。
-4. [FlashAttention](https://arxiv.org/abs/2205.14135)：Online Softmax 与 HBM/SRAM。
-5. [DeepSeek-V2](https://arxiv.org/abs/2405.04434)：MLA 与低秩 KV。
-6. [Gated Delta Networks](https://arxiv.org/abs/2412.06464)：状态更新与 Delta Rule。
-7. [Qwen3.8-Next 技术报告](https://arxiv.org/abs/2608.30320)：GDN 与 QSA。
-8. [DeepSeek-V4.1-Flash 技术报告](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf)：CED、CSA2、KV/索引复用。
+1. [Attention Is All You Need](../../../来源.md#doc-45-01)：Q/K/V、MHA、计算复杂度。
+2. [Fast Transformer Decoding](../../../来源.md#doc-45-02)：MQA 与 Decode 带宽。
+3. [GQA](../../../来源.md#doc-45-04)：分组共享 KV。
+4. [FlashAttention](../../../来源.md#doc-45-03)：Online Softmax 与 HBM/SRAM。
+5. [DeepSeek-V2](../../../来源.md#doc-45-06)：MLA 与低秩 KV。
+6. [Gated Delta Networks](../../../来源.md#doc-45-07)：状态更新与 Delta Rule。
+7. [Qwen3.8-Next 技术报告](../../../来源.md#doc-45-12)：GDN 与 QSA。
+8. [DeepSeek-V4.1-Flash 技术报告](../../../来源.md#doc-45-13)：CED、CSA2、KV/索引复用。
 
 ### 对 vLLM / L20 实践最重要的测量指标
 

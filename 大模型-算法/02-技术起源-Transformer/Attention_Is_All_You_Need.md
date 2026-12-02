@@ -28,7 +28,6 @@ Vaswani et al. · 2017 · Transformer 原始论文解读
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">三种序列信息交互方式</div><p><b>RNN：按时间顺序传递状态</b><br>每个状态依赖前一步状态，因此存在顺序依赖。</p><hr style="border:0;border-top:1px solid #eee;"><p><b>CNN：通过卷积窗口聚合局部信息</b><br>可以并行计算，但固定大小的卷积核通常需要多层才能扩大信息交互范围。</p><hr style="border:0;border-top:1px solid #eee;"><p><b>Self-Attention：直接计算 Token 之间的相关性</b><br>每个位置可直接融合所有允许关注的位置的信息。</p></div>
 
-
 这是原论文 Encoder 中的双向 Self-Attention 示例。因果 Decoder 需要遮挡未来 Token。
 
 Self-Attention 的关键优势是：**任意两个允许交互的 Token 可以在同一层直接建立信息联系**，而且同一层不同位置的注意力计算能够并行执行。
@@ -153,7 +152,6 @@ $$A\approx[0.2483,\ 0.2483,\ 0.5035]$$
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">chased 对三个 Token 的注意力权重</div><div style="margin:12px 0;">The <b>0.2483</b><div style="height:14px;background:#f0f2f5;border-radius:7px;margin-top:6px;"><div style="width:24.83%;height:14px;background:#5a9fcd;border-radius:7px;"></div></div></div><div style="margin:12px 0;">cat <b>0.2483</b><div style="height:14px;background:#f0f2f5;border-radius:7px;margin-top:6px;"><div style="width:24.83%;height:14px;background:#5a9fcd;border-radius:7px;"></div></div></div><div style="margin:12px 0;">chased <b>0.5035</b><div style="height:14px;background:#f0f2f5;border-radius:7px;margin-top:6px;"><div style="width:50.35%;height:14px;background:#5a9fcd;border-radius:7px;"></div></div></div></div>
 
-
 这就是 Attention 的核心：**根据 Q 和 K 的匹配程度，决定从各个 Token 的 V 中获取多少信息。**
 
 注意，这个数值例子中 `chased` 对自身的权重最大，不代表真实模型永远更关注自身。实际的权重由训练学到的投影和上下文决定。显示值经过四舍五入，相加可能与 1 略有差异。
@@ -170,7 +168,6 @@ $$\boxed{z_3\approx[0.7517,\ 0.7517]}$$
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">计算流程</div><table style="width:100%;border:0;border-collapse:separate;border-spacing:6px;background:white;"><tbody><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>输入 chased</b><br><span style="color:#667;">[1, 1]</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>匹配与归一化</b><br><span style="color:#667;">[0.2483, 0.2483, 0.5035]</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Value 加权求和</b><br><span style="color:#667;">[0.7517, 0.7517]</span></td></tr></tbody></table></div>
 
-
 `chased` 原来的输入向量是 `[1, 1]`，经过 Attention 后，得到约 `[0.752, 0.752]`。这个新向量中，已经融入了 `The`、`cat` 和 `chased` 三个位置的 Value 信息。
 
 这就是我们之前一直在说的“Attention 融合多个 Token 信息”，现在它不再是一个抽象的概念，而是一次实际的向量加权计算。
@@ -180,7 +177,6 @@ $$\boxed{z_3\approx[0.7517,\ 0.7517]}$$
 保留刚才的 Key 和 Value 向量，调整当前 Query 的两个数值，观察 Attention 权重与输出怎样变化。原对话中的滑块范围为 −2 到 2、步长 0.1；这里保留初始状态和一个修改后的状态。
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">Attention 实验台 · 2 维 · 3 Tokens</div><p>固定 K = V = [[1,0], [0,1], [1,1]]</p><table style="width:100%;text-align:left;border-spacing:8px;"><tr><th>Query</th><th>缩放分数</th><th>权重</th><th>输出</th></tr><tr><td>[1, 1]</td><td>[0.7071, 0.7071, 1.4142]</td><td>[0.2483, 0.2483, 0.5035]</td><td>[0.7517, 0.7517]</td></tr><tr><td>[2, 0]</td><td>[1.4142, 0, 1.4142]</td><td>[0.4458, 0.1084, 0.4458]</td><td>[0.8916, 0.5542]</td></tr></table></div>
-
 
 你可以尝试将 Query 修改为 `[2, 0]`。此时它与 `The` 和 `chased` 的 Key 更匹配，与 `cat` 的 Key 相对没那么匹配，最终 Attention 权重也会发生变化。
 
@@ -203,7 +199,6 @@ $$\boxed{z_3\approx[0.7517,\ 0.7517]}$$
 不过，不同 Head 的功能不是人为指定的，而且不保证每个 Head 都对应一种清晰的语言学关系。上述宾语关系可以出现在双向 Encoder 中；因果 Decoder 的 `chased` 位置不能关注后面的 `mouse`。
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">计算流程</div><table style="width:100%;border:0;border-collapse:separate;border-spacing:6px;background:white;"><tbody><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Input X</b><br><span style="color:#667;">同一输入</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Head 1 … Head 8</b><br><span style="color:#667;">不同的 Q/K/V 投影</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Concat</b><br><span style="color:#667;">拼接各头输出</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Linear Wₒ</b><br><span style="color:#667;">映射回模型维度</span></td></tr></tbody></table></div>
-
 
 数学上：
 
@@ -258,7 +253,6 @@ Attention 已经把三个 Token 的信息融合成 `[0.752, 0.752]`。FFN 又通
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">计算流程</div><table style="width:100%;border:0;border-collapse:separate;border-spacing:6px;background:white;"><tbody><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Attention</b><br><span style="color:#667;">[0.752, 0.752] · 融合 Token 信息</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Linear → ReLU → Linear</b><br><span style="color:#667;">非线性特征变换</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>FFN 输出</b><br><span style="color:#667;">[0.752, 0]</span></td></tr></tbody></table></div>
 
-
 原始论文中，FFN 的中间层维度从 512 扩展到 2048，再映射回 512：
 
 $$512\rightarrow2048\rightarrow512$$
@@ -286,7 +280,6 @@ $$Output=LayerNorm(x+Sublayer(x))$$
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">Encoder · 完整结构</div><div style="text-align:center;line-height:2;">Input Tokens：The cat chased the mouse<br>↓<br>Embedding + Positional Encoding<br>↓<div style="border:2px solid #8bb8d1;background:#f4f9fc;border-radius:12px;padding:14px;"><b>Encoder Layer × 6</b><br>Multi-Head Self-Attention：跨 Token 信息融合<br>↓<br>Add &amp; Norm<br>↓<br>Feed-Forward Network：每个 Token 内部的非线性特征变换<br>↓<br>Add &amp; Norm</div>↓<br><b>Encoder Output</b><br>包含上下文信息的 Token 表示序列</div></div>
 
-
 原始 Transformer Base 包含 6 层 Encoder，每层都有 Multi-Head Attention 和 FFN。
 
 在 Encoder 中，每个 Token 都可以关注输入序列中的其他 Token，因此它属于双向上下文建模（实际使用时还会遮挡 Padding 等无效位置）。
@@ -296,7 +289,6 @@ $$Output=LayerNorm(x+Sublayer(x))$$
 原始 Transformer 是为机器翻译等序列到序列任务设计的，因此包括 Encoder 和 Decoder 两个部分。例如：
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">机器翻译：Encoder 与 Decoder</div><table style="width:100%;border-collapse:separate;border-spacing:8px;"><tbody><tr><td style="background:#eef5fc;padding:18px;border:0;border-radius:10px;"><b>Encoder</b><p>输入：I love AI.</p><p>Self-Attention → FFN（含 Add &amp; Norm）</p>生成原文的上下文表示</td></tr><tr><td style="text-align:center;border:0;background:white;">↓ Encoder 输出作为 Cross-Attention 的 K、V 来源</td></tr><tr><td style="background:#edf7f2;padding:18px;border:0;border-radius:10px;"><b>Decoder</b><p>输入：已生成的中文 Token</p>Masked Self-Attention<br>↓ Add &amp; Norm<br>Cross-Attention ← Encoder 输出<br>↓ Add &amp; Norm<br>FFN<br>↓ Add &amp; Norm<p>预测下一个中文 Token</p></td></tr></tbody></table></div>
-
 
 Decoder 中有两种不同的 Attention。
 
@@ -309,7 +301,6 @@ Decoder 中有两种不同的 Attention。
 在自回归生成时，处理 `喜欢` 所在的位置，不能提前读取后面的 `人工智能`。用矩阵可以直观表示 Mask：
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">Causal Attention Mask</div><table style="width:100%;border-spacing:5px;border-collapse:separate;text-align:center;border:0;table-layout:fixed;margin:0;background:white;"><tr><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#f9ecec;color:#ed2727;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">×</td><td style="background:#f9ecec;color:#ed2727;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">×</td><td style="background:#f9ecec;color:#ed2727;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">×</td></tr><tr><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#f9ecec;color:#ed2727;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">×</td><td style="background:#f9ecec;color:#ed2727;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">×</td></tr><tr><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#f9ecec;color:#ed2727;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">×</td></tr><tr><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td><td style="background:#d8ede6;color:#00a44d;border-radius:9px;height:46px;font-size:20px;border:0;padding:0;text-align:center;vertical-align:middle;">✓</td></tr></table><div style="margin-top:10px;"><span style="color:#00a44d;">✓</span> 允许关注　 <span style="color:#ed2727;">×</span> 未来位置被遮挡</div></div>
-
 
 行表示当前 Query 位置，列表示 Key 位置。第 1 个位置只能关注自己，第 4 个位置可以关注此前全部位置及自身。
 
@@ -345,7 +336,6 @@ $$K=X_{\text{Encoder}}W_K,\quad V=X_{\text{Encoder}}W_V$$
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">计算流程</div><table style="width:100%;border:0;border-collapse:separate;border-spacing:6px;background:white;"><tbody><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Decoder Hidden State</b><br><span style="color:#667;">最后位置的隐藏向量</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Linear</b><br><span style="color:#667;">投影到词表维度</span></td></tr><tr><td style="border:0;background:white;text-align:center;padding:0;color:#8795a1;">↓</td></tr><tr><td style="border:1px solid #dce6ed;border-radius:10px;padding:14px;text-align:center;background:#eef4fa;line-height:1.7;"><b>Softmax</b><br><span style="color:#667;">生成概率分布</span></td></tr></tbody></table></div>
 
-
 | 候选 Token | 示例概率 |
 |---|---:|
 | 人工智能 | 70% |
@@ -359,7 +349,6 @@ $$K=X_{\text{Encoder}}W_K,\quad V=X_{\text{Encoder}}W_V$$
 ## 十、原始 Transformer 与今天 GPT 的关系
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">原始 Transformer → Decoder-only</div><p><b>原始论文：</b>Encoder（双向 Self-Attention）＋ Decoder（Masked Self-Attention ＋ Cross-Attention）</p><hr style="border:0;border-top:1px solid #eee;"><p><b>GPT 的 Decoder-only 思路：</b>Causal Self-Attention → FFN，多层重复；不保留原始 Encoder–Decoder Cross-Attention。</p></div>
-
 
 GPT 并不是直接把原始 Transformer 的右半边原封不动地拿过来，而是采用以因果 Self-Attention 为核心的 Decoder-only 架构，并在后续模型中持续演进。
 
@@ -385,7 +374,6 @@ GPT 并不是直接把原始 Transformer 的右半边原封不动地拿过来，
 
 <div style="border:1px solid #e7e7e7;border-radius:18px;padding:18px;margin:20px 0;background:#fff;color:#24272b;font-family:Arial,sans-serif;"><div style="font-weight:600;margin-bottom:12px;">完整计算流程</div><div style="text-align:center;line-height:2;">文本输入<br>↓<br>Embedding + Positional Encoding<br>↓<div style="border:1px solid #c5d9e7;border-radius:12px;background:#f5f9fc;padding:16px;"><b>Transformer Layer</b><br>Attention：通过 QKᵀ / √dₖ 计算权重，再融合 V<br>↓<br>Residual + LayerNorm<br>↓<br>FFN：Linear → ReLU → Linear<br>↓<br>Residual + LayerNorm</div>↓ 多层重复<br>Output Projection + Softmax</div><p style="color:#667;font-size:13px;">原论文的基本子层示意；Decoder 还包含 Cross-Attention，完整序列到序列结构见第八节。</p></div>
 
-
 到这里，应该可以建立完整的理解：
 
 - Embedding 负责把离散 Token 变为可计算向量。
@@ -400,4 +388,4 @@ GPT 并不是直接把原始 Transformer 的右半边原封不动地拿过来，
 
 这也是整篇论文最值得记住的创新。
 
-原始资料：[Attention Is All You Need（论文）](https://arxiv.org/abs/1706.03762) · [The Illustrated Transformer（图解教程）](https://jalammar.github.io/illustrated-transformer/)
+原始资料：[Attention Is All You Need（论文）](../../来源.md#doc-31-01) · [The Illustrated Transformer（图解教程）](../../来源.md#doc-31-02)

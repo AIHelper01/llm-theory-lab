@@ -1,9 +1,7 @@
 # KV Cache 基础：从因果不变性到 Prefill 与 Decode
 
 > **整理日期：** 2026-11-09  
-> **视频来源：** 神经元出逃计划，《一个缓存，为什么能省掉大模型 99% 的重复计算？》，2026-10-10 发布，约 16 分 11 秒。  
-> **原视频：** [抖音视频](https://www.douyin.com/video/7694995019916119315)  
-> **内容：** 按视频顺序整理 29 张截图，讲解重复计算、因果不变性、Q / K / V 的复用、Prefill / Decode 和显存成本；另附手算与双层因果注意力的可运行数值验证。补充推导不是视频逐字转录。
+> **内容：** 讲解重复计算、因果不变性、Q / K / V 的复用、Prefill / Decode 和显存成本；另附手算与双层因果注意力的可运行数值验证。
 
 **本篇位置：** 本文与 [MQA / GQA / MLA 专题](../KVCache进阶与MLA/05-KVCache_MQA_GQA_MLA_从显存公式到低秩吸收.md) 配套阅读。先读本篇理解“为什么能缓存”，再读 [MHA、MQA 与 GQA](../../大模型-算法/05-技术拆解-注意力机制/04-MHA-MQA-GQA/04-MHA-MQA-GQA_从多头计算到KV共享.md)，最后进入 MLA 专题。
 
@@ -11,7 +9,7 @@ KV Cache 保存每层、每个历史位置的 Key 和 Value，使增量解码不
 
 ## 一、不加缓存，每生成一步都在重算什么？
 
-![视频 00:00：逐层处理前缀](assets/kv-basics/video-000s.jpg)
+![逐层处理前缀](assets/kv-basics/video-000s.jpg)
 
 视频用“小明 / 在图书馆 / 借了 / 科幻 / 小说”展示自回归生成。为了突出计算，以下沿用这些片段作为示意位置；实际 Token 边界取决于分词器。
 
@@ -23,17 +21,17 @@ KV Cache 保存每层、每个历史位置的 Key 和 Value，使增量解码不
 第 3 次：小明 / 在图书馆 / 借了 / 科幻 / 小说 → 继续预测
 ```
 
-![视频 00:35：整个前缀重复经过网络](assets/kv-basics/video-035s.jpg)
+![整个前缀重复经过网络](assets/kv-basics/video-035s.jpg)
 
 各层的历史位置会重复做投影、注意力、FFN 等计算。缓存要消除的是这部分重复，而不是省去新 Token 经过全部层的过程。
 
-![视频 01:10：视频提出的几个问题](assets/kv-basics/video-070s.jpg)
+![视频提出的几个问题](assets/kv-basics/video-070s.jpg)
 
 ## 二、最后一个位置怎样预测下一个 Token？
 
-![视频 01:45：提示词与后续生成](assets/kv-basics/video-105s.jpg)
+![提示词与后续生成](assets/kv-basics/video-105s.jpg)
 
-![视频 02:20：最后位置输出用于预测](assets/kv-basics/video-140s.jpg)
+![最后位置输出用于预测](assets/kv-basics/video-140s.jpg)
 
 对于输入位置 $1,\ldots,P$，经过最后一层得到隐藏状态 $h_P$，通过输出映射得到 logits，再形成下一个 Token 的分布。
 
@@ -41,23 +39,23 @@ KV Cache 保存每层、每个历史位置的 Key 和 Value，使增量解码不
 
 注意顺序：Prefill 结束就能用最后提示词位置预测第一个生成 Token；这个新采样 Token 的 KV，要等它随后被输入模型时才写入缓存。因此有些实现中“已生成 Token 数”与“缓存中的生成 Token 数”会相差一步。
 
-![视频 02:55：历史位置的重复计算](assets/kv-basics/video-175s.jpg)
+![历史位置的重复计算](assets/kv-basics/video-175s.jpg)
 
 ## 三、只输入新 Token，为什么不能完全丢掉历史？
 
-![视频 03:30：长提示词与长生成](assets/kv-basics/video-210s.jpg)
+![长提示词与长生成](assets/kv-basics/video-210s.jpg)
 
-![视频 04:05：重复处理的增长示意](assets/kv-basics/video-245s.jpg)
+![重复处理的增长示意](assets/kv-basics/video-245s.jpg)
 
 如果仅把新 Token 输入一个没有历史状态的 Transformer，它只能看到当前位置提供的信息。位置编码本身也不保存前面的文本内容。
 
-![视频 04:40：直接丢弃历史会丢失上下文](assets/kv-basics/video-280s.jpg)
+![直接丢弃历史会丢失上下文](assets/kv-basics/video-280s.jpg)
 
 要避免重算，就必须保留足够的历史信息。标准全注意力解码所需的历史接口是每层的 K、V，而不是仅保留某个最终输出向量。
 
 ## 四、为什么历史表示不会被新 Token 改写？
 
-![视频 05:15：因果不变性](assets/kv-basics/video-315s.jpg)
+![因果不变性](assets/kv-basics/video-315s.jpg)
 
 因果掩码保证位置 $i$ 只能关注 $j\le i$，因此追加新位置不会扩大旧位置的可见范围。
 
@@ -75,9 +73,9 @@ $$
 4. **逐位置算子：** 常见 LayerNorm / RMSNorm、FFN 与残差连接在旧位置上的输入不变，输出也不变。
 5. **结论：** 第 $l$ 层旧位置的表示及其 K、V 保持不变，直到最后一层。
 
-![视频 05:50：因果掩码屏蔽未来位置](assets/kv-basics/video-350s.jpg)
+![因果掩码屏蔽未来位置](assets/kv-basics/video-350s.jpg)
 
-![视频 06:25：多层中仍然受到因果约束](assets/kv-basics/video-385s.jpg)
+![多层中仍然受到因果约束](assets/kv-basics/video-385s.jpg)
 
 这个推导假定模型权重固定、推理行为确定，位置处理不因总长度改变，且没有读取未来或跨位置重算统计的算子。标准双向 Encoder 中旧位置能关注新位置，不能直接使用同样的“追加后不变”结论。
 
@@ -85,7 +83,7 @@ $$
 
 ## 五、为什么只存 K、V，而不存 Q？
 
-![视频 07:00：为什么叫 KV Cache](assets/kv-basics/video-420s.jpg)
+![为什么叫 KV Cache](assets/kv-basics/video-420s.jpg)
 
 在某层对新位置 $t$ 计算：
 
@@ -101,7 +99,7 @@ $$
 
 其中 $x_t$ 是当前层注意力投影所用的输入，可能已经过归一化；不同模型的位置编码也要纳入相应 Q / K 处理。
 
-![视频 07:35：当前位置计算自己的 Q、K、V](assets/kv-basics/video-455s.jpg)
+![当前位置计算自己的 Q、K、V](assets/kv-basics/video-455s.jpg)
 
 | 数据 | 新位置需要历史值吗？ | 标准 Decode 中的处理 |
 | --- | --- | --- |
@@ -111,11 +109,11 @@ $$
 | 当前 $q_t$ | 需要 | 当前计算后即可释放或复用工作区 |
 | 当前 $k_t,v_t$ | 需要 | 参与当前位置计算并写入缓存 |
 
-![视频 08:10：新 Query 访问可见的 KV](assets/kv-basics/video-490s.jpg)
+![新 Query 访问可见的 KV](assets/kv-basics/video-490s.jpg)
 
 历史 Q 不是不能存，而是标准后续步骤不需要重新使用它。缓存 Q 只会额外占空间，通常不带来对应收益。分块处理可同时计算多个新 Q，但仍不要求持久保存所有旧 Q。
 
-![视频 08:45：每层分别保留 KV](assets/kv-basics/video-525s.jpg)
+![每层分别保留 KV](assets/kv-basics/video-525s.jpg)
 
 **延伸解读。** 设历史位置 A 的查询当时最关注自己。位置 B 到来时，可能需要重点读取 A，也可能需要读取 B 自己。这次打分由 B 的查询重新决定。保存 A 的旧注意力权重无法回答 B 的问题。保留 A 的 K/V 则让后续位置可以按各自的查询重新选择。
 
@@ -148,9 +146,9 @@ $$
 
 ## 七、Prefill：批量处理提示词并建立逐层缓存
 
-![视频 09:20：完整网络与两个阶段](assets/kv-basics/video-560s.jpg)
+![完整网络与两个阶段](assets/kv-basics/video-560s.jpg)
 
-![视频 09:55：逐层写入提示词的 KV](assets/kv-basics/video-595s.jpg)
+![逐层写入提示词的 KV](assets/kv-basics/video-595s.jpg)
 
 长度为 $P$ 的提示词可一次或分块输入。对标准批量 Prefill，每层同时处理多个位置，使用因果掩码；在完成本层计算时，保存对应的 K、V，随后进入下一层。
 
@@ -158,7 +156,7 @@ $$
 
 ## 八、Decode：只处理新位置，但仍要逐层读取历史
 
-![视频 10:30：新位置跨层读取缓存](assets/kv-basics/video-630s.jpg)
+![新位置跨层读取缓存](assets/kv-basics/video-630s.jpg)
 
 单 Token 增量步骤可以概括为：
 
@@ -188,7 +186,7 @@ Padding、滑动窗口和其他注意力规则还要叠加各自限制。实际�
 
 ## 九、“省掉 99%”具体算的是什么？
 
-![视频 11:05：视频中的位置处理计数](assets/kv-basics/video-665s.jpg)
+![视频中的位置处理计数](assets/kv-basics/video-665s.jpg)
 
 按视频的教学计数，输入长度 $P=1000$，统计 1000 次前向处理，未缓存时处理长度为 1000、1001、……、1999：
 
@@ -219,7 +217,7 @@ $$
 
 ## 十、时间省下来，显存为何涨上去？
 
-![视频 11:40：每 Token 缓存公式](assets/kv-basics/video-700s.jpg)
+![每 Token 缓存公式](assets/kv-basics/video-700s.jpg)
 
 对等长请求、等结构层，K/V 头维度相同：
 
@@ -231,19 +229,19 @@ $B$ 为独立序列数，$T$ 为每条实际保留的长度，$L$ 为层数，$H
 
 取视频演示使用的基线 $L=80,H_{KV}=64,d_h=128,s=2$：每 Token 是 $2{,}621{,}440$ 字节，即 2.5 MiB。每条 4096 Token，单条为 10 GiB；50 条为 500 GiB，约 536.87 GB，尚未计入权重及运行开销。
 
-![视频 12:15：并发让缓存累积](assets/kv-basics/video-735s.jpg)
+![并发让缓存累积](assets/kv-basics/video-735s.jpg)
 
 视频用 GB / MB 等作近似展示；本文区分十进制 GB 与二进制 GiB。各请求长度不同应按长度之和计算，前缀共享、滑动窗口和块分配则可能改变占用。
 
-![视频 12:50：通过 GQA 减少 KV 份数](assets/kv-basics/video-770s.jpg)
+![通过 GQA 减少 KV 份数](assets/kv-basics/video-770s.jpg)
 
 接下来的 MQA / GQA / MLA 就是在缓存规模上继续优化，详见 [进阶专题](../KVCache进阶与MLA/05-KVCache_MQA_GQA_MLA_从显存公式到低秩吸收.md)。
 
 ## 十一、为什么有缓存，Decode 仍可能受带宽限制？
 
-![视频 13:25：模型权重与 KV 的数据移动](assets/kv-basics/video-805s.jpg)
+![模型权重与 KV 的数据移动](assets/kv-basics/video-805s.jpg)
 
-![视频 14:00：访存带宽受限](assets/kv-basics/video-840s.jpg)
+![访存带宽受限](assets/kv-basics/video-840s.jpg)
 
 Decode 每步新位置很少，但需要访问模型权重和不断增长的历史 KV。小批量时矩阵计算的权重复用有限；长上下文还增加历史 KV 读取，因此可能受显存带宽而非纯算术吞吐限制。
 
@@ -253,7 +251,7 @@ KV Cache 解决历史位置重算；GQA / MLA 改变缓存表示；PagedAttentio
 
 ## 十二、哪些情况下不能直接复用旧缓存？
 
-![视频 14:35：本期回顾](assets/kv-basics/video-875s.jpg)
+![本期回顾](assets/kv-basics/video-875s.jpg)
 
 缓存的有效性依赖产生它的输入和计算条件。修改前缀 Token、位置处理、模型权重或适配器后，相关缓存可能失效。相同文本若使用不同的聊天模板、特殊 Token 或位置索引，也不能仅凭显示文字相同就认定缓存等价。
 
@@ -281,47 +279,45 @@ python3 kv_cache_equivalence.py
 
 | 来源 | 作者与内容 |
 | --- | --- |
-| [Attention Is All You Need](https://arxiv.org/abs/1706.03762)，2017 | Ashish Vaswani、Noam Shazeer、Niki Parmar、Jakob Uszkoreit、Llion Jones、Aidan N. Gomez、Łukasz Kaiser、Illia Polosukhin；注意力与因果解码的基础。本文不将其表述为 KV Cache 的唯一发明来源 |
-| [Hugging Face：How caching works](https://huggingface.co/docs/transformers/main/en/cache_explanation) | 官方工程说明，用于对照缓存拼接、注意力掩码与增量处理；本文未依赖某个版本的具体 API |
-| [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)，2023 | Woosuk Kwon 等共同作者，完整署名见论文；将分页思想用于 KV 内存管理，是基础缓存思想之上的系统优化 |
+| [Attention Is All You Need](../../来源.md#doc-26-02)，2017 | Ashish Vaswani、Noam Shazeer、Niki Parmar、Jakob Uszkoreit、Llion Jones、Aidan N. Gomez、Łukasz Kaiser、Illia Polosukhin；注意力与因果解码的基础。本文不将其表述为 KV Cache 的唯一发明来源 |
+| [Hugging Face：How caching works](../../来源.md#doc-26-03) | 官方工程说明，用于对照缓存拼接、注意力掩码与增量处理；本文未依赖某个版本的具体 API |
+| [Efficient Memory Management for Large Language Model Serving with PagedAttention](../../来源.md#doc-26-04)，2023 | Woosuk Kwon 等共同作者，完整署名见论文；将分页思想用于 KV 内存管理，是基础缓存思想之上的系统优化 |
 
 ## 十五、截图索引与阅读顺序
 
-![视频 15:10：架构层面的进一步压缩](assets/kv-basics/video-910s.jpg)
+![架构层面的进一步压缩](assets/kv-basics/video-910s.jpg)
 
-![视频 15:45：下一期进入 MQA 与 GQA](assets/kv-basics/video-945s.jpg)
+![下一期进入 MQA 与 GQA](assets/kv-basics/video-945s.jpg)
 
-![视频 16:05：结尾](assets/kv-basics/video-965s.jpg)
+![结尾](assets/kv-basics/video-965s.jpg)
 
-29 张图片均来自指定视频，时间点见图注与文件名。图片版权归原作者或相应权利人所有；数学手算、复杂度口径和代码验证是本文的补充解释。
+| 内容 |
+| --- |
+| 生成过程、预测位置与重复计算 |
+| 上下文与因果不变性 |
+| Q / K / V 与逐层缓存 |
+| Prefill、Decode 与计数 |
+| 缓存显存、并发、共享与带宽 |
+| 回顾与下一专题 |
 
-| 时间点 | 内容 |
-| --- | --- |
-| 00:00—02:55，每 35 秒一帧 | 生成过程、预测位置与重复计算 |
-| 03:30—06:25，每 35 秒一帧 | 上下文与因果不变性 |
-| 07:00—08:45，每 35 秒一帧 | Q / K / V 与逐层缓存 |
-| 09:20—11:05，每 35 秒一帧 | Prefill、Decode 与计数 |
-| 11:40—14:00，每 35 秒一帧 | 缓存显存、并发、共享与带宽 |
-| 14:35、15:10、15:45、16:05 | 回顾与下一专题 |
-
-建议阅读路线：本篇 → [MQA / GQA / MLA](../KVCache进阶与MLA/05-KVCache_MQA_GQA_MLA_从显存公式到低秩吸收.md) → [LLM Serving Basics I](https://github.com/AIHelper01/llm-theory-lab/blob/63a5a3df00371b32c31996f8862e48de5e4e7323/%E7%AE%97%E6%B3%95/11-%E5%93%88%E4%BD%9B%E8%AF%BE%E7%A8%8B%E8%A7%A3%E8%AF%BB/llm_serving_basics_1/%E9%80%90%E9%A1%B5%E8%A7%A3%E8%AF%BB.md)。
+建议阅读路线：本篇 → [MQA / GQA / MLA](../KVCache进阶与MLA/05-KVCache_MQA_GQA_MLA_从显存公式到低秩吸收.md) → [LLM Serving Basics I](../../来源.md#doc-26-05)。
 
 ## 补充画面索引
 
-### 01:30 · 视频列出缓存要回答的几个问题
+### 视频列出缓存要回答的几个问题
 
-![01:30，视频列出缓存要回答的几个问题](assets/原视频补图/kv-0090s.jpg)
+![视频列出缓存要回答的几个问题](assets/原视频补图/kv-0090s.jpg)
 
 历史可复用、为什么存 K/V、以及显存代价是一条因果链。新位置的 Q 每步重新生成，历史 K/V 为多个后续查询提供读取对象，因此缓存随历史长度增加。
 
-### 05:00 · 只处理新词时逐层读取已算过的历史
+### 只处理新词时逐层读取已算过的历史
 
-![05:00，只处理新词时逐层读取已算过的历史](assets/原视频补图/kv-0300s.jpg)
+![只处理新词时逐层读取已算过的历史](assets/原视频补图/kv-0300s.jpg)
 
 图中的多条横线对应不同层。第一层的新位置用第一层的历史 K/V，第二层用第二层的历史 K/V。把缓存当成一张跨层通用的表，会丢掉各层投影的区别。
 
-### 09:40 · Prefill 一开始还没有历史 KV
+### Prefill 一开始还没有历史 KV
 
-![09:40，Prefill 一开始还没有历史 KV](assets/原视频补图/kv-0580s.jpg)
+![Prefill 一开始还没有历史 KV](assets/原视频补图/kv-0580s.jpg)
 
 从空缓存出发，提示词一次进入模型。每层为提示词的各位置写入 K/V，并按因果掩码完成计算。得到末位置分数后才能采样，随后的 Decode 才开始只处理新增位置。

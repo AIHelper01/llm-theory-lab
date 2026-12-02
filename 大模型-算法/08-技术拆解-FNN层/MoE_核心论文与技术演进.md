@@ -15,12 +15,12 @@
 
 | 首次公开 | 论文 | 团队 | 核心贡献 | 原文 |
 |---|---|---|---|---|
-| 2017-01 | **Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer** | Google | 稀疏门控、Top-k 专家路由 | [arXiv](https://arxiv.org/abs/1701.06538) |
-| 2021-01 | **Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity** | Google | Top-1 Routing、低成本路由、稳定训练 | [JMLR](https://jmlr.org/papers/v23/21-0998.html) · [arXiv](https://arxiv.org/abs/2101.03961) |
-| 2022-02 | **Mixture-of-Experts with Expert Choice Routing** | Google | 专家选择 Token、固定专家容量 | [arXiv](https://arxiv.org/abs/2202.09368) |
-| 2024-01 | **DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models** | DeepSeek-AI | Fine-grained Experts、Shared Experts | [ACL 2024](https://aclanthology.org/2024.acl-long.70/) · [arXiv](https://arxiv.org/abs/2401.06066) |
-| 2024-09 | **OLMoE: Open Mixture-of-Experts Language Models** | Ai2 等 | 开放训练研究、专家粒度与路由分析 | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/file/9b224ace8963c9385ad5e2b5c9039b97-Paper-Conference.pdf) · [arXiv](https://arxiv.org/abs/2409.02060) |
-| 2025-07 | **Mixture of Experts in Large Language Models** | Danyang Zhang 等 | MoE 系统综述 | [arXiv](https://arxiv.org/abs/2507.11181) |
+| 2017-01 | **Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer** | Google | 稀疏门控、Top-k 专家路由 | [arXiv](../../来源.md#doc-52-01) |
+| 2021-01 | **Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity** | Google | Top-1 Routing、低成本路由、稳定训练 | [JMLR](../../来源.md#doc-52-02) · [arXiv](../../来源.md#doc-52-03) |
+| 2022-02 | **Mixture-of-Experts with Expert Choice Routing** | Google | 专家选择 Token、固定专家容量 | [arXiv](../../来源.md#doc-52-04) |
+| 2024-01 | **DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models** | DeepSeek-AI | Fine-grained Experts、Shared Experts | [ACL 2024](../../来源.md#doc-52-05) · [arXiv](../../来源.md#doc-52-06) |
+| 2024-09 | **OLMoE: Open Mixture-of-Experts Language Models** | Ai2 等 | 开放训练研究、专家粒度与路由分析 | [ICLR 2025](../../来源.md#doc-52-07) · [arXiv](../../来源.md#doc-52-08) |
+| 2025-07 | **Mixture of Experts in Large Language Models** | Danyang Zhang 等 | MoE 系统综述 | [arXiv](../../来源.md#doc-52-09) |
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0">
   <div style="flex:1;min-width:180px;padding:12px;background:#f3f4f6;border-radius:8px"><strong>2017–2021</strong><br><span style="color:#4b5563">稀疏激活与稳定训练</span></div>
@@ -34,7 +34,7 @@
 
 **论文：** *Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer*  
 **作者：** Noam Shazeer 等  
-**链接：** https://arxiv.org/abs/1701.06538
+**链接：** [查看资料](../../来源.md#doc-52-01)
 
 传统 Dense FFN 对每个 Token 都使用同一套参数。稀疏门控 MoE 将 FFN 扩展为多个 Expert，由 Router 为输入计算分数，只激活少量专家。
 
@@ -53,7 +53,7 @@ $$
 
 **论文：** *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity*  
 **作者：** William Fedus、Barret Zoph、Noam Shazeer  
-**链接：** https://jmlr.org/papers/v23/21-0998.html
+**链接：** [查看资料](../../来源.md#doc-52-02)
 
 **关键改进：** 使用 **Top-1 Routing**，即每个 Token 只分配给一个专家。相比常见的 Top-2 稀疏路由，这可以降低专家计算和通信复杂度，但需要处理专家负载不均、容量限制及数值不稳定性。
 
@@ -73,7 +73,7 @@ $$
 ### 3. Expert Choice Routing（2022）
 
 **论文：** *Mixture-of-Experts with Expert Choice Routing*  
-**链接：** https://arxiv.org/abs/2202.09368
+**链接：** [查看资料](../../来源.md#doc-52-04)
 
 它改变了路由方向：
 
@@ -90,8 +90,8 @@ Expert Choice 能直接控制各专家接收的 Token 数量，但一个 Token �
 
 **论文：** *DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models*  
 **作者：** Damai Dai 等  
-**链接：** https://aclanthology.org/2024.acl-long.70/  
-**官方代码：** https://github.com/deepseek-ai/DeepSeek-MoE
+**链接：** [查看资料](../../来源.md#doc-52-05)
+**官方代码：** [查看资料](../../来源.md#doc-52-10)
 
 DeepSeekMoE 在常规 MoE 基础上提出两项核心策略：
 
@@ -107,8 +107,8 @@ DeepSeekMoE 在常规 MoE 基础上提出两项核心策略：
 ### 5. OLMoE（2024；ICLR 2025）
 
 **论文：** *OLMoE: Open Mixture-of-Experts Language Models*  
-**链接：** https://arxiv.org/abs/2409.02060  
-**正式版本：** https://proceedings.iclr.cc/paper_files/paper/2025/file/9b224ace8963c9385ad5e2b5c9039b97-Paper-Conference.pdf
+**链接：** [查看资料](../../来源.md#doc-52-08)
+**正式版本：** [查看资料](../../来源.md#doc-52-07)
 
 **对应两张截图：**
 
@@ -131,7 +131,7 @@ $$
 
 **论文：** *Mixture of Experts in Large Language Models*  
 **作者：** Danyang Zhang、Junhao Song、Ziqian Bi 等  
-**链接：** https://arxiv.org/abs/2507.11181
+**链接：** [查看资料](../../来源.md#doc-52-09)
 
 **对应两张截图：**
 

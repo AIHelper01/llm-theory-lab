@@ -13,11 +13,11 @@
 
 | 技术 | 首次公开 | 原始论文 | 作者 / 团队 | 原文链接 |
 |---|---|---|---|---|
-| **Sinusoidal** | 2017-06 | *Attention Is All You Need* | Ashish Vaswani 等 / Google | [arXiv](https://arxiv.org/abs/1706.03762) · [NeurIPS PDF](https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf) |
-| **Relative Position Representations** | 2018-03 | *Self-Attention with Relative Position Representations* | Peter Shaw、Jakob Uszkoreit、Ashish Vaswani | [arXiv](https://arxiv.org/abs/1803.02155) |
-| **T5 Relative Position Bias** | 2019-10 | *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer* | Colin Raffel 等 / Google | [arXiv](https://arxiv.org/abs/1910.10683) · [JMLR PDF](https://www.jmlr.org/papers/volume21/20-074/20-074.pdf) |
-| **RoPE** | 2021-04 | *RoFormer: Enhanced Transformer with Rotary Position Embedding* | Jianlin Su（苏剑林）等 | [arXiv](https://arxiv.org/abs/2104.09864) · [PDF](https://arxiv.org/pdf/2104.09864) |
-| **ALiBi** | 2021-08 | *Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation* | Ofir Press、Noah A. Smith、Mike Lewis | [arXiv](https://arxiv.org/abs/2108.12409) · [ICLR PDF](https://openreview.net/pdf?id=R8sQPpGCv0) |
+| **Sinusoidal** | 2017-06 | *Attention Is All You Need* | Ashish Vaswani 等 / Google | [arXiv](../../来源.md#doc-38-01) · [NeurIPS PDF](../../来源.md#doc-38-02) |
+| **Relative Position Representations** | 2018-03 | *Self-Attention with Relative Position Representations* | Peter Shaw、Jakob Uszkoreit、Ashish Vaswani | [arXiv](../../来源.md#doc-38-03) |
+| **T5 Relative Position Bias** | 2019-10 | *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer* | Colin Raffel 等 / Google | [arXiv](../../来源.md#doc-38-04) · [JMLR PDF](../../来源.md#doc-38-05) |
+| **RoPE** | 2021-04 | *RoFormer: Enhanced Transformer with Rotary Position Embedding* | Jianlin Su（苏剑林）等 | [arXiv](../../来源.md#doc-38-06) · [PDF](../../来源.md#doc-38-07) |
+| **ALiBi** | 2021-08 | *Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation* | Ofir Press、Noah A. Smith、Mike Lewis | [arXiv](../../来源.md#doc-38-08) · [ICLR PDF](../../来源.md#doc-38-09) |
 
 > **辨析：** 截图列出四种代表方案，但 T5 并不是相对位置表示的最早来源。因此本笔记补入 Shaw et al.（2018）作为重要历史节点。
 
@@ -49,7 +49,7 @@ $$
 
 **论文：** *Self-Attention with Relative Position Representations*  
 **发表：** NAACL 2018  
-**链接：** https://arxiv.org/abs/1803.02155
+**链接：** [查看资料](../../来源.md#doc-38-03)
 
 这一研究将 Token 之间的相对距离信息引入 Self-Attention，强调模型不只需要知道“第几个 Token”，也需要知道“两个 Token 相隔多远”。它与后来的 T5 Position Bias 设计相关，但具体公式和实现并不相同。
 
@@ -57,7 +57,7 @@ $$
 
 **论文：** *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*  
 **正式发表：** JMLR 2020  
-**链接：** https://arxiv.org/abs/1910.10683
+**链接：** [查看资料](../../来源.md#doc-38-04)
 
 T5 将相对位置距离映射为有限数量的 Bucket，并为相应 Attention Head 学习位置偏置。简化记法：
 
@@ -73,7 +73,7 @@ $$
 
 **论文：** *RoFormer: Enhanced Transformer with Rotary Position Embedding*  
 **作者：** Jianlin Su 等  
-**链接：** https://arxiv.org/abs/2104.09864
+**链接：** [查看资料](../../来源.md#doc-38-06)
 
 RoPE 对 Query 和 Key 的成对维度进行旋转，旋转角与位置有关。二维简化形式：
 
@@ -104,7 +104,7 @@ $$
 
 **论文：** *Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation*  
 **正式发表：** ICLR 2022  
-**链接：** https://arxiv.org/abs/2108.12409
+**链接：** [查看资料](../../来源.md#doc-38-08)
 
 ALiBi 直接在 Attention Logits 中加入随距离线性变化的 Bias。以因果 Attention、$j\le i$ 为例：
 

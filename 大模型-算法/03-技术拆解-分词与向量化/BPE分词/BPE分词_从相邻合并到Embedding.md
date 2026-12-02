@@ -1,9 +1,7 @@
 # BPE 分词：从相邻合并到 Embedding
 
 > **整理日期：** 2026-11-09  
-> **视频来源：** 阿栗学长，《一个视频讲清楚大模型核心算法 BPE 分词》，2026-10-14 发布，约 6 分钟。  
-> **原视频：** [抖音视频](https://www.douyin.com/video/7696328999605194011)  
-> **内容范围：** 沿视频顺序讲解分词粒度、相邻合并、词表、字节与 Embedding；另补充完整手算、可运行代码、训练与编码的区别及原始资料。补充内容不作为视频逐字转录。
+> **内容范围：** 依次讲解分词粒度、相邻合并、词表、字节与 Embedding；另补充完整手算、可运行代码、训练与编码的区别及原始资料。
 
 大模型处理文本时，通常先将文本切成 Token，再映射到整数 ID，最后从 Embedding 表中取出向量。BPE（Byte Pair Encoding）解决的是如何构造和使用一套可复用的文本片段；向量的意义则通过模型训练形成。
 
@@ -15,11 +13,11 @@
 
 ## 一、一个汉字、一个词，还是一个 Token？
 
-![视频 00:15：我想喝一杯咖啡](assets/video-015s.jpg)
+![我想喝一杯咖啡](assets/video-015s.jpg)
 
 视频用“我想喝一杯咖啡”说明：7 个汉字不一定对应 7 个 Token。视频展示某个分词器将其切成“我想 / 喝 / 一杯 / 咖啡”。这个结果属于视频所用分词器，不是中文统一规则。
 
-![视频 00:30：Token 与编号](assets/video-030s.jpg)
+![Token 与编号](assets/video-030s.jpg)
 
 | 概念 | 含义 | 示例 |
 | --- | --- | --- |
@@ -35,19 +33,19 @@
 
 ### 2.1 切得细：覆盖好，但序列可能很长
 
-![视频 00:45：英文按字母切得很碎](assets/video-045s.jpg)
+![英文按字母切得很碎](assets/video-045s.jpg)
 
 英文 `coffee` 按字母切是六个单位。若词表支持完整的 `coffee` Token，则可能只需要一个。更短的 Token 序列通常能节约部分计算和上下文预算，但不能据此推断所有任务效果都更好。
 
 ### 2.2 切得粗：词表会膨胀，也难覆盖新词
 
-![视频 01:00：新词不断出现](assets/video-060s.jpg)
+![新词不断出现](assets/video-060s.jpg)
 
 若每个完整词都占一个词表条目，人名、术语、拼写变化和新词会不断增加词表需求。纯词级系统还可能把未登录词映射到统一的未知标记，丢掉词内部信息。
 
 ### 2.3 子词：在两者之间选择可组合的片段
 
-![视频 01:15：常见片段与少见片段](assets/video-075s.jpg)
+![常见片段与少见片段](assets/video-075s.jpg)
 
 子词方法希望高频组合有机会成为较大单位，少见组合仍可拆成较小单位。这里的“常见”取决于训练语料、当前合并阶段及边界约束，不代表按语义查词典。
 
@@ -55,7 +53,7 @@
 
 ## 三、BPE 的核心：统计相邻对，合并，再统计
 
-![视频 01:30：统计与粘合循环](assets/video-090s.jpg)
+![统计与粘合循环](assets/video-090s.jpg)
 
 教学版 BPE 训练可写为：
 
@@ -82,9 +80,9 @@ $$
 
 ### 3.1 视频的汉字演示：它学的是组合统计
 
-![视频 01:45：在诗词语料上演示 BPE](assets/video-105s.jpg)
+![在诗词语料上演示 BPE](assets/video-105s.jpg)
 
-![视频 02:00：不知、何处继续组合](assets/video-120s.jpg)
+![不知、何处继续组合](assets/video-120s.jpg)
 
 视频用“不知何处吹芦管”及诗词语料演示合并：较小片段可能先形成“不知”“何处”，之后再形成“不知何处”。这说明合并是分阶段发生的，不表示每个中文词都按固定词性或语义边界生成。
 
@@ -172,13 +170,13 @@ a b c d → ab c d → abc d
 
 ## 六、真实词表：为什么会有多字片段和奇怪片段？
 
-![视频 02:15：真实词表包含大量条目](assets/video-135s.jpg)
+![真实词表包含大量条目](assets/video-135s.jpg)
 
-![视频 02:30：常见组合可能成为整体](assets/video-150s.jpg)
+![常见组合可能成为整体](assets/video-150s.jpg)
 
 一个片段能进入 BPE 词表，关键是其构造路径上的相邻组合在训练中获得了合并机会。常用词、固定短语、网址片段、代码和重复模板都可能留下痕迹。
 
-![视频 02:45：较长片段也可能来自重复模板](assets/video-165s.jpg)
+![较长片段也可能来自重复模板](assets/video-165s.jpg)
 
 视频展示真实词表中的较长条目，用来说明词表不等于人工词典。不能把某个条目的出现当作模型“认为它有重要语义”的证据，也不能仅凭视频截图还原模型完整训练语料。
 
@@ -186,15 +184,15 @@ a b c d → ab c d → abc d
 
 工程中的 Tokenizer 可能先做文本规范化、按正则或空格进行预分词，再在各片段内部执行 BPE。若边界不允许跨越，即使跨边界组合很常见，也不能直接合并。
 
-因此，“把整段文本里最常见的任意相邻内容一直粘起来”只是简化描述。完整流程还包含规范化、预分词、模型编码、后处理与解码。可对照 [Hugging Face Tokenizers 组件文档](https://huggingface.co/docs/tokenizers/main/en/components) 查看各组件的职责。
+因此，“把整段文本里最常见的任意相邻内容一直粘起来”只是简化描述。完整流程还包含规范化、预分词、模型编码、后处理与解码。可对照 [Hugging Face Tokenizers 组件文档](../../../来源.md#doc-33-02) 查看各组件的职责。
 
 ## 七、字节级 BPE：汉字为什么可能被拆开？
 
-![视频 03:00：同一句话，不同分词器的结果不同](assets/video-180s.jpg)
+![同一句话，不同分词器的结果不同](assets/video-180s.jpg)
 
 视频展示另一套分词器对相同中文句子的切分，Token 数甚至可能超过汉字数。理解这一点，需要从字符走到字节。
 
-![视频 03:15：UTF-8 中“啡”的三个字节](assets/video-195s.jpg)
+![UTF-8 中“啡”的三个字节](assets/video-195s.jpg)
 
 在 UTF-8 中：
 
@@ -209,7 +207,7 @@ a b c d → ab c d → abc d
 
 ### 7.1 没有完整新词 Token，仍可组合编码
 
-![视频 03:30：未收录的新名字怎么办？](assets/video-210s.jpg)
+![未收录的新名字怎么办？](assets/video-210s.jpg)
 
 如果系统保留全部基础字节，并且预处理和实现支持相应输入，就能在没有整个新词 Token 时把它表示为多个字节片段，而不必全部映射到 `<unk>`。字符级 BPE 若初始字符表没有覆盖输入字符，则不自动具有这种能力。
 
@@ -219,9 +217,9 @@ a b c d → ab c d → abc d
 
 ## 八、Token ID：整数编号没有天然语义距离
 
-![视频 03:45：Token 映射为 ID](assets/video-225s.jpg)
+![Token 映射为 ID](assets/video-225s.jpg)
 
-![视频 04:00：编号只在对应词表中解释](assets/video-240s.jpg)
+![编号只在对应词表中解释](assets/video-240s.jpg)
 
 同一词表中，ID 100 与 ID 101 数字接近，不表示对应内容语义接近。词表排列与 ID 分配依赖实现；某些 BPE 表将普通 Token ID 与合并 rank 关联，但不能推广为所有分词器的规则，特殊 Token 也可能单独分配。
 
@@ -229,7 +227,7 @@ a b c d → ab c d → abc d
 
 ## 九、从 ID 到向量：Embedding 是另一张表
 
-![视频 04:15：按编号从 Embedding 表取一行](assets/video-255s.jpg)
+![按编号从 Embedding 表取一行](assets/video-255s.jpg)
 
 设词表大小为 $V$，隐藏维度为 $d$，Embedding 矩阵为：
 
@@ -247,25 +245,25 @@ $$
 
 ### 9.1 Tokenizer 学合并，模型训练学向量
 
-![视频 04:45：训练逐步调整向量](assets/video-285s.jpg)
+![训练逐步调整向量](assets/video-285s.jpg)
 
 普通 BPE 训练根据离散频次决定合并；Embedding 通常通过语言模型损失和反向传播更新。二者是不同阶段、不同优化机制。Embedding 的初始化方式还取决于从头训练、继承检查点或扩充词表等设置。
 
-![视频 05:00：苹果的语义关联示意](assets/video-300s.jpg)
+![苹果的语义关联示意](assets/video-300s.jpg)
 
 视频用箭头说明语义关联，适合建立直觉。但向量某个坐标并不天然对应“水果程度”或“科技程度”，实际语义通常分布在多维表示中。
 
 ### 9.2 同一个初始向量怎样适应不同上下文？
 
-![视频 05:15：文本如何进入模型](assets/video-315s.jpg)
+![文本如何进入模型](assets/video-315s.jpg)
 
-![视频 05:30：文本、Token、ID、向量](assets/video-330s.jpg)
+![文本、Token、ID、向量](assets/video-330s.jpg)
 
-![视频 05:45：同一个词在上下文中的含义](assets/video-345s.jpg)
+![同一个词在上下文中的含义](assets/video-345s.jpg)
 
 同一个 Token ID 从输入表取出的基础向量相同；进入 Transformer 后，各位置通过注意力及其他计算结合上下文，得到不同的隐藏状态。因此“我吃苹果”与“苹果发布手机”中，同一 Token 的初始查表结果可以相同，后续表示仍能不同。
 
-![视频 05:55：结尾的语境问题](assets/video-355s.jpg)
+![结尾的语境问题](assets/video-355s.jpg)
 
 ## 十、词表大小、序列长度与计算成本
 
@@ -296,44 +294,42 @@ python3 bpe_toy.py
 
 | 时间 | 资料与作者 | 与本篇的关系 |
 | --- | --- | --- |
-| 1994 | Philip Gage，*A New Algorithm for Data Compression*，[原文存档](https://jacobfilipp.com/DrDobbs/articles/CUJ/1994/9402/gage/gage.htm) | BPE 的数据压缩来源；现代子词版本沿用了反复合并相邻对的思想 |
-| 2016 | Rico Sennrich、Barry Haddow、Alexandra Birch，*Neural Machine Translation of Rare Words with Subword Units*，[ACL 原文](https://aclanthology.org/P16-1162/) | 将 BPE 思路用于神经机器翻译的开放词汇与子词表示 |
-| 2018 | Taku Kudo、John Richardson，*SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing*，[论文](https://aclanthology.org/D18-2012/) | 直接从原始文本训练子词模型的工具；支持 BPE 等方法，不能把 SentencePiece 与 BPE 当作同义词 |
+| 1994 | Philip Gage，*A New Algorithm for Data Compression*，[原文存档](../../../来源.md#doc-33-03) | BPE 的数据压缩来源；现代子词版本沿用了反复合并相邻对的思想 |
+| 2016 | Rico Sennrich、Barry Haddow、Alexandra Birch，*Neural Machine Translation of Rare Words with Subword Units*，[ACL 原文](../../../来源.md#doc-33-04) | 将 BPE 思路用于神经机器翻译的开放词汇与子词表示 |
+| 2018 | Taku Kudo、John Richardson，*SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing*，[论文](../../../来源.md#doc-33-05) | 直接从原始文本训练子词模型的工具；支持 BPE 等方法，不能把 SentencePiece 与 BPE 当作同义词 |
 
-工程阅读还可参考 [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers)。视频中出现的具体模型切分、词表条目和 ID 作为视频演示记录；本文没有据截图声称复现完整分词器，也不把这些 ID 当作通用标准。
+工程阅读还可参考 [Hugging Face Tokenizers](../../../来源.md#doc-33-06)。视频中出现的具体模型切分、词表条目和 ID 作为视频演示记录；本文没有据截图声称复现完整分词器，也不把这些 ID 当作通用标准。
 
-## 十三、视频截图索引与来源说明
+## 十三、配图索引
 
-本文 23 张截图均提取自指定视频，文件名标注秒数，图片版权归原作者或相应权利人所有。截图用于学习解释，补充手算和代码由本文提供。
-
-| 时间点 | 主题 | 对应章节 |
-| --- | --- | --- |
-| 00:15、00:30 | 字符、Token、编号 | 一 |
-| 00:45、01:00、01:15 | 粒度与新词 | 二 |
-| 01:30、01:45、02:00 | 统计与合并、诗词演示 | 三 |
-| 02:15、02:30、02:45 | 词表条目及统计特征 | 六 |
-| 03:00、03:15、03:30 | 不同分词器、字节与新词 | 七 |
-| 03:45、04:00 | Token ID | 八 |
-| 04:15、04:45、05:00、05:15、05:30、05:45、05:55 | Embedding、训练与上下文 | 九 |
+| 主题 | 对应章节 |
+| --- | --- |
+| 字符、Token、编号 | 一 |
+| 粒度与新词 | 二 |
+| 统计与合并、诗词演示 | 三 |
+| 词表条目及统计特征 | 六 |
+| 不同分词器、字节与新词 | 七 |
+| Token ID | 八 |
+| Embedding、训练与上下文 | 九 |
 
 读完应能手算一次相邻对统计，解释为什么编码时不重新统计语料频次，区分字符、字节、Token、ID 和向量，并说明“可以编码”与“理解含义”之间还隔着模型训练及上下文计算。
 
 ## 补充画面索引
 
-### 00:55 · 把 coffee 按字符切成六块
+### 把 coffee 按字符切成六块
 
-![00:55，把 coffee 按字符切成六块](assets/原视频补图/bpe-0055s.jpg)
+![把 coffee 按字符切成六块](assets/原视频补图/bpe-0055s.jpg)
 
 字符级词表可以很小，但模型会收到六个位置。若词表已学习到可匹配的更长片段，就可能用更少的位置表达同样文本。实际切法取决于具体词表和合并规则。
 
-### 02:25 · 分词器输出「我想」「喝」「一杯」等片段
+### 分词器输出「我想」「喝」「一杯」等片段
 
-![02:25，分词器输出「我想」「喝」「一杯」等片段](assets/原视频补图/bpe-0145s.jpg)
+![分词器输出「我想」「喝」「一杯」等片段](assets/原视频补图/bpe-0145s.jpg)
 
 画面把几个汉字组合成不等长的块。每块再对应一个 ID，后续位置编码看的是这些块排出的序号。换一个分词器，块的边界也可能变化。
 
-### 04:35 · 苹果的 Token 对应高维向量
+### 苹果的 Token 对应高维向量
 
-![04:35，苹果的 Token 对应高维向量](assets/原视频补图/bpe-0275s.jpg)
+![苹果的 Token 对应高维向量](assets/原视频补图/bpe-0275s.jpg)
 
 画面中的箭头把多维向量压成示意。真实查表取出的是整行数值。1024 是图中的示意宽度，查出的向量还会随注意力和 FFN 逐层变化。

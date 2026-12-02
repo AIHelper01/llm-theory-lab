@@ -1,9 +1,5 @@
 # K-Means Clustering
 
-来源：[SeeingML 原文](https://seeingml.com/learn/k-means-clustering/)。原作者 Muhammad Aashir Irshad / SeeingML。
-
-英文原文保留正文措辞。MDX 的数学、代码与交互组件已改成 Markdown 公式、代码块、截图及链接。教材与截图按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 分发，代码采用 [MIT](../SEEINGML-LICENSE-CODE.txt)。
-
 [中文讲解](../06-K-means聚类.md)
 
 ![Official cover](../assets/k-means-clustering/cover.png)
@@ -39,7 +35,7 @@ Click **Next Step** below to watch 4 hubs dropped near the middle of the city gl
 
 ![KMeansStepperLab](../assets/k-means-clustering/lab-1.png)
 
-[Open the original interactive lab](https://seeingml.com/learn/k-means-clustering/#lloyd-stepper)
+[Open the original interactive lab](../../来源.md#doc-16-03)
 
 Notice something clean: every single Assign step and Move step is guaranteed to lower (or keep equal) total WCSS Inertia, so K-Means ALWAYS converges in just a handful of rounds!
 
@@ -55,7 +51,7 @@ Slide **K from 1 to 8** below to watch two diagnostics work together: the **Elbo
 
 ![ElbowMethodLab](../assets/k-means-clustering/lab-2.png)
 
-[Open the original interactive lab](https://seeingml.com/learn/k-means-clustering/#elbow-silhouette)
+[Open the original interactive lab](../../来源.md#doc-16-04)
 
 ---
 
@@ -67,7 +63,7 @@ If two randomly dropped hubs accidentally land inside the same top-left neighbor
 
 ![InitTrapLab](../assets/k-means-clustering/lab-3.png)
 
-[Open the original interactive lab](https://seeingml.com/learn/k-means-clustering/#kmeans-plusplus)
+[Open the original interactive lab](../../来源.md#doc-16-05)
 
 ---
 
@@ -79,14 +75,13 @@ Click through the three geometries below to see where K-Means shines and where y
 
 ![WhenKMeansBreaksLab](../assets/k-means-clustering/lab-4.png)
 
-[Open the original interactive lab](https://seeingml.com/learn/k-means-clustering/#when-kmeans-breaks)
+[Open the original interactive lab](../../来源.md#doc-16-06)
 
-Just like [KNN](https://seeingml.com/learn/k-nearest-neighbors/) and [SVMs](https://seeingml.com/learn/support-vector-machines/), never forget to put `StandardScaler()` ahead of `KMeans()` whenever columns use different measurement units!
+Just like [KNN](../../来源.md#doc-16-07) and [SVMs](../../来源.md#doc-16-08), never forget to put `StandardScaler()` ahead of `KMeans()` whenever columns use different measurement units!
 
 ### See the WCSS Objective, K-Means++ D² Seeding & Silhouette Coefficient
 
   **1. Within-Cluster Sum of Squares (WCSS / Inertia):** Given unlabeled observations $\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbb{R}^d$, K-Means partitions indices into $K$ disjoint clusters $C_1, \dots, C_K$ with centroids $\boldsymbol{\mu}_k$ minimizing total squared Euclidean distortion:
-
 
 $$
 \min_{\{C_k\}, \{\boldsymbol{\mu}_k\}} \sum_{k=1}^{K} \sum_{\mathbf{x}_i \in C_k} \|\mathbf{x}_i - \boldsymbol{\mu}_k\|_2^2
@@ -98,7 +93,6 @@ $$
 
   **3. Silhouette Coefficient (Rousseeuw, 1987):** For each observation $i$, let $a(i)$ be its mean distance to other points in its own cluster and $b(i)$ be its smallest mean distance to any other cluster:
 
-
 $$
 s(i) = \frac{b(i) - a(i)}{\max\!\big(a(i),\, b(i)\big)} \in [-1, +1]
 $$
@@ -106,7 +100,6 @@ $$
   Values near $+1$ indicate crisp, well-separated clusters; values near $0$ indicate overlapping borders; negative values signal misassigned points.
 
 ### See StandardScaler + K-Means++ & Silhouette Selection in Python
-
 
 ```python
 from sklearn.pipeline import make_pipeline
@@ -132,7 +125,7 @@ for k in range(2, 8):
 
 Across **Core ML Models**, you mastered all six classical workhorses of applied machine learning: **K-Nearest Neighbors**, **Decision Trees**, **Random Forests**, **Gradient Boosting (XGBoost / LightGBM / CatBoost)**, **Support Vector Machines**, and **K-Means Clustering**.
 
-Ready to step from classical algorithms into Deep Learning? Continue straight into [Path 04: Neural Networks & the Perceptron](https://seeingml.com/learn/neural-networks/) or browse the complete [Visual Library](https://seeingml.com/learn/).
+Ready to step from classical algorithms into Deep Learning? Continue straight into [Path 04: Neural Networks & the Perceptron](../../来源.md#doc-16-09) or browse the complete [Visual Library](../../来源.md#doc-16-10).
 
 ## Quick Intuition Check
 

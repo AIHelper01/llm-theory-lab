@@ -13,11 +13,11 @@
 
 | 研究 | 时间 | 主要贡献 | 原始资料 |
 |---|---|---|---|
-| *RoFormer: Enhanced Transformer with Rotary Position Embedding* | 2021.04（预印本） | 提出 RoPE，使用旋转矩阵将相对位置引入 Attention | [arXiv](https://arxiv.org/abs/2104.09864) · [论文 PDF](https://arxiv.org/pdf/2104.09864) · [实现](https://github.com/ZhuiyiTechnology/roformer) |
-| *DeepSeek-V3 Technical Report* | 2024.12 | MLA + Decoupled RoPE | [论文](https://arxiv.org/abs/2412.19437) · [官方代码](https://github.com/deepseek-ai/DeepSeek-V3) |
-| *DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence* | 2026 | Partial RoPE 与 Inverse RoPE，配合共享 KV 和压缩注意力 | [技术报告](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/DeepSeek_V4.pdf) · [vLLM 官方解析](https://vllm.ai/blog/2026-04-24-deepseek-v4) |
-| Qwen3.8-27B / Flash-Next 官方模型资料 | 2026 | MRoPE + Partial RoPE；可用 YaRN 扩展长上下文 | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) · [Flash-Next 技术资料](https://github.com/QwenLM/Qwen3.8-Flash-Next) |
-| *YaRN: Efficient Context Window Extension of Large Language Models* | 2023 | 面向 RoPE 的长上下文扩展方法 | [论文](https://arxiv.org/abs/2309.00071) |
+| *RoFormer: Enhanced Transformer with Rotary Position Embedding* | 2021.04（预印本） | 提出 RoPE，使用旋转矩阵将相对位置引入 Attention | [arXiv](../../来源.md#doc-35-01) · [论文 PDF](../../来源.md#doc-35-02) · [实现](../../来源.md#doc-35-03) |
+| *DeepSeek-V3 Technical Report* | 2024.12 | MLA + Decoupled RoPE | [论文](../../来源.md#doc-35-04) · [官方代码](../../来源.md#doc-35-05) |
+| *DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence* | 2026 | Partial RoPE 与 Inverse RoPE，配合共享 KV 和压缩注意力 | [技术报告](../../来源.md#doc-35-06) · [vLLM 官方解析](../../来源.md#doc-35-07) |
+| Qwen3.8-27B / Flash-Next 官方模型资料 | 2026 | MRoPE + Partial RoPE；可用 YaRN 扩展长上下文 | [Qwen3.8-27B](../../来源.md#doc-35-08) · [Flash-Next 技术资料](../../来源.md#doc-35-09) |
+| *YaRN: Efficient Context Window Extension of Large Language Models* | 2023 | 面向 RoPE 的长上下文扩展方法 | [论文](../../来源.md#doc-35-10) |
 
 **RoPE 原始论文作者：** Jianlin Su（苏剑林）、Yu Lu、Shengfeng Pan、Ahmed Murtadha、Bo Wen、Yunfeng Liu。预印本最早公开于 2021 年 4 月，后发表在 *Neurocomputing*。
 
@@ -271,9 +271,9 @@ $$R(-i)R(j)k_j=\boxed{R(j-i)k_j}$$
 
 | 技术 | 主要思想 | 资料 |
 |---|---|---|
-| Position Interpolation | 把较长位置映射到已训练的位置范围 | [论文](https://arxiv.org/abs/2306.15595) |
+| Position Interpolation | 把较长位置映射到已训练的位置范围 | [论文](../../来源.md#doc-35-11) |
 | NTK-aware Scaling | 调整 RoPE 频率分布 | 需结合具体实现核对 |
-| YaRN | 对 RoPE 进行频率与注意力缩放等长上下文优化 | [论文](https://arxiv.org/abs/2309.00071) |
+| YaRN | 对 RoPE 进行频率与注意力缩放等长上下文优化 | [论文](../../来源.md#doc-35-10) |
 
 **RoPE 不是 YaRN：** 前者是基础位置编码机制，后者是围绕 RoPE 的长度扩展方法。长上下文效果仍需在目标任务上验证。
 

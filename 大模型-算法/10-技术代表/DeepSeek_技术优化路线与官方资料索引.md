@@ -10,11 +10,11 @@
 
 | 要区分的对象 | 已核实信息 | 官方依据 |
 |---|---|---|
-| 最新模型更新 | DeepSeek-V4.1-Flash-1017 | [更新日志](https://api-docs.deepseek.com/updates/) |
-| 对应架构家族 | DeepSeek-V4.1-Flash，2026-09-10 发布 | [发布公告](https://www.deepseek.com/en/news/deepseek-v4-1-flash/) |
-| 对应整模型技术报告 | DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression，2026-09-17 | [论文](https://arxiv.org/abs/2609.19969) |
-| 最新权重入口 | deepseek-ai/DeepSeek-V4.1-Flash-1017 | [官方模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
-| 当前 API 模型名 | deepseek-flash | [更新日志](https://api-docs.deepseek.com/updates/) |
+| 最新模型更新 | DeepSeek-V4.1-Flash-1017 | [更新日志](../../来源.md#doc-55-01) |
+| 对应架构家族 | DeepSeek-V4.1-Flash，2026-09-10 发布 | [发布公告](../../来源.md#doc-55-02) |
+| 对应整模型技术报告 | DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression，2026-09-17 | [论文](../../来源.md#doc-55-03) |
+| 最新权重入口 | deepseek-ai/DeepSeek-V4.1-Flash-1017 | [官方模型卡](../../来源.md#doc-55-04) |
+| 当前 API 模型名 | deepseek-flash | [更新日志](../../来源.md#doc-55-01) |
 
 1017 官方模型卡将它称为 V4.1-Flash 的小版本更新，重点包括推理、编程、Agent、视觉能力与任务执行效率。**不能因为出现新日期后缀，就推断模型再次更换了架构。**
 
@@ -48,18 +48,18 @@ DeepSeek 的研究可以分为几条不同的轴：
 
 | 阶段 | 代表模型或研究 | 主要变化 | 优先资料 |
 |---|---|---|---|
-| 2023—2024 初 | DeepSeek LLM | 建立通用语言模型与扩展规律研究 | [基础报告](https://arxiv.org/abs/2401.02954) |
-| 2024-01 | DeepSeekMoE | 细粒度专家与共享专家 | [方法论文](https://arxiv.org/abs/2401.06066) |
-| 2024-02 | DeepSeekMath | 数学数据、GRPO | [报告](https://arxiv.org/abs/2402.03300) |
-| 2024-05 | DeepSeek-V2 | MLA＋DeepSeekMoE | [报告](https://arxiv.org/abs/2405.04434) |
-| 2024-12 | DeepSeek-V3 | 路由均衡、MTP、FP8 与系统协同 | [报告](https://arxiv.org/abs/2412.19437) |
-| 2025-01 | DeepSeek-R1 | 推理强化学习、冷启动与蒸馏 | [报告](https://arxiv.org/abs/2501.12948) |
-| 2025 下半年 | V3.1、V3.1-Terminus | 混合思考及 Agent 使用改进 | [官方更新日志](https://api-docs.deepseek.com/updates/) |
-| 2025-09 / 12 | V3.2-Exp / V3.2 | DSA；进一步扩展推理与工具使用训练 | [V3.2 报告](https://arxiv.org/abs/2512.02556) |
-| 2025-12—2026-01 | mHC、Engram | 残差拓扑与条件记忆研究 | [mHC](https://arxiv.org/abs/2512.24880)、[Engram](https://arxiv.org/abs/2601.07372) |
-| 2026-04 起 | DeepSeek-V4 系列 | CSA/HCA、mHC、Muon、百万上下文 | [V4 报告](https://arxiv.org/abs/2606.19348) |
-| 2026-09 | DeepSeek-V4.1-Flash | CED、CSA2、FP4 KV、Engram、DSpark、原生视觉 | [V4.1 报告](https://arxiv.org/abs/2609.19969) |
-| 2026-10-17 | V4.1-Flash-1017 | 同一家族的能力与任务效率更新 | [模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| 2023—2024 初 | DeepSeek LLM | 建立通用语言模型与扩展规律研究 | [基础报告](../../来源.md#doc-55-05) |
+| 2024-01 | DeepSeekMoE | 细粒度专家与共享专家 | [方法论文](../../来源.md#doc-55-06) |
+| 2024-02 | DeepSeekMath | 数学数据、GRPO | [报告](../../来源.md#doc-55-07) |
+| 2024-05 | DeepSeek-V2 | MLA＋DeepSeekMoE | [报告](../../来源.md#doc-55-08) |
+| 2024-12 | DeepSeek-V3 | 路由均衡、MTP、FP8 与系统协同 | [报告](../../来源.md#doc-55-09) |
+| 2025-01 | DeepSeek-R1 | 推理强化学习、冷启动与蒸馏 | [报告](../../来源.md#doc-55-10) |
+| 2025 下半年 | V3.1、V3.1-Terminus | 混合思考及 Agent 使用改进 | [官方更新日志](../../来源.md#doc-55-01) |
+| 2025-09 / 12 | V3.2-Exp / V3.2 | DSA；进一步扩展推理与工具使用训练 | [V3.2 报告](../../来源.md#doc-55-11) |
+| 2025-12—2026-01 | mHC、Engram | 残差拓扑与条件记忆研究 | [mHC](../../来源.md#doc-55-12)、[Engram](../../来源.md#doc-55-13) |
+| 2026-04 起 | DeepSeek-V4 系列 | CSA/HCA、mHC、Muon、百万上下文 | [V4 报告](../../来源.md#doc-55-14) |
+| 2026-09 | DeepSeek-V4.1-Flash | CED、CSA2、FP4 KV、Engram、DSpark、原生视觉 | [V4.1 报告](../../来源.md#doc-55-03) |
+| 2026-10-17 | V4.1-Flash-1017 | 同一家族的能力与任务效率更新 | [模型卡](../../来源.md#doc-55-04) |
 
 说明：模型发布、论文提交和论文修订可能不是同一天。表中日期表达发布或阶段，不将技术报告日期统一替代模型发布日期。V4 的发布依据 2026-04-24 官方公告；论文链接使用当前官方研究索引指向的 arXiv 条目。
 
@@ -89,7 +89,7 @@ $$
 
 **MLA 减小缓存，不意味着只关注部分历史。**在 V2/V3 阶段，缓存压缩与注意力稀疏需要分开理解。
 
-原始资料：[DeepSeek-V2 技术报告](https://arxiv.org/abs/2405.04434)，重点阅读 MLA 与 Decoupled RoPE 部分。
+原始资料：[DeepSeek-V2 技术报告](../../来源.md#doc-55-08)，重点阅读 MLA 与 Decoupled RoPE 部分。
 
 ## 五、第二条路线：改进 FFN 与路由——DeepSeekMoE
 
@@ -105,13 +105,13 @@ $$
 
 这里专家是数值计算网络，不是人工分配的“数学老师”“英语老师”。它们的分工通过训练形成，也不保证符合人类学科边界。
 
-资料：[DeepSeekMoE 方法论文](https://arxiv.org/abs/2401.06066)。
+资料：[DeepSeekMoE 方法论文](../../来源.md#doc-55-06)。
 
 ### 2. 专家不能全挤到少数几个节点
 
 路由失衡会让部分专家拥挤，其他专家闲置。Auxiliary-Loss-Free Balancing 在选择专家时加入可动态调整的偏置，以改变被选中的机会；专家输出的加权仍与原始路由分数有关。
 
-资料：[Auxiliary-Loss-Free Load Balancing](https://arxiv.org/abs/2408.15664)。
+资料：[Auxiliary-Loss-Free Load Balancing](../../来源.md#doc-55-15)。
 
 ### 3. V3 的实例与必要限制
 
@@ -119,7 +119,7 @@ V3 总参数约 671B、每 Token 激活约 37B；除最初三层外采用 MoE，
 
 V3 的均衡方案仍保留一个很小的序列级辅助损失，因此“完全没有任何辅助损失”并不准确。激活参数少也不等于权重只占相应大小的显存。
 
-资料：[V3 技术报告，第 2、4 节](https://arxiv.org/html/2412.19437v2)。
+资料：[V3 技术报告，第 2、4 节](../../来源.md#doc-55-16)。
 
 ## 六、第三条路线：从全历史访问到稀疏检索——DSA
 
@@ -141,13 +141,13 @@ $$
 
 还要计入索引器本身的开销，不能只按“选中位置数／上下文长度”估计整个模型加速比。
 
-资料：[V3.2 报告，第 2 节](https://arxiv.org/html/2512.02556v1)、[V3.2 官方发布公告](https://api-docs.deepseek.com/news/news251201/)。
+资料：[V3.2 报告，第 2 节](../../来源.md#doc-55-17)、[V3.2 官方发布公告](../../来源.md#doc-55-18)。
 
 ### 2. NSA 是相关研究，但不等于 DSA
 
 NSA 研究了结合压缩、选择与局部注意力的硬件友好稀疏设计。DSA 是 V3.2 公开采用的具体方案。不能因为二者都由 DeepSeek 研究，就把名称互换，或称 V3 已经使用 NSA。
 
-资料：[Native Sparse Attention](https://arxiv.org/abs/2502.11089)。
+资料：[Native Sparse Attention](../../来源.md#doc-55-19)。
 
 ## 七、第四条路线：压缩序列条目与改变残差拓扑——V4
 
@@ -165,7 +165,7 @@ V4 报告中，Flash 为约 284B 总参数、13B 激活参数；Pro 为约 1.6T 
 
 **V4 不是把 V3 的 MLA 原样保留，再简单叠加稀疏遮罩。**报告明确介绍了新的混合注意力组件。
 
-原始资料：[V4 技术报告](https://arxiv.org/abs/2606.19348)、[HTML 全文](https://arxiv.org/html/2606.19348v1)、[V4 官方发布公告](https://deepseek.com/en/news/v4-preview/)。
+原始资料：[V4 技术报告](../../来源.md#doc-55-14)、[HTML 全文](../../来源.md#doc-55-20)、[V4 官方发布公告](../../来源.md#doc-55-21)。
 
 ### mHC 为什么值得单独学？
 
@@ -177,7 +177,7 @@ $$
 
 mHC 将残差信息通路扩展为多个流，并对连接映射施加约束，以改善稳定性。它改变的是跨层信息传递拓扑，不是增加注意力头，也不是 MoE 的专家路由。
 
-原始资料：[mHC: Manifold-Constrained Hyper-Connections](https://arxiv.org/abs/2512.24880)。
+原始资料：[mHC: Manifold-Constrained Hyper-Connections](../../来源.md#doc-55-12)。
 
 ## 八、最新架构：V4.1-Flash 为何采用 CED？
 
@@ -189,7 +189,7 @@ Decoder 的全局 KV 从最终 Encoder 隐藏状态投影得到，而不是每�
 
 **它不是直接恢复 2017 年翻译模型的“双向源文本 Encoder＋目标文本 Decoder”。这里的 Encoder 是因果的，设计目标是降低输入密集型 Agent 的 Prefill 成本。**
 
-资料：[V4.1 官方发布公告](https://www.deepseek.com/en/news/deepseek-v4-1-flash/)、[官方模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)。
+资料：[V4.1 官方发布公告](../../来源.md#doc-55-02)、[官方模型卡](../../来源.md#doc-55-22)。
 
 ### 2. CSA2：跨层复用缓存与检索结果
 
@@ -215,7 +215,7 @@ CSA2 与 FP4 主 KV 缓存共同压缩全局缓存；分层索引减少后续层
 
 V4.1 在主干预训练时不再使用 V3 风格的 MTP 联合训练，而采用单独阶段训练的 DSpark。SWA Bounded Replay 以有限重放恢复缺失窗口状态，包含近似处理，不能描述为完全免费、无损的恢复。
 
-资料：[V4.1 技术报告，第 2—3 节](https://arxiv.org/html/2609.19969v1)、[PDF 入口](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf)。
+资料：[V4.1 技术报告，第 2—3 节](../../来源.md#doc-55-23)、[PDF 入口](../../来源.md#doc-55-24)。
 
 ## 九、条件记忆：Engram 与 MoE 是两种不同的稀疏
 
@@ -231,7 +231,7 @@ Engram 使用局部 N-gram 相关的确定性寻址与可学习查表，结合�
 
 研究论文与旗舰采用要分开：Engram 有独立论文；V4.1 官方资料明确列出采用，不能据此反推所有更早 DeepSeek 版本均有 Engram。
 
-资料：[Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models](https://arxiv.org/abs/2601.07372)。
+资料：[Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models](../../来源.md#doc-55-13)。
 
 ## 十、训练路线：DeepSeekMath → R1 → 工具使用与 Agent RL
 
@@ -245,7 +245,7 @@ $$
 
 同一题产生多个候选回答，以相对表现指导更新。这里仅展示直觉，不是完整目标函数；真实算法还有策略比率、裁剪等细节。
 
-资料：[DeepSeekMath](https://arxiv.org/abs/2402.03300)。
+资料：[DeepSeekMath](../../来源.md#doc-55-07)。
 
 ### 2. R1：推理能力主要来自后训练路线变化
 
@@ -255,7 +255,7 @@ R1 的意义不是重新发明一套 Attention。它说明在既有基础模型�
 
 蒸馏版需要按底座区分：R1-Distill-Qwen 与 R1-Distill-Llama 不会因为名字中有 R1，就自动拥有原版 DeepSeek MoE 主干。
 
-资料：[R1 技术报告](https://arxiv.org/abs/2501.12948)、[官方仓库](https://github.com/deepseek-ai/DeepSeek-R1)。
+资料：[R1 技术报告](../../来源.md#doc-55-10)、[官方仓库](../../来源.md#doc-55-25)。
 
 ### 3. 工具调用：把推理与执行放入同一条轨迹
 
@@ -263,13 +263,13 @@ V3.2 官方资料将 Thinking in Tool-Use 单独列为改进方向：模型需�
 
 应区分网络结构、后训练、对话模板和 Agent 运行框架；工具调用成功并不能单独证明 Attention 改了。
 
-资料：[V3.2 官方公告](https://api-docs.deepseek.com/news/news251201/)。
+资料：[V3.2 官方公告](../../来源.md#doc-55-18)。
 
 ### 4. 数学验证作为并行研究
 
 DeepSeekMath-V2 进一步探索自验证数学推理，可用于研究“生成解答”与“检查推导”的关系，不能把数学专用训练效果直接视作所有通用任务提升。
 
-资料：[DeepSeekMath-V2](https://arxiv.org/abs/2511.22570)。
+资料：[DeepSeekMath-V2](../../来源.md#doc-55-26)。
 
 ## 十一、生成路线：MTP 与 DSpark 要分别理解
 
@@ -280,23 +280,23 @@ DeepSeekMath-V2 进一步探索自验证数学推理，可用于研究“生成�
 
 “预测多个 Token”既可能指训练目标，也可能指生成加速机制。讨论时应明确是哪个阶段，并计入草稿计算、验证、接受率与负载。
 
-资料：[V3 官方仓库](https://github.com/deepseek-ai/DeepSeek-V3)、[V4.1 官方模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)。
+资料：[V3 官方仓库](../../来源.md#doc-55-27)、[V4.1 官方模型卡](../../来源.md#doc-55-22)。
 
 ## 十二、系统路线：算法改变之外，还必须解决访存和通信
 
 | 项目 | 类型 | 解决的主要问题 | 官方资料 |
 |---|---|---|---|
-| FP8 训练与系统配方 | 训练数值与实现 | 降低部分矩阵运算成本，兼顾数值稳定 | [V3 官方仓库](https://github.com/deepseek-ai/DeepSeek-V3) |
-| FlashMLA | Attention 内核 | MLA 相关运算的高效实现 | [仓库](https://github.com/deepseek-ai/FlashMLA) |
-| DeepEP | 专家并行通信 | 专家分发与合并的通信 | [仓库](https://github.com/deepseek-ai/DeepEP) |
-| DeepGEMM | 矩阵计算库 | 高效执行矩阵运算 | [仓库](https://github.com/deepseek-ai/DeepGEMM) |
-| DualPipe | 训练流水线并行 | 计算与通信重叠 | [仓库](https://github.com/deepseek-ai/DualPipe) |
-| 3FS | 分布式文件系统 | 训练、推理的数据存储和访问 | [仓库](https://github.com/deepseek-ai/3FS) |
-| DualPath | 推理系统研究 | Agent 多轮请求的 KV 缓存加载与带宽瓶颈 | [论文](https://arxiv.org/abs/2602.21548) |
+| FP8 训练与系统配方 | 训练数值与实现 | 降低部分矩阵运算成本，兼顾数值稳定 | [V3 官方仓库](../../来源.md#doc-55-27) |
+| FlashMLA | Attention 内核 | MLA 相关运算的高效实现 | [仓库](../../来源.md#doc-55-28) |
+| DeepEP | 专家并行通信 | 专家分发与合并的通信 | [仓库](../../来源.md#doc-55-29) |
+| DeepGEMM | 矩阵计算库 | 高效执行矩阵运算 | [仓库](../../来源.md#doc-55-30) |
+| DualPipe | 训练流水线并行 | 计算与通信重叠 | [仓库](../../来源.md#doc-55-31) |
+| 3FS | 分布式文件系统 | 训练、推理的数据存储和访问 | [仓库](../../来源.md#doc-55-32) |
+| DualPath | 推理系统研究 | Agent 多轮请求的 KV 缓存加载与带宽瓶颈 | [论文](../../来源.md#doc-55-33) |
 
 这些项目不是七种新的 Transformer 层。它们让模型在真实集群中更有效率；支持的硬件、精度和内核能力需要以具体版本为准。
 
-进一步阅读：[Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures](https://arxiv.org/abs/2505.09343)。
+进一步阅读：[Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures](../../来源.md#doc-55-34)。
 
 ### 与长上下文部署直接相关的判断框架
 
@@ -314,11 +314,11 @@ DeepSeekMath-V2 进一步探索自验证数学推理，可用于研究“生成�
 
 | 分支 | 研究方向 | 原始论文 |
 |---|---|---|
-| DeepSeek-VL2 | 动态图像分块＋MoE/MLA 语言主干，视觉理解 | [2412.10302](https://arxiv.org/abs/2412.10302) |
-| Janus-Pro | 统一多模态理解与图像生成的训练和规模扩展 | [2501.17811](https://arxiv.org/abs/2501.17811) |
-| DeepSeek-OCR | 视觉方式承载文档上下文与 OCR | [2510.18234](https://arxiv.org/abs/2510.18234) |
-| DeepSeek-OCR 2 | Visual Causal Flow | [2601.20552](https://arxiv.org/abs/2601.20552) |
-| V4.1-Flash | 通用模型中的原生图像、文本输入及文本生成 | [2609.19969](https://arxiv.org/abs/2609.19969) |
+| DeepSeek-VL2 | 动态图像分块＋MoE/MLA 语言主干，视觉理解 | [2412.10302](../../来源.md#doc-55-35) |
+| Janus-Pro | 统一多模态理解与图像生成的训练和规模扩展 | [2501.17811](../../来源.md#doc-55-36) |
+| DeepSeek-OCR | 视觉方式承载文档上下文与 OCR | [2510.18234](../../来源.md#doc-55-37) |
+| DeepSeek-OCR 2 | Visual Causal Flow | [2601.20552](../../来源.md#doc-55-38) |
+| V4.1-Flash | 通用模型中的原生图像、文本输入及文本生成 | [2609.19969](../../来源.md#doc-55-03) |
 
 不要因为某个分支可以生成图片，就推断全部 DeepSeek 通用模型都能生成图片；也不要把独立 OCR 项目等同于所有旗舰模型的视觉编码器。
 
@@ -338,34 +338,34 @@ DeepSeekMath-V2 进一步探索自验证数学推理，可用于研究“生成�
 
 ### A. 最新事实与版本入口
 
-- [DeepSeek 官方 Research & News](https://www.deepseek.com/en/news/)
-- [API 更新日志：最新版本与服务状态](https://api-docs.deepseek.com/updates/)
-- [V4.1-Flash 发布公告](https://www.deepseek.com/en/news/deepseek-v4-1-flash/)
-- [V4.1-Flash-1017 官方模型卡与权重](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
-- [V4.1-Flash 原始模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)
+- [DeepSeek 官方 Research & News](../../来源.md#doc-55-39)
+- [API 更新日志：最新版本与服务状态](../../来源.md#doc-55-01)
+- [V4.1-Flash 发布公告](../../来源.md#doc-55-02)
+- [V4.1-Flash-1017 官方模型卡与权重](../../来源.md#doc-55-04)
+- [V4.1-Flash 原始模型卡](../../来源.md#doc-55-22)
 
 ### B. 通用模型主线
 
 | 资料 | 用途 |
 |---|---|
-| [DeepSeek LLM](https://arxiv.org/abs/2401.02954) | 最初的通用语言模型路线 |
-| [DeepSeek-V2](https://arxiv.org/abs/2405.04434) | MLA＋MoE |
-| [DeepSeek-V3](https://arxiv.org/abs/2412.19437) | MoE 均衡、MTP、FP8、系统协同 |
-| [DeepSeek-R1](https://arxiv.org/abs/2501.12948) | 推理 RL 与蒸馏 |
-| [DeepSeek-V3.2](https://arxiv.org/abs/2512.02556) | DSA＋工具使用与 RL |
-| [DeepSeek-V4](https://arxiv.org/abs/2606.19348) | CSA/HCA、mHC、Muon |
-| [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) | CED、CSA2 与缓存压缩体系 |
+| [DeepSeek LLM](../../来源.md#doc-55-05) | 最初的通用语言模型路线 |
+| [DeepSeek-V2](../../来源.md#doc-55-08) | MLA＋MoE |
+| [DeepSeek-V3](../../来源.md#doc-55-09) | MoE 均衡、MTP、FP8、系统协同 |
+| [DeepSeek-R1](../../来源.md#doc-55-10) | 推理 RL 与蒸馏 |
+| [DeepSeek-V3.2](../../来源.md#doc-55-11) | DSA＋工具使用与 RL |
+| [DeepSeek-V4](../../来源.md#doc-55-14) | CSA/HCA、mHC、Muon |
+| [DeepSeek-V4.1-Flash](../../来源.md#doc-55-03) | CED、CSA2 与缓存压缩体系 |
 
 ### C. 可单独拆解的关键方法
 
-- [DeepSeekMoE](https://arxiv.org/abs/2401.06066)
-- [DeepSeekMath / GRPO](https://arxiv.org/abs/2402.03300)
-- [Auxiliary-Loss-Free Load Balancing](https://arxiv.org/abs/2408.15664)
-- [Native Sparse Attention](https://arxiv.org/abs/2502.11089)
-- [mHC](https://arxiv.org/abs/2512.24880)
-- [Engram](https://arxiv.org/abs/2601.07372)
-- [DualPath](https://arxiv.org/abs/2602.21548)
-- [DeepSeekMath-V2](https://arxiv.org/abs/2511.22570)
+- [DeepSeekMoE](../../来源.md#doc-55-06)
+- [DeepSeekMath / GRPO](../../来源.md#doc-55-07)
+- [Auxiliary-Loss-Free Load Balancing](../../来源.md#doc-55-15)
+- [Native Sparse Attention](../../来源.md#doc-55-19)
+- [mHC](../../来源.md#doc-55-12)
+- [Engram](../../来源.md#doc-55-13)
+- [DualPath](../../来源.md#doc-55-33)
+- [DeepSeekMath-V2](../../来源.md#doc-55-26)
 
 ### D. 资料口径与核查边界
 
