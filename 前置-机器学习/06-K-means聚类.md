@@ -4,7 +4,9 @@
 
 本文为中文翻译与静态 Markdown 改编，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 分发。代码示例保留原变量和参数，采用 [MIT 许可](SEEINGML-LICENSE-CODE.txt)。
 
-[返回专题目录](README.md)
+[返回专题目录](README.md) · [本地英文原文](原文/06-K-means聚类.md)
+
+![SeeingML 原版封面](assets/k-means-clustering/cover.png)
 
 ## 1. 按最近中心分组，再移动中心
 
