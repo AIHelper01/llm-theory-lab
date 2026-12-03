@@ -1,7 +1,5 @@
 # 目标检测 75 年论文史：从 OCR 到大模型
 
-- 关键画面数量：101
-
 ## 章节导航
 
 - [引言](#引言)
@@ -14,8 +12,6 @@
 ## 引言
 
 从日常街景中的“找出并框住物体”切入，概括目标检测 75 年间不断抽掉人工规则的演进主线。
-
-本节保留 6 张关键画面。
 
 ### 原理与讲解
 
@@ -47,35 +43,33 @@
 >
 > 不靠堆术语吓人，用具体的画面场景把75年的关键论文一篇一篇讲明白。
 
-### 关键画面 001
+### 图 001
 
-![目标检测 75 年论文史关键画面 001](assets/key_frames/keyframe-001.jpg)
+![目标检测 75 年论文史图 001](assets/key_frames/keyframe-001.jpg)
 
-### 关键画面 002
+### 图 002
 
-![目标检测 75 年论文史关键画面 002](assets/key_frames/keyframe-002.jpg)
+![目标检测 75 年论文史图 002](assets/key_frames/keyframe-002.jpg)
 
-### 关键画面 003
+### 图 003
 
-![目标检测 75 年论文史关键画面 003](assets/key_frames/keyframe-003.jpg)
+![目标检测 75 年论文史图 003](assets/key_frames/keyframe-003.jpg)
 
-### 关键画面 004
+### 图 004
 
-![目标检测 75 年论文史关键画面 004](assets/key_frames/keyframe-004.jpg)
+![目标检测 75 年论文史图 004](assets/key_frames/keyframe-004.jpg)
 
-### 关键画面 005
+### 图 005
 
-![目标检测 75 年论文史关键画面 005](assets/key_frames/keyframe-005.jpg)
+![目标检测 75 年论文史图 005](assets/key_frames/keyframe-005.jpg)
 
-### 关键画面 006
+### 图 006
 
-![目标检测 75 年论文史关键画面 006](assets/key_frames/keyframe-006.jpg)
+![目标检测 75 年论文史图 006](assets/key_frames/keyframe-006.jpg)
 
 ## 起源与古典时代
 
 从 OCR、模板匹配和积木世界出发，经过部件模型、早期神经网络、SIFT、Viola–Jones、HOG，走到 DPM 的手工特征高峰。
-
-本节保留 14 张关键画面。
 
 ### 原理与讲解
 
@@ -333,67 +327,65 @@
 >
 > 之后好几年整个领域原地踏步。
 
-### 关键画面 007
+### 图 007
 
-![目标检测 75 年论文史关键画面 007](assets/key_frames/keyframe-007.jpg)
+![目标检测 75 年论文史图 007](assets/key_frames/keyframe-007.jpg)
 
-### 关键画面 008
+### 图 008
 
-![目标检测 75 年论文史关键画面 008](assets/key_frames/keyframe-008.jpg)
+![目标检测 75 年论文史图 008](assets/key_frames/keyframe-008.jpg)
 
-### 关键画面 009
+### 图 009
 
-![目标检测 75 年论文史关键画面 009](assets/key_frames/keyframe-009.jpg)
+![目标检测 75 年论文史图 009](assets/key_frames/keyframe-009.jpg)
 
-### 关键画面 010
+### 图 010
 
-![目标检测 75 年论文史关键画面 010](assets/key_frames/keyframe-010.jpg)
+![目标检测 75 年论文史图 010](assets/key_frames/keyframe-010.jpg)
 
-### 关键画面 011
+### 图 011
 
-![目标检测 75 年论文史关键画面 011](assets/key_frames/keyframe-011.jpg)
+![目标检测 75 年论文史图 011](assets/key_frames/keyframe-011.jpg)
 
-### 关键画面 012
+### 图 012
 
-![目标检测 75 年论文史关键画面 012](assets/key_frames/keyframe-012.jpg)
+![目标检测 75 年论文史图 012](assets/key_frames/keyframe-012.jpg)
 
-### 关键画面 013
+### 图 013
 
-![目标检测 75 年论文史关键画面 013](assets/key_frames/keyframe-013.jpg)
+![目标检测 75 年论文史图 013](assets/key_frames/keyframe-013.jpg)
 
-### 关键画面 014
+### 图 014
 
-![目标检测 75 年论文史关键画面 014](assets/key_frames/keyframe-014.jpg)
+![目标检测 75 年论文史图 014](assets/key_frames/keyframe-014.jpg)
 
-### 关键画面 015
+### 图 015
 
-![目标检测 75 年论文史关键画面 015](assets/key_frames/keyframe-015.jpg)
+![目标检测 75 年论文史图 015](assets/key_frames/keyframe-015.jpg)
 
-### 关键画面 016
+### 图 016
 
-![目标检测 75 年论文史关键画面 016](assets/key_frames/keyframe-016.jpg)
+![目标检测 75 年论文史图 016](assets/key_frames/keyframe-016.jpg)
 
-### 关键画面 017
+### 图 017
 
-![目标检测 75 年论文史关键画面 017](assets/key_frames/keyframe-017.jpg)
+![目标检测 75 年论文史图 017](assets/key_frames/keyframe-017.jpg)
 
-### 关键画面 018
+### 图 018
 
-![目标检测 75 年论文史关键画面 018](assets/key_frames/keyframe-018.jpg)
+![目标检测 75 年论文史图 018](assets/key_frames/keyframe-018.jpg)
 
-### 关键画面 019
+### 图 019
 
-![目标检测 75 年论文史关键画面 019](assets/key_frames/keyframe-019.jpg)
+![目标检测 75 年论文史图 019](assets/key_frames/keyframe-019.jpg)
 
-### 关键画面 020
+### 图 020
 
-![目标检测 75 年论文史关键画面 020](assets/key_frames/keyframe-020.jpg)
+![目标检测 75 年论文史图 020](assets/key_frames/keyframe-020.jpg)
 
 ## 早期深度检测
 
 以 R-CNN、Fast R-CNN、Faster R-CNN 和 Mask R-CNN 为主线，说明深度特征、候选框与区域对齐如何逐步统一进神经网络。
-
-本节保留 12 张关键画面。
 
 ### 原理与讲解
 
@@ -591,59 +583,57 @@
 >
 > 把目标检测自然延伸到了实例分割。
 
-### 关键画面 021
+### 图 021
 
-![目标检测 75 年论文史关键画面 021](assets/key_frames/keyframe-021.jpg)
+![目标检测 75 年论文史图 021](assets/key_frames/keyframe-021.jpg)
 
-### 关键画面 022
+### 图 022
 
-![目标检测 75 年论文史关键画面 022](assets/key_frames/keyframe-022.jpg)
+![目标检测 75 年论文史图 022](assets/key_frames/keyframe-022.jpg)
 
-### 关键画面 023
+### 图 023
 
-![目标检测 75 年论文史关键画面 023](assets/key_frames/keyframe-023.jpg)
+![目标检测 75 年论文史图 023](assets/key_frames/keyframe-023.jpg)
 
-### 关键画面 024
+### 图 024
 
-![目标检测 75 年论文史关键画面 024](assets/key_frames/keyframe-024.jpg)
+![目标检测 75 年论文史图 024](assets/key_frames/keyframe-024.jpg)
 
-### 关键画面 025
+### 图 025
 
-![目标检测 75 年论文史关键画面 025](assets/key_frames/keyframe-025.jpg)
+![目标检测 75 年论文史图 025](assets/key_frames/keyframe-025.jpg)
 
-### 关键画面 026
+### 图 026
 
-![目标检测 75 年论文史关键画面 026](assets/key_frames/keyframe-026.jpg)
+![目标检测 75 年论文史图 026](assets/key_frames/keyframe-026.jpg)
 
-### 关键画面 027
+### 图 027
 
-![目标检测 75 年论文史关键画面 027](assets/key_frames/keyframe-027.jpg)
+![目标检测 75 年论文史图 027](assets/key_frames/keyframe-027.jpg)
 
-### 关键画面 028
+### 图 028
 
-![目标检测 75 年论文史关键画面 028](assets/key_frames/keyframe-028.jpg)
+![目标检测 75 年论文史图 028](assets/key_frames/keyframe-028.jpg)
 
-### 关键画面 029
+### 图 029
 
-![目标检测 75 年论文史关键画面 029](assets/key_frames/keyframe-029.jpg)
+![目标检测 75 年论文史图 029](assets/key_frames/keyframe-029.jpg)
 
-### 关键画面 030
+### 图 030
 
-![目标检测 75 年论文史关键画面 030](assets/key_frames/keyframe-030.jpg)
+![目标检测 75 年论文史图 030](assets/key_frames/keyframe-030.jpg)
 
-### 关键画面 031
+### 图 031
 
-![目标检测 75 年论文史关键画面 031](assets/key_frames/keyframe-031.jpg)
+![目标检测 75 年论文史图 031](assets/key_frames/keyframe-031.jpg)
 
-### 关键画面 032
+### 图 032
 
-![目标检测 75 年论文史关键画面 032](assets/key_frames/keyframe-032.jpg)
+![目标检测 75 年论文史图 032](assets/key_frames/keyframe-032.jpg)
 
 ## 中期范式革命
 
 从 YOLO、SSD、FPN、RetinaNet 和 Anchor-Free 方法，讲到 DETR 及其加速、去噪和实时化演进。
-
-本节保留 37 张关键画面。
 
 ### 原理与讲解
 
@@ -1193,159 +1183,157 @@
 >
 > 历史上第一次让Transformer在实时速度和精度上同时超过同代YOLO。
 
-### 关键画面 033
+### 图 033
 
-![目标检测 75 年论文史关键画面 033](assets/key_frames/keyframe-033.jpg)
+![目标检测 75 年论文史图 033](assets/key_frames/keyframe-033.jpg)
 
-### 关键画面 034
+### 图 034
 
-![目标检测 75 年论文史关键画面 034](assets/key_frames/keyframe-034.jpg)
+![目标检测 75 年论文史图 034](assets/key_frames/keyframe-034.jpg)
 
-### 关键画面 035
+### 图 035
 
-![目标检测 75 年论文史关键画面 035](assets/key_frames/keyframe-035.jpg)
+![目标检测 75 年论文史图 035](assets/key_frames/keyframe-035.jpg)
 
-### 关键画面 036
+### 图 036
 
-![目标检测 75 年论文史关键画面 036](assets/key_frames/keyframe-036.jpg)
+![目标检测 75 年论文史图 036](assets/key_frames/keyframe-036.jpg)
 
-### 关键画面 037
+### 图 037
 
-![目标检测 75 年论文史关键画面 037](assets/key_frames/keyframe-037.jpg)
+![目标检测 75 年论文史图 037](assets/key_frames/keyframe-037.jpg)
 
-### 关键画面 038
+### 图 038
 
-![目标检测 75 年论文史关键画面 038](assets/key_frames/keyframe-038.jpg)
+![目标检测 75 年论文史图 038](assets/key_frames/keyframe-038.jpg)
 
-### 关键画面 039
+### 图 039
 
-![目标检测 75 年论文史关键画面 039](assets/key_frames/keyframe-039.jpg)
+![目标检测 75 年论文史图 039](assets/key_frames/keyframe-039.jpg)
 
-### 关键画面 040
+### 图 040
 
-![目标检测 75 年论文史关键画面 040](assets/key_frames/keyframe-040.jpg)
+![目标检测 75 年论文史图 040](assets/key_frames/keyframe-040.jpg)
 
-### 关键画面 041
+### 图 041
 
-![目标检测 75 年论文史关键画面 041](assets/key_frames/keyframe-041.jpg)
+![目标检测 75 年论文史图 041](assets/key_frames/keyframe-041.jpg)
 
-### 关键画面 042
+### 图 042
 
-![目标检测 75 年论文史关键画面 042](assets/key_frames/keyframe-042.jpg)
+![目标检测 75 年论文史图 042](assets/key_frames/keyframe-042.jpg)
 
-### 关键画面 043
+### 图 043
 
-![目标检测 75 年论文史关键画面 043](assets/key_frames/keyframe-043.jpg)
+![目标检测 75 年论文史图 043](assets/key_frames/keyframe-043.jpg)
 
-### 关键画面 044
+### 图 044
 
-![目标检测 75 年论文史关键画面 044](assets/key_frames/keyframe-044.jpg)
+![目标检测 75 年论文史图 044](assets/key_frames/keyframe-044.jpg)
 
-### 关键画面 045
+### 图 045
 
-![目标检测 75 年论文史关键画面 045](assets/key_frames/keyframe-045.jpg)
+![目标检测 75 年论文史图 045](assets/key_frames/keyframe-045.jpg)
 
-### 关键画面 046
+### 图 046
 
-![目标检测 75 年论文史关键画面 046](assets/key_frames/keyframe-046.jpg)
+![目标检测 75 年论文史图 046](assets/key_frames/keyframe-046.jpg)
 
-### 关键画面 047
+### 图 047
 
-![目标检测 75 年论文史关键画面 047](assets/key_frames/keyframe-047.jpg)
+![目标检测 75 年论文史图 047](assets/key_frames/keyframe-047.jpg)
 
-### 关键画面 048
+### 图 048
 
-![目标检测 75 年论文史关键画面 048](assets/key_frames/keyframe-048.jpg)
+![目标检测 75 年论文史图 048](assets/key_frames/keyframe-048.jpg)
 
-### 关键画面 049
+### 图 049
 
-![目标检测 75 年论文史关键画面 049](assets/key_frames/keyframe-049.jpg)
+![目标检测 75 年论文史图 049](assets/key_frames/keyframe-049.jpg)
 
-### 关键画面 050
+### 图 050
 
-![目标检测 75 年论文史关键画面 050](assets/key_frames/keyframe-050.jpg)
+![目标检测 75 年论文史图 050](assets/key_frames/keyframe-050.jpg)
 
-### 关键画面 051
+### 图 051
 
-![目标检测 75 年论文史关键画面 051](assets/key_frames/keyframe-051.jpg)
+![目标检测 75 年论文史图 051](assets/key_frames/keyframe-051.jpg)
 
-### 关键画面 052
+### 图 052
 
-![目标检测 75 年论文史关键画面 052](assets/key_frames/keyframe-052.jpg)
+![目标检测 75 年论文史图 052](assets/key_frames/keyframe-052.jpg)
 
-### 关键画面 053
+### 图 053
 
-![目标检测 75 年论文史关键画面 053](assets/key_frames/keyframe-053.jpg)
+![目标检测 75 年论文史图 053](assets/key_frames/keyframe-053.jpg)
 
-### 关键画面 054
+### 图 054
 
-![目标检测 75 年论文史关键画面 054](assets/key_frames/keyframe-054.jpg)
+![目标检测 75 年论文史图 054](assets/key_frames/keyframe-054.jpg)
 
-### 关键画面 055
+### 图 055
 
-![目标检测 75 年论文史关键画面 055](assets/key_frames/keyframe-055.jpg)
+![目标检测 75 年论文史图 055](assets/key_frames/keyframe-055.jpg)
 
-### 关键画面 056
+### 图 056
 
-![目标检测 75 年论文史关键画面 056](assets/key_frames/keyframe-056.jpg)
+![目标检测 75 年论文史图 056](assets/key_frames/keyframe-056.jpg)
 
-### 关键画面 057
+### 图 057
 
-![目标检测 75 年论文史关键画面 057](assets/key_frames/keyframe-057.jpg)
+![目标检测 75 年论文史图 057](assets/key_frames/keyframe-057.jpg)
 
-### 关键画面 058
+### 图 058
 
-![目标检测 75 年论文史关键画面 058](assets/key_frames/keyframe-058.jpg)
+![目标检测 75 年论文史图 058](assets/key_frames/keyframe-058.jpg)
 
-### 关键画面 059
+### 图 059
 
-![目标检测 75 年论文史关键画面 059](assets/key_frames/keyframe-059.jpg)
+![目标检测 75 年论文史图 059](assets/key_frames/keyframe-059.jpg)
 
-### 关键画面 060
+### 图 060
 
-![目标检测 75 年论文史关键画面 060](assets/key_frames/keyframe-060.jpg)
+![目标检测 75 年论文史图 060](assets/key_frames/keyframe-060.jpg)
 
-### 关键画面 061
+### 图 061
 
-![目标检测 75 年论文史关键画面 061](assets/key_frames/keyframe-061.jpg)
+![目标检测 75 年论文史图 061](assets/key_frames/keyframe-061.jpg)
 
-### 关键画面 062
+### 图 062
 
-![目标检测 75 年论文史关键画面 062](assets/key_frames/keyframe-062.jpg)
+![目标检测 75 年论文史图 062](assets/key_frames/keyframe-062.jpg)
 
-### 关键画面 063
+### 图 063
 
-![目标检测 75 年论文史关键画面 063](assets/key_frames/keyframe-063.jpg)
+![目标检测 75 年论文史图 063](assets/key_frames/keyframe-063.jpg)
 
-### 关键画面 064
+### 图 064
 
-![目标检测 75 年论文史关键画面 064](assets/key_frames/keyframe-064.jpg)
+![目标检测 75 年论文史图 064](assets/key_frames/keyframe-064.jpg)
 
-### 关键画面 065
+### 图 065
 
-![目标检测 75 年论文史关键画面 065](assets/key_frames/keyframe-065.jpg)
+![目标检测 75 年论文史图 065](assets/key_frames/keyframe-065.jpg)
 
-### 关键画面 066
+### 图 066
 
-![目标检测 75 年论文史关键画面 066](assets/key_frames/keyframe-066.jpg)
+![目标检测 75 年论文史图 066](assets/key_frames/keyframe-066.jpg)
 
-### 关键画面 067
+### 图 067
 
-![目标检测 75 年论文史关键画面 067](assets/key_frames/keyframe-067.jpg)
+![目标检测 75 年论文史图 067](assets/key_frames/keyframe-067.jpg)
 
-### 关键画面 068
+### 图 068
 
-![目标检测 75 年论文史关键画面 068](assets/key_frames/keyframe-068.jpg)
+![目标检测 75 年论文史图 068](assets/key_frames/keyframe-068.jpg)
 
-### 关键画面 069
+### 图 069
 
-![目标检测 75 年论文史关键画面 069](assets/key_frames/keyframe-069.jpg)
+![目标检测 75 年论文史图 069](assets/key_frames/keyframe-069.jpg)
 
 ## 最新前沿
 
 梳理 2024 至 2026 年的实时无 NMS 检测、视觉基础模型、开放词表检测与多模态坐标生成。
-
-本节保留 27 张关键画面。
 
 ### 原理与讲解
 
@@ -1667,119 +1655,117 @@
 >
 > 通用大模型依然打不过拿专有数据定制微调过的小模型。
 
-### 关键画面 070
+### 图 070
 
-![目标检测 75 年论文史关键画面 070](assets/key_frames/keyframe-070.jpg)
+![目标检测 75 年论文史图 070](assets/key_frames/keyframe-070.jpg)
 
-### 关键画面 071
+### 图 071
 
-![目标检测 75 年论文史关键画面 071](assets/key_frames/keyframe-071.jpg)
+![目标检测 75 年论文史图 071](assets/key_frames/keyframe-071.jpg)
 
-### 关键画面 072
+### 图 072
 
-![目标检测 75 年论文史关键画面 072](assets/key_frames/keyframe-072.jpg)
+![目标检测 75 年论文史图 072](assets/key_frames/keyframe-072.jpg)
 
-### 关键画面 073
+### 图 073
 
-![目标检测 75 年论文史关键画面 073](assets/key_frames/keyframe-073.jpg)
+![目标检测 75 年论文史图 073](assets/key_frames/keyframe-073.jpg)
 
-### 关键画面 074
+### 图 074
 
-![目标检测 75 年论文史关键画面 074](assets/key_frames/keyframe-074.jpg)
+![目标检测 75 年论文史图 074](assets/key_frames/keyframe-074.jpg)
 
-### 关键画面 075
+### 图 075
 
-![目标检测 75 年论文史关键画面 075](assets/key_frames/keyframe-075.jpg)
+![目标检测 75 年论文史图 075](assets/key_frames/keyframe-075.jpg)
 
-### 关键画面 076
+### 图 076
 
-![目标检测 75 年论文史关键画面 076](assets/key_frames/keyframe-076.jpg)
+![目标检测 75 年论文史图 076](assets/key_frames/keyframe-076.jpg)
 
-### 关键画面 077
+### 图 077
 
-![目标检测 75 年论文史关键画面 077](assets/key_frames/keyframe-077.jpg)
+![目标检测 75 年论文史图 077](assets/key_frames/keyframe-077.jpg)
 
-### 关键画面 078
+### 图 078
 
-![目标检测 75 年论文史关键画面 078](assets/key_frames/keyframe-078.jpg)
+![目标检测 75 年论文史图 078](assets/key_frames/keyframe-078.jpg)
 
-### 关键画面 079
+### 图 079
 
-![目标检测 75 年论文史关键画面 079](assets/key_frames/keyframe-079.jpg)
+![目标检测 75 年论文史图 079](assets/key_frames/keyframe-079.jpg)
 
-### 关键画面 080
+### 图 080
 
-![目标检测 75 年论文史关键画面 080](assets/key_frames/keyframe-080.jpg)
+![目标检测 75 年论文史图 080](assets/key_frames/keyframe-080.jpg)
 
-### 关键画面 081
+### 图 081
 
-![目标检测 75 年论文史关键画面 081](assets/key_frames/keyframe-081.jpg)
+![目标检测 75 年论文史图 081](assets/key_frames/keyframe-081.jpg)
 
-### 关键画面 082
+### 图 082
 
-![目标检测 75 年论文史关键画面 082](assets/key_frames/keyframe-082.jpg)
+![目标检测 75 年论文史图 082](assets/key_frames/keyframe-082.jpg)
 
-### 关键画面 083
+### 图 083
 
-![目标检测 75 年论文史关键画面 083](assets/key_frames/keyframe-083.jpg)
+![目标检测 75 年论文史图 083](assets/key_frames/keyframe-083.jpg)
 
-### 关键画面 084
+### 图 084
 
-![目标检测 75 年论文史关键画面 084](assets/key_frames/keyframe-084.jpg)
+![目标检测 75 年论文史图 084](assets/key_frames/keyframe-084.jpg)
 
-### 关键画面 085
+### 图 085
 
-![目标检测 75 年论文史关键画面 085](assets/key_frames/keyframe-085.jpg)
+![目标检测 75 年论文史图 085](assets/key_frames/keyframe-085.jpg)
 
-### 关键画面 086
+### 图 086
 
-![目标检测 75 年论文史关键画面 086](assets/key_frames/keyframe-086.jpg)
+![目标检测 75 年论文史图 086](assets/key_frames/keyframe-086.jpg)
 
-### 关键画面 087
+### 图 087
 
-![目标检测 75 年论文史关键画面 087](assets/key_frames/keyframe-087.jpg)
+![目标检测 75 年论文史图 087](assets/key_frames/keyframe-087.jpg)
 
-### 关键画面 088
+### 图 088
 
-![目标检测 75 年论文史关键画面 088](assets/key_frames/keyframe-088.jpg)
+![目标检测 75 年论文史图 088](assets/key_frames/keyframe-088.jpg)
 
-### 关键画面 089
+### 图 089
 
-![目标检测 75 年论文史关键画面 089](assets/key_frames/keyframe-089.jpg)
+![目标检测 75 年论文史图 089](assets/key_frames/keyframe-089.jpg)
 
-### 关键画面 090
+### 图 090
 
-![目标检测 75 年论文史关键画面 090](assets/key_frames/keyframe-090.jpg)
+![目标检测 75 年论文史图 090](assets/key_frames/keyframe-090.jpg)
 
-### 关键画面 091
+### 图 091
 
-![目标检测 75 年论文史关键画面 091](assets/key_frames/keyframe-091.jpg)
+![目标检测 75 年论文史图 091](assets/key_frames/keyframe-091.jpg)
 
-### 关键画面 092
+### 图 092
 
-![目标检测 75 年论文史关键画面 092](assets/key_frames/keyframe-092.jpg)
+![目标检测 75 年论文史图 092](assets/key_frames/keyframe-092.jpg)
 
-### 关键画面 093
+### 图 093
 
-![目标检测 75 年论文史关键画面 093](assets/key_frames/keyframe-093.jpg)
+![目标检测 75 年论文史图 093](assets/key_frames/keyframe-093.jpg)
 
-### 关键画面 094
+### 图 094
 
-![目标检测 75 年论文史关键画面 094](assets/key_frames/keyframe-094.jpg)
+![目标检测 75 年论文史图 094](assets/key_frames/keyframe-094.jpg)
 
-### 关键画面 095
+### 图 095
 
-![目标检测 75 年论文史关键画面 095](assets/key_frames/keyframe-095.jpg)
+![目标检测 75 年论文史图 095](assets/key_frames/keyframe-095.jpg)
 
-### 关键画面 096
+### 图 096
 
-![目标检测 75 年论文史关键画面 096](assets/key_frames/keyframe-096.jpg)
+![目标检测 75 年论文史图 096](assets/key_frames/keyframe-096.jpg)
 
 ## 结语
 
 回看从 OCR 出发又与文档理解、多模态大模型汇流的完整闭环，并总结专用检测器与多模态模型的双轨分工。
-
-本节保留 5 张关键画面。
 
 ### 原理与讲解
 
@@ -1843,22 +1829,22 @@
 >
 > 答案自然一目了然。
 
-### 关键画面 097
+### 图 097
 
-![目标检测 75 年论文史关键画面 097](assets/key_frames/keyframe-097.jpg)
+![目标检测 75 年论文史图 097](assets/key_frames/keyframe-097.jpg)
 
-### 关键画面 098
+### 图 098
 
-![目标检测 75 年论文史关键画面 098](assets/key_frames/keyframe-098.jpg)
+![目标检测 75 年论文史图 098](assets/key_frames/keyframe-098.jpg)
 
-### 关键画面 099
+### 图 099
 
-![目标检测 75 年论文史关键画面 099](assets/key_frames/keyframe-099.jpg)
+![目标检测 75 年论文史图 099](assets/key_frames/keyframe-099.jpg)
 
-### 关键画面 100
+### 图 100
 
-![目标检测 75 年论文史关键画面 100](assets/key_frames/keyframe-100.jpg)
+![目标检测 75 年论文史图 100](assets/key_frames/keyframe-100.jpg)
 
-### 关键画面 101
+### 图 101
 
-![目标检测 75 年论文史关键画面 101](assets/key_frames/keyframe-101.jpg)
+![目标检测 75 年论文史图 101](assets/key_frames/keyframe-101.jpg)

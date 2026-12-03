@@ -2,7 +2,7 @@
 
 > **内容：** 讲解重复计算、因果不变性、Q / K / V 的复用、Prefill / Decode 和显存成本；另附手算与双层因果注意力的可运行数值验证。
 
-**本篇位置：** 本文与 [MQA / GQA / MLA 专题](../KVCache进阶与MLA/05-KVCache_MQA_GQA_MLA_从显存公式到低秩吸收.md) 配套阅读。先读本篇理解“为什么能缓存”，再读 [MHA、MQA 与 GQA](../../大模型-算法/05-技术拆解-注意力机制/04-MHA-MQA-GQA/04-MHA-MQA-GQA_从多头计算到KV共享.md)，最后进入 MLA 专题。
+**本篇位置：** 本文与 [MQA / GQA / MLA 专题](../KVCache进阶与MLA/05-KVCache_MQA_GQA_MLA_从显存公式到低秩吸收.md) 配套阅读。先读本篇理解“为什么能缓存”，再读 [MHA、MQA 与 GQA](../../大模型-算法/06-技术拆解-注意力机制/04-MHA-MQA-GQA/04-MHA-MQA-GQA_从多头计算到KV共享.md)，最后进入 MLA 专题。
 
 KV Cache 保存每层、每个历史位置的 Key 和 Value，使增量解码不必重新处理全部历史位置。它利用的是固定前缀在因果网络中的计算不变性，代价是持续保存并反复读取历史数据。标题中的“99%”描述特定计数口径下的重复工作，不代表任何部署都能提速一百倍。
 
@@ -250,7 +250,7 @@ KV Cache 解决历史位置重算；GQA / MLA 改变缓存表示；PagedAttentio
 
 ## 十二、哪些情况下不能直接复用旧缓存？
 
-![本期回顾](assets/kv-basics/video-875s.jpg)
+![KV Cache 要点回顾](assets/kv-basics/video-875s.jpg)
 
 缓存的有效性依赖产生它的输入和计算条件。修改前缀 Token、位置处理、模型权重或适配器后，相关缓存可能失效。相同文本若使用不同的聊天模板、特殊 Token 或位置索引，也不能仅凭显示文字相同就认定缓存等价。
 
@@ -282,7 +282,7 @@ python3 kv_cache_equivalence.py
 | [Hugging Face：How caching works](../../来源.md#doc-26-03) | 官方工程说明，用于对照缓存拼接、注意力掩码与增量处理；本文未依赖某个版本的具体 API |
 | [Efficient Memory Management for Large Language Model Serving with PagedAttention](../../来源.md#doc-26-04)，2023 | Woosuk Kwon 等共同作者，完整署名见论文；将分页思想用于 KV 内存管理，是基础缓存思想之上的系统优化 |
 
-## 十五、截图索引与阅读顺序
+## 十五、图示索引与阅读顺序
 
 ![架构层面的进一步压缩](assets/kv-basics/video-910s.jpg)
 
@@ -305,18 +305,18 @@ python3 kv_cache_equivalence.py
 
 ### 列出缓存要回答的几个问题
 
-![列出缓存要回答的几个问题](assets/原视频补图/kv-0090s.jpg)
+![列出缓存要回答的几个问题](assets/补充图解/kv-0090s.jpg)
 
 历史可复用、为什么存 K/V、以及显存代价是一条因果链。新位置的 Q 每步重新生成，历史 K/V 为多个后续查询提供读取对象，因此缓存随历史长度增加。
 
 ### 只处理新词时逐层读取已算过的历史
 
-![只处理新词时逐层读取已算过的历史](assets/原视频补图/kv-0300s.jpg)
+![只处理新词时逐层读取已算过的历史](assets/补充图解/kv-0300s.jpg)
 
 图中的多条横线对应不同层。第一层的新位置用第一层的历史 K/V，第二层用第二层的历史 K/V。把缓存当成一张跨层通用的表，会丢掉各层投影的区别。
 
 ### Prefill 一开始还没有历史 KV
 
-![Prefill 一开始还没有历史 KV](assets/原视频补图/kv-0580s.jpg)
+![Prefill 一开始还没有历史 KV](assets/补充图解/kv-0580s.jpg)
 
 从空缓存出发，提示词一次进入模型。每层为提示词的各位置写入 K/V，并按因果掩码完成计算。得到末位置分数后才能采样，随后的 Decode 才开始只处理新增位置。
